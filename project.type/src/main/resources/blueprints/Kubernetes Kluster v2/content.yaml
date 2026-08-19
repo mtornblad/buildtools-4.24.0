@@ -1,0 +1,118 @@
+formatVersion: 2
+inputs:
+  name:
+    type: string
+    title: Cluster Name
+    description: Ange ett unikt namn för ditt nya Kubernetes-kluster.
+    minLength: 1
+    maxLength: 63
+  namespace:
+    type: string
+    title: Supervisor Namespace
+    description: Välj det namespace i Supervisor där klustret ska skapas.
+    $data: /data/namespaces
+  storageclasses:
+    type: string
+    title: Storage Class
+    description: Välj lagringsklass för klustrets diskar.
+    $data: /data/storageclasses?namespace={{namespace}}
+  virtualmachineclasses:
+    type: string
+    title: Worker VM Class
+    description: 'Välj storlek på Worker-noderna (Viktigt: Välj minst medium för demo-appen).'
+    $data: /data/virtualmachineclasses?namespace={{namespace}}
+  ctrlreplicas:
+    type: integer
+    title: Control Plane Replicas
+    description: Välj 1 för testmiljö eller 3 för High Availability (HA).
+    default: 1
+    oneOf:
+      - title: 1 Node (Development)
+        const: 1
+      - title: 3 Nodes (HA/Production)
+        const: 3
+  wrkreplicas:
+    type: integer
+    title: Worker Replicas
+    description: Antal worker-noder för att köra dina applikationer.
+    default: 1
+    minimum: 1
+    maximum: 10
+resources:
+  # 1. Kontext för Supervisor
+  Supervisor_Context:
+    type: CCI.Supervisor.Namespace
+    metadata:
+      layoutPosition:
+        - 0
+        - 0
+    properties:
+      name: ${input.namespace}
+      existing: true
+  # 2. Lösenord för klustrets noder (vksadmin)
+  Node_Password_Secret:
+    type: CCI.Supervisor.Resource
+    metadata:
+      layoutPosition:
+        - 0
+        - 0
+    properties:
+      context: ${resource.Supervisor_Context.id}
+      manifest:
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: node-password-${env.shortDeploymentId}
+        stringData:
+          password: $6$rounds=4096$s9WCz3cTzQH2KNNO$lzZ79j2twj5MeOF16keRRuUd6oIYpKILXt.RFJqZrBKZILy.g7GeSbzK2hOKZiDJpkz1NGXZ1gFHCBWzVm..K.
+  # 3. VKS Kluster (Guest Cluster)
+  VKS_Guest_Cluster:
+    type: CCI.Supervisor.Resource
+    dependsOn:
+      - Node_Password_Secret
+    metadata:
+      layoutPosition:
+        - 1
+        - 0
+    properties:
+      context: ${resource.Supervisor_Context.id}
+      manifest:
+        apiVersion: cluster.x-k8s.io/v1beta1
+        kind: Cluster
+        metadata:
+          name: ${input.name}
+        spec:
+          clusterNetwork:
+            pods:
+              cidrBlocks:
+                - 192.168.156.0/20
+            services:
+              cidrBlocks:
+                - 10.96.0.0/12
+          topology:
+            class: builtin-generic-v3.6.0
+            classNamespace: vmware-system-vks-public
+            version: v1.35.2---vmware.1-vkr.3
+            variables:
+              - name: vmClass
+                value: best-effort-small
+              - name: storageClass
+                value: ${input.storageclasses}
+              - name: osConfiguration
+                value:
+                  user:
+                    passwordSecret:
+                      key: password
+                      name: node-password-${env.shortDeploymentId}
+                    user: vksadmin
+            controlPlane:
+              replicas: ${input.ctrlreplicas}
+            workers:
+              machineDeployments:
+                - class: node-pool
+                  name: ${input.namespace}
+                  replicas: ${input.wrkreplicas}
+                  variables:
+                    overrides:
+                      - name: vmClass
+                        value: ${input.virtualmachineclasses}

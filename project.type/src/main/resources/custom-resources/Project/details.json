@@ -1,0 +1,129 @@
+{
+  "id" : "a5067952-7d88-42f9-ac1d-00d99b18675a",
+  "displayName" : "Project",
+  "description" : "",
+  "resourceType" : "Custom.myProjct",
+  "externalType" : "VCFA:Project",
+  "status" : "RELEASED",
+  "orgId" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "schemaType" : "VRO_INVENTORY",
+  "mainActions" : {
+    "create" : {
+      "id" : "9c9be838-c1e0-4cc5-913e-d4b9c9214cd9",
+      "name" : "Create Custom Project",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "projectName"
+      }, {
+        "type" : "string",
+        "name" : "baseOuDn"
+      }, {
+        "type" : "Array/CompositeType(roleName:string,memberDNs:Array/string):projectRoles",
+        "name" : "roleMembers"
+      } ],
+      "outputParameters" : [ {
+        "type" : "VCFA:Project",
+        "name" : "vcfaProject"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "delete" : {
+      "id" : "60d2e459-9d5d-4132-a425-f819f1845f59",
+      "name" : "Delete Custom Project",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "VCFA:Project",
+        "name" : "vcfaProject"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    }
+  },
+  "properties" : {
+    "type" : "object",
+    "properties" : {
+      "projectName" : {
+        "type" : "string",
+        "title" : "Name",
+        "readOnly" : false
+      },
+      "baseOuDn" : {
+        "type" : "string",
+        "title" : "baseOuDn"
+      },
+      "roleMembers" : {
+        "type" : "array",
+        "title" : "roleMembers",
+        "items" : {
+          "type" : "object",
+          "properties" : {
+            "roleName" : {
+              "type" : "string",
+              "title" : "roleName"
+            },
+            "memberDNs" : {
+              "type" : "array",
+              "title" : "memberDNs",
+              "items" : {
+                "type" : "string"
+              }
+            }
+          }
+        }
+      },
+      "vcfaProject" : {
+        "type" : "object",
+        "properties" : {
+          "sharedResources" : {
+            "type" : "boolean",
+            "title" : "sharedResources"
+          },
+          "internalIdString" : {
+            "type" : "string",
+            "title" : "internalIdString"
+          },
+          "name" : {
+            "type" : "string",
+            "title" : "name"
+          },
+          "description" : {
+            "type" : "string",
+            "title" : "description"
+          },
+          "id" : {
+            "type" : "string",
+            "title" : "id"
+          }
+        },
+        "computed" : true
+      },
+      "catalogItemNames" : {
+        "type" : "array",
+        "title" : "catalogItemNames",
+        "items" : {
+          "type" : "string"
+        }
+      },
+      "labels" : {
+        "type" : "array",
+        "title" : "labels",
+        "items" : {
+          "type" : "object",
+          "properties" : {
+            "key" : {
+              "type" : "string",
+              "title" : "key"
+            },
+            "value" : {
+              "type" : "string",
+              "title" : "value"
+            }
+          }
+        },
+        "default" : [ ]
+      }
+    },
+    "required" : [ ]
+  },
+  "name" : "Custom.myProjct"
+}

@@ -1,0 +1,206 @@
+{
+  "layout": {
+    "pages": [
+      {
+        "id": "page_general",
+        "title": "General",
+        "sections": [
+          {
+            "id": "section_serverName",
+            "fields": [
+              {
+                "id": "serverName",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_vmClassName",
+            "fields": [
+              {
+                "id": "vmClassName",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_dataStorageSize",
+            "fields": [
+              {
+                "id": "dataStorageSize",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_password",
+            "fields": [
+              {
+                "id": "password",
+                "display": "passwordField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_namespace",
+            "fields": [
+              {
+                "id": "namespace",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "page_71775b98",
+        "title": "Mattias",
+        "sections": [
+          {
+            "id": "section_f9194013",
+            "fields": [
+              {
+                "id": "textArea_15bdfae4",
+                "display": "textArea",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          }
+        ],
+        "state": {}
+      }
+    ]
+  },
+  "schema": {
+    "serverName": {
+      "label": "Server Name",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "vmClassName": {
+      "label": "VM class",
+      "description": "Virtual Machine Class Name",
+      "signpost": "Virtual Machine Class Name",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "best-effort-small",
+      "valueList": [
+        {
+          "value": "best-effort-small",
+          "label": "best-effort-small - 2 CPUs and 4 GB memory"
+        },
+        {
+          "value": "best-effort-medium",
+          "label": "best-effort-medium - 2 CPUs and 8 GB memory"
+        }
+      ]
+    },
+    "dataStorageSize": {
+      "label": "Data disk size",
+      "description": "Additional data disk\"",
+      "signpost": "Additional data disk\"",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "16Gi",
+      "valueList": [
+        {
+          "value": "16Gi",
+          "label": "16Gi"
+        },
+        {
+          "value": "32Gi",
+          "label": "32Gi"
+        },
+        {
+          "value": "64Gi",
+          "label": "64Gi"
+        }
+      ]
+    },
+    "password": {
+      "label": "User password",
+      "description": "Password for Administrator",
+      "signpost": "Password for Administrator",
+      "type": {
+        "dataType": "secureString",
+        "isMultiple": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "namespace": {
+      "label": "Namespace",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "valueList": {
+        "id": "/data/vro-actions/se.ts.test/getNamespaces",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "projectName": "_projectName"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "textArea_15bdfae4": {
+      "label": "Text Area",
+      "type": {
+        "dataType": "string"
+      },
+      "placeholder": "",
+      "constraints": {}
+    }
+  },
+  "options": {
+    "externalValidations": []
+  }
+}

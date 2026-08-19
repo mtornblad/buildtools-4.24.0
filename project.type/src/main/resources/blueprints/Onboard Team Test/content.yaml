@@ -1,0 +1,104 @@
+formatVersion: 2
+inputs:
+  name:
+    type: string
+    title: Name
+    maxLength: 32
+    minLength: 4
+    pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+  administrators:
+    type: array
+    title: Administrators
+    items:
+      type: string
+      $data: /data/vro-actions/se.ts.test/getUserAndGroups?tier=tier1
+  advancedUsers:
+    type: array
+    title: Advanced Users
+    items:
+      type: string
+      $data: /data/vro-actions/se.ts.test/getUserAndGroups?tier=tier1
+  users:
+    type: array
+    title: Users
+    items:
+      type: string
+      $data: /data/vro-actions/se.ts.test/getUserAndGroups?tier=tier2
+  cpuLimit:
+    title: CPU Limit (GHz)
+    type: number
+    default: 20
+    maximum: 128
+  memLimit:
+    title: Memory Limit (GB)
+    type: number
+    default: 20
+    maximum: 512
+  storageLimit:
+    title: Storage Limit (GB)
+    type: number
+    default: 200
+    maximum: 2048
+  deployVks:
+    type: boolean
+    title: Deploy VKS
+  team:
+    type: string
+    title: Team
+  clusterVmClass:
+    type: string
+    title: Cluster VM Class
+    $data: /data/vro-actions/se.ts.test/getConstantVmClasses
+#  auditors:
+#    type: array
+#    title: Auditors
+#    items:
+#      type: string
+#      $data: /data/vro-actions/se.ts.test/getUserAndGroups?tier=tier2
+resources:
+  HarborProject:
+    type: Custom.harbor.v2
+    dependsOn:
+      - Project
+    metadata:
+      layoutPosition:
+        - 0
+        - 0
+    properties:
+      adminGroupDn: CN=${input.name}-administrators,OU=${input.name},OU=APPLICATIONS,OU=TS,DC=sdemo,DC=lan
+      developerGroupDn: CN=${input.name}-advancedUsers,OU=${input.name},OU=APPLICATIONS,OU=TS,DC=sdemo,DC=lan
+      projectName: ${input.name}
+  Project:
+    type: Custom.myProjct
+    metadata:
+      layoutPosition:
+        - 1
+        - 0
+    properties:
+      baseOuDn: OU=APPLICATIONS,OU=TS,DC=sdemo,DC=lan
+      projectName: ${input.name}
+      roleMembers:
+        - roleName: administrators
+          memberDNs: ${input.administrators}
+        - roleName: users
+          memberDNs: ${input.users}
+        - roleName: advancedUsers
+          memberDNs: ${input.advancedUsers}
+#        - roleName: auditors
+#          memberDNs: ${input.auditors}
+      catalogItemNames:
+        - Windows
+        - Ubuntu
+        - Redhat Enterprise Linux
+        - Kubernetes Kluster Eventdriven
+      labels:
+        - key: se.ts/team
+          value: ${input.team}
+        - key: se.ts/cluster-vm-class
+          value: ${input.clusterVmClass}
+outputs:
+  __deploymentOverview:
+    value: |-
+      ### Qwerty
+      Denna blueprint deployar ......
+      Name: ${resource.Project.projectName} med ID: ${resource.Project.vcfaProject.id}

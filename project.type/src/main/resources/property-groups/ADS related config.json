@@ -1,0 +1,13 @@
+{
+  "name" : "ADS",
+  "displayName" : "ADS related config",
+  "description" : "",
+  "type" : "CONSTANT",
+  "properties" : {
+    "Organization" : {
+      "type" : "string",
+      "encrypted" : false,
+      "const" : "DefaultCollection"
+    }
+  }
+}

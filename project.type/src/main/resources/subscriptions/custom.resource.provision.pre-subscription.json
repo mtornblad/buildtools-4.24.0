@@ -1,0 +1,11 @@
+{
+  "id" : "custom.resource.provision.pre-subscription",
+  "type" : "SUBSCRIBABLE",
+  "eventTopicId" : "custom.resource.provision.pre",
+  "ownerId" : "service-account-vro-gateway-serviceaccount",
+  "blocking" : false,
+  "broadcast" : false,
+  "disabled" : false,
+  "system" : false,
+  "contextual" : false
+}

@@ -1,0 +1,146 @@
+formatVersion: 2
+inputs:
+  name:
+    type: string
+    title: Name
+    maxLength: 32
+    minLength: 4
+    pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+  administrators:
+    type: array
+    title: Administrators
+    items:
+      type: string
+      $data: /data/vro-actions/se.ts.test/getUserAndGroups?tier=tier1
+  advancedUsers:
+    type: array
+    title: Advanced Users
+    items:
+      type: string
+      $data: /data/vro-actions/se.ts.test/getUserAndGroups?tier=tier1
+  users:
+    type: array
+    title: Users
+    items:
+      type: string
+      $data: /data/vro-actions/se.ts.test/getUserAndGroups?tier=tier2
+  cpuLimit:
+    title: CPU Limit (GHz)
+    type: number
+    default: 20
+    maximum: 128
+  memLimit:
+    title: Memory Limit (GB)
+    type: number
+    default: 20
+    maximum: 512
+  storageLimit:
+    title: Storage Limit (GB)
+    type: number
+    default: 200
+    maximum: 2048
+  deployVks:
+    type: boolean
+    title: Deploy VKS
+  team:
+    type: string
+    title: ADS Team
+    $data: /data/vro-actions/se.ts.ads/getAdsProjectNames
+  clusterVmClass:
+    type: string
+    title: Cluster VM Class
+    $data: /data/vro-actions/se.ts.test/getConstantVmClasses
+#  auditors:
+#    type: array
+#    title: Auditors
+#    items:
+#      type: string
+#      $data: /data/vro-actions/se.ts.test/getUserAndGroups?tier=tier2
+resources:
+  HarborProject:
+    type: Custom.harbor.v2
+    dependsOn:
+      - Project
+    metadata:
+      layoutPosition:
+        - 3
+        - 1
+    properties:
+      adminGroupDn: CN=${input.name}-administrators,OU=${input.name},OU=APPLICATIONS,OU=TS,DC=sdemo,DC=lan
+      developerGroupDn: CN=${input.name}-advancedUsers,OU=${input.name},OU=APPLICATIONS,OU=TS,DC=sdemo,DC=lan
+      projectName: ${input.name}
+  AdsHarborServiceConnection:
+    type: Custom.adsHarborServiceConnectionV2
+    metadata:
+      layoutPosition:
+        - 3
+        - 2
+    properties:
+      adsOrganization: defaultcollection
+      adsProject: ${input.team}
+      endpointName: ${input.name}-harbor
+      harborProjectId: ${resource.HarborProject.projectId}
+      harborProjectName: ${resource.HarborProject.projectName}
+  Project:
+    type: Custom.myProjct
+    metadata:
+      layoutPosition:
+        - 3
+        - 3
+    properties:
+      baseOuDn: OU=APPLICATIONS,OU=TS,DC=sdemo,DC=lan
+      projectName: ${input.name}
+      roleMembers:
+        - roleName: administrators
+          memberDNs: ${input.administrators}
+        - roleName: users
+          memberDNs: ${input.users}
+        - roleName: advancedUsers
+          memberDNs: ${input.advancedUsers}
+#        - roleName: auditors
+#          memberDNs: ${input.auditors}
+      catalogItemNames:
+        - Windows
+        - Ubuntu
+        - Redhat Enterprise Linux
+        - Kubernetes Kluster Eventdriven
+        - Create VKS Application
+      labels:
+        - key: se.ts/team
+          value: ${input.team}
+        - key: se.ts/cluster-vm-class
+          value: ${input.clusterVmClass}
+  SupervisorNamespace:
+    type: Custom.Namespace
+    dependsOn:
+      - VPC
+      - Project
+    metadata:
+      layoutPosition:
+        - 1
+        - 2
+    properties:
+      className: large
+      namespacePrefix: ${input.name}-ns-tier0
+      projectName: ${resource.Project.vcfaProject.name}
+      projectId: ${resource.Project.vcfaProject.id}
+      vpcName: ${resource.VPC.name}
+      cpuLimit: ${input.cpuLimit}G
+      memLimit: ${input.memLimit}Gi
+      storageLimit: ${input.storageLimit}Gi
+  VPC:
+    type: Custom.VPC
+    metadata:
+      layoutPosition:
+        - 2
+        - 2
+    properties:
+      name: ${input.name}-vpc
+      cidrBlocks:
+        - 192.168.0.0/24
+outputs:
+  __deploymentOverview:
+    value: |-
+      ### Qwerty
+      Denna blueprint deployar ......
+      Name: ${resource.Project.projectName} med ID: ${resource.Project.vcfaProject.id}

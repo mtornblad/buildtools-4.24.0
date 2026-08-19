@@ -1,0 +1,25 @@
+formatVersion: 1
+inputs:
+  projectName:
+    type: string
+    title: Project Name
+  prefix:
+    type: string
+    title: Prefix
+    default: test
+    description: Namespace prefix
+resources:
+  Namespace:
+    type: Custom.Namespace
+    metadata:
+      layoutPosition:
+        - 0
+        - 0
+    properties:
+      projectName: ${input.projectName}
+      namespacePrefix: ${input.prefix}-ns
+      vpcName: ${input.projectName}-vpc
+      className: small
+      cpuLimit: 20G
+      memLimit: 20Gi
+      storageLimit: 200Gi

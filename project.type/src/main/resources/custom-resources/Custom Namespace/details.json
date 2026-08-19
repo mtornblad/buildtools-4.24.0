@@ -1,0 +1,143 @@
+{
+  "id" : "44dd6a83-43e5-4c94-979b-de379a6ad1ae",
+  "displayName" : "Custom Namespace",
+  "description" : "",
+  "resourceType" : "Custom.Namespace",
+  "externalType" : "VCFA:SupervisorNamespace",
+  "status" : "RELEASED",
+  "orgId" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "schemaType" : "VRO_INVENTORY",
+  "mainActions" : {
+    "create" : {
+      "id" : "f48b195c-7957-4d72-9898-a096fd560bd6",
+      "name" : "Create Supervisor Namespace",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "namespacePrefix"
+      }, {
+        "type" : "string",
+        "name" : "projectName"
+      }, {
+        "type" : "string",
+        "name" : "className"
+      }, {
+        "type" : "string",
+        "name" : "description"
+      }, {
+        "type" : "string",
+        "name" : "cpuLimit"
+      }, {
+        "type" : "string",
+        "name" : "cpuReservation"
+      }, {
+        "type" : "string",
+        "name" : "memLimit"
+      }, {
+        "type" : "string",
+        "name" : "memReservation"
+      }, {
+        "type" : "string",
+        "name" : "storageLimit"
+      }, {
+        "type" : "string",
+        "name" : "vpcName"
+      } ],
+      "outputParameters" : [ {
+        "type" : "VCFA:SupervisorNamespace",
+        "name" : "vcfaSupervisorNamespace"
+      }, {
+        "type" : "string",
+        "name" : "name"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "delete" : {
+      "id" : "73270c80-4e55-4bc1-a561-bc5d1cc6e10e",
+      "name" : "Destroy Supervisor Namespace",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "VCFA:SupervisorNamespace",
+        "name" : "vcfaSupervisorNamespace"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    }
+  },
+  "properties" : {
+    "type" : "object",
+    "properties" : {
+      "namespacePrefix" : {
+        "type" : "string",
+        "title" : "namespacePrefix"
+      },
+      "projectName" : {
+        "type" : "string",
+        "title" : "projectName"
+      },
+      "className" : {
+        "type" : "string",
+        "title" : "className"
+      },
+      "description" : {
+        "type" : "string",
+        "title" : "description"
+      },
+      "cpuLimit" : {
+        "type" : "string",
+        "title" : "cpuLimit"
+      },
+      "cpuReservation" : {
+        "type" : "string",
+        "title" : "cpuReservation"
+      },
+      "memLimit" : {
+        "type" : "string",
+        "title" : "memLimit"
+      },
+      "memReservation" : {
+        "type" : "string",
+        "title" : "memReservation"
+      },
+      "storageLimit" : {
+        "type" : "string",
+        "title" : "storageLimit"
+      },
+      "vpcName" : {
+        "type" : "string",
+        "title" : "vpcName"
+      },
+      "vcfaSupervisorNamespace" : {
+        "type" : "object",
+        "properties" : {
+          "internalIdString" : {
+            "type" : "string",
+            "title" : "internalIdString"
+          },
+          "name" : {
+            "type" : "string",
+            "title" : "name"
+          },
+          "projectName" : {
+            "type" : "string",
+            "title" : "projectName"
+          },
+          "projectId" : {
+            "type" : "string",
+            "title" : "projectId"
+          },
+          "k8sId" : {
+            "type" : "string",
+            "title" : "k8sId"
+          }
+        },
+        "computed" : true
+      },
+      "projectId" : {
+        "type" : "string",
+        "title" : "projectId"
+      }
+    },
+    "required" : [ ]
+  },
+  "name" : "Custom.Namespace"
+}

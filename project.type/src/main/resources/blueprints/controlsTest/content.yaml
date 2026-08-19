@@ -1,0 +1,7 @@
+formatVersion: 1
+inputs:
+  test:
+    type: string
+    $data: /data/storageclasses
+    title: Test
+resources: {}

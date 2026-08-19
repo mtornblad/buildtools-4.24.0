@@ -1,0 +1,32 @@
+{
+  "id" : "Custom.adsHarborServiceConnection.custom.renameadsharborserviceconnection",
+  "name" : "renameAdsHarborServiceConnection",
+  "displayName" : "Rename",
+  "providerName" : "vro-workflow",
+  "resourceType" : "Custom.adsHarborServiceConnection",
+  "status" : "RELEASED",
+  "orgId" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "runnableItem" : {
+    "id" : "d7b2a68e-c15d-4b53-ac9c-459e245d0b51",
+    "name" : "Rename ADS Harbor Service Connection Resource",
+    "type" : "vro.workflow",
+    "inputParameters" : [ {
+      "type" : "string",
+      "name" : "organization"
+    }, {
+      "type" : "string",
+      "name" : "project"
+    }, {
+      "type" : "string",
+      "name" : "newEndpointName"
+    }, {
+      "type" : "string",
+      "name" : "serviceEnpointId"
+    } ],
+    "outputParameters" : [ {
+      "type" : "boolean",
+      "name" : "nameUpdated"
+    } ],
+    "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+  }
+}

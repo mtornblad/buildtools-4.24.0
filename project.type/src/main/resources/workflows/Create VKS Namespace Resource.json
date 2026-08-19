@@ -1,0 +1,11 @@
+{
+  "typeId": "com.vmw.vro.workflow",
+  "spec": {
+    "workflowId": "48be9d69-8395-449e-892b-ce251a73a739"
+  },
+  "name": "Create VKS Namespace Resource",
+  "id": "daed464d-b06b-4e83-baee-7be69961aaa2",
+  "description": "Create VKS Namespace Resource",
+  "projectId": "5db3f6a0-687f-4b71-810e-20ef628a2fc1",
+  "global": true
+}

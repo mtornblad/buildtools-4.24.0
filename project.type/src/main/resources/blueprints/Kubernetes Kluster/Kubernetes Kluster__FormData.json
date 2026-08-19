@@ -1,0 +1,194 @@
+{
+  "layout": {
+    "pages": [
+      {
+        "id": "page_general",
+        "title": "General",
+        "sections": [
+          {
+            "id": "section_name",
+            "fields": [
+              {
+                "id": "name",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_namespace",
+            "fields": [
+              {
+                "id": "namespace",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_virtualmachineclasses",
+            "fields": [
+              {
+                "id": "virtualmachineclasses",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_storageclasses",
+            "fields": [
+              {
+                "id": "storageclasses",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_ctrlreplicas",
+            "fields": [
+              {
+                "id": "ctrlreplicas",
+                "display": "decimalField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_wrkreplicas",
+            "fields": [
+              {
+                "id": "wrkreplicas",
+                "display": "decimalField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schema": {
+    "name": {
+      "label": "Name",
+      "description": "Cluster name",
+      "signpost": "Cluster name",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "namespace": {
+      "label": "Namespace",
+      "description": "What namespace you would like to deploy to.",
+      "signpost": "What namespace you would like to deploy to.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "valueList": {
+        "id": "/data/namespaces",
+        "type": "dynamic",
+        "parameters": []
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "virtualmachineclasses": {
+      "label": "Machine Class",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "valueList": {
+        "id": "/data/virtualmachineclasses",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "namespace": "namespace"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "storageclasses": {
+      "label": "Storage Class",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "valueList": {
+        "id": "/data/storageclasses",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "namespace": "namespace"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "ctrlreplicas": {
+      "label": "Controlplane Replicas",
+      "type": {
+        "dataType": "decimal",
+        "isMultiple": false
+      },
+      "default": 1
+    },
+    "wrkreplicas": {
+      "label": "Worker Replicas",
+      "type": {
+        "dataType": "decimal",
+        "isMultiple": false
+      },
+      "default": 1
+    }
+  },
+  "options": {
+    "externalValidations": []
+  }
+}

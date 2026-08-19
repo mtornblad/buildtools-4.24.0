@@ -1,0 +1,106 @@
+{
+  "id" : "166df115-b8ec-41ec-8a0b-e8d0f6c507d0",
+  "displayName" : "ADS Environment",
+  "description" : "",
+  "resourceType" : "Custom.adsEnvironment",
+  "status" : "RELEASED",
+  "orgId" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "schemaType" : "VRO_USER_DEFINED",
+  "mainActions" : {
+    "create" : {
+      "id" : "7613cac2-d464-4991-b7c2-03ca736d0fba",
+      "name" : "Create ADS Environment Resource",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "adsProject",
+        "description" : "Project ID or Name"
+      }, {
+        "type" : "string",
+        "name" : "name",
+        "description" : "Namnet på det Environment som ska skapas."
+      }, {
+        "type" : "string",
+        "name" : "adsOrganization",
+        "description" : "Namnet på organisationen."
+      } ],
+      "outputParameters" : [ {
+        "type" : "string",
+        "name" : "environmentName"
+      }, {
+        "type" : "number",
+        "name" : "environmentId"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "read" : {
+      "id" : "37032e13-55db-4c07-853c-2b0d51497f32",
+      "name" : "Read ADS Environment Resource",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "project"
+      }, {
+        "type" : "number",
+        "name" : "environmentId"
+      } ],
+      "outputParameters" : [ {
+        "type" : "string",
+        "name" : "environmentName"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "delete" : {
+      "id" : "32c6d307-cb07-4b26-ba60-4a6292acc076",
+      "name" : "Destroy ADS Environment Resource",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "adsOrganization",
+        "description" : "Namnet på organisationen."
+      }, {
+        "type" : "string",
+        "name" : "adsProject",
+        "description" : "Namnet på projektet."
+      }, {
+        "type" : "string",
+        "name" : "adsEnvironmentName",
+        "description" : "Namnet på det Environment som ska raderas."
+      }, {
+        "type" : "number",
+        "name" : "environmentId",
+        "description" : "Namnet på det Environment som ska raderas."
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    }
+  },
+  "properties" : {
+    "type" : "object",
+    "properties" : {
+      "name" : {
+        "type" : "string",
+        "title" : "name"
+      },
+      "adsProject" : {
+        "type" : "string",
+        "title" : "adsProject"
+      },
+      "adsOrganization" : {
+        "type" : "string",
+        "title" : "adsOrganization"
+      },
+      "environmentName" : {
+        "type" : "string",
+        "title" : "environmentName",
+        "computed" : true
+      },
+      "environmentId" : {
+        "type" : "number",
+        "title" : "environmentId",
+        "computed" : true
+      }
+    },
+    "required" : [ ]
+  },
+  "name" : "Custom.adsEnvironment"
+}

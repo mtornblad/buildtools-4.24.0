@@ -1,0 +1,126 @@
+{
+  "layout": {
+    "pages": [
+      {
+        "id": "page_nxmm3x0r",
+        "title": "General",
+        "sections": [
+          {
+            "id": "section_xdfqra1l",
+            "fields": [
+              {
+                "id": "supervisorNamespaceName",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_slwiof1k",
+            "fields": [
+              {
+                "id": "projectName",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_0os4n47l",
+            "fields": [
+              {
+                "id": "vksClusterName",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_23w7szb1",
+            "fields": [
+              {
+                "id": "vksNamespaceName",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_mlchrql8",
+            "fields": [
+              {
+                "id": "adsProject",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schema": {
+    "supervisorNamespaceName": {
+      "label": "supervisorNamespaceName",
+      "type": {
+        "dataType": "string"
+      },
+      "constraints": {
+        "required": false
+      }
+    },
+    "projectName": {
+      "label": "projectName",
+      "type": {
+        "dataType": "string"
+      },
+      "constraints": {
+        "required": false
+      }
+    },
+    "vksClusterName": {
+      "label": "vksClusterName",
+      "type": {
+        "dataType": "string"
+      },
+      "constraints": {
+        "required": false
+      }
+    },
+    "vksNamespaceName": {
+      "label": "vksNamespaceName",
+      "type": {
+        "dataType": "string"
+      }
+    },
+    "adsProject": {
+      "label": "adsProject",
+      "type": {
+        "dataType": "string"
+      },
+      "constraints": {
+        "required": false
+      }
+    }
+  }
+}

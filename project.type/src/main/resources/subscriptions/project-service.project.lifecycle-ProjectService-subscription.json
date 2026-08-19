@@ -1,0 +1,11 @@
+{
+  "id" : "project-service.project.lifecycle-ProjectService-subscription",
+  "type" : "SUBSCRIBABLE",
+  "eventTopicId" : "project-service.project.lifecycle",
+  "ownerId" : "service-account-project-serviceaccount",
+  "blocking" : false,
+  "broadcast" : false,
+  "disabled" : false,
+  "system" : false,
+  "contextual" : false
+}

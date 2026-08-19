@@ -1,0 +1,120 @@
+formatVersion: 2
+metadata:
+  deploymentSettings:
+    disableUpdateDay2Action: true
+    hideDisabledDay2Actions: true
+variables:
+  instanceName: ts-db-${env.shortDeploymentId}
+inputs:
+  namespaceName:
+    type: string
+    title: Namespace
+    $data: /data/namespaces?projectId={{project}}
+  databaseName:
+    type: string
+    pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+    maxLength: 20
+    minLength: 1
+    title: Database Name
+  databaseStorageSize:
+    type: string
+    title: Disk size
+    description: DSM Database Disk Size
+    default: 64Gi
+    oneOf:
+      - title: 64Gi
+        const: 64Gi
+      - title: 128Gi
+        const: 128Gi
+      - title: 256Gi
+        const: 256Gi
+      - title: 512Gi
+        const: 512Gi
+      - title: 1024Gi
+        const: 1024Gi
+  databaseVmClass:
+    type: string
+    title: VM class
+    description: Select the VM class to apply to DSMDB created using the catalog item
+    oneOf:
+      - title: large
+        const: large
+      - title: medium
+        const: medium
+      - title: small
+        const: small
+    default: small
+resources:
+  cciNamespace:
+    type: CCI.Supervisor.Namespace
+    metadata:
+      layoutPosition:
+        - 0
+        - 0
+    properties:
+      name: ${input.namespaceName}
+      existing: true
+  dsmDb:
+    type: CCI.Supervisor.Resource
+    metadata:
+      layoutPosition:
+        - 0
+        - 0
+    properties:
+      context: ${resource.cciNamespace.id}
+      wait:
+        conditions:
+          - status: 'True'
+            type: Ready
+          - status: 'True'
+            type: TerminalFailure
+            indicatesFailure: true
+      manifest:
+        apiVersion: databases.dataservices.vmware.com/v1alpha1
+        kind: PostgresCluster
+        metadata:
+          name: ${variable.instanceName}
+        spec:
+          adminUsername: pgadmin
+          databaseName: ${input.databaseName}
+          version: 17.7+vmware.v9.0.2.0
+#          version: 16.11+vmware.v9.0.2.0
+          storageSpace: ${input.databaseStorageSize}
+          storagePolicyName: cluster1 - Optimal Datastore Default Policy - RAID1
+          infrastructurePolicy:
+            name: default-dsm
+          replicas: 0
+          vmClass:
+            name: ${input.databaseVmClass}
+  dsmDbSecret:
+    type: CCI.Supervisor.Resource
+    dependsOn:
+      - dsmDb
+    metadata:
+      layoutPosition:
+        - 1
+        - 0
+    properties:
+      context: ${resource.cciNamespace.id}
+      existing: true
+      manifest:
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: pg-${variable.instanceName}
+        stringData:
+          password: VMware1!
+          username: pgadmin
+#        data:
+#          password: Vk13YXJlMSE=
+#          username: cGdhZG1pbg==
+outputs:
+  __deploymentOverview:
+    value: |
+      #### DSM Database
+      - Manage DSM Database in the [Database Service](/automation/#/build-and-deploy/service/dsm-service)
+      - Connection Details:
+        - Host: ${resource.dsmDb[*].object[0].status.connection.host}
+        - Port: ${resource.dsmDb[*].object[0].status.connection.port}
+        - Database name: ${resource.dsmDb[*].object[0].status.connection.dbname}
+        - Username: ${resource.dsmDb[*].object[0].status.connection.username}

@@ -1,0 +1,15 @@
+{
+  "id" : "c8d38e59-e608-44b3-a12f-2433d9a0cdf9",
+  "name" : "Destro Team Project Smultorn",
+  "typeId" : "com.vmware.policy.approval",
+  "enforcementType" : "HARD",
+  "definition" : {
+    "level" : 1,
+    "actions" : [ "Deployment.Delete" ],
+    "approvers" : [ "ROLE:PROJECT_ADMINISTRATORS" ],
+    "approvalMode" : "ANY_OF",
+    "approverType" : "ROLE",
+    "autoApprovalExpiry" : 1,
+    "autoApprovalDecision" : "REJECT"
+  }
+}

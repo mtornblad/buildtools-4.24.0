@@ -1,0 +1,165 @@
+formatVersion: 2
+metadata:
+  deploymentSettings:
+    disableUpdateDay2Action: true
+    hideDisabledDay2Actions: false
+inputs:
+  serverName:
+    type: string
+    title: Server Name
+  vmClassName:
+    type: string
+    title: VM class
+    description: Virtual Machine Class Name
+    oneOf:
+      - title: best-effort-small - 2 CPUs and 4 GB memory
+        const: best-effort-small
+      - title: best-effort-medium - 2 CPUs and 8 GB memory
+        const: best-effort-medium
+    default: best-effort-small
+  dataStorageSize:
+    type: string
+    title: Data disk size
+    description: Additional data disk"
+    default: 16Gi
+    oneOf:
+      - title: 16Gi
+        const: 16Gi
+      - title: 32Gi
+        const: 32Gi
+      - title: 64Gi
+        const: 64Gi
+  password:
+    type: string
+    title: User password
+    description: Password for Administrator
+    encrypted: true
+    writeOnly: true
+  namespace:
+    type: string
+    title: Namespace
+    $data: /data/vro-actions/se.ts.test/getNamespaces?projectName={{_projectName}}
+  textArea_15bdfae4:
+    type: string
+    title: Text Area
+variables:
+  applications:
+    - name: Webserver
+      port: 80
+      url: http://$HOST:$PORT/
+  services:
+    - name: WEbconsole
+      port: 9090
+      exposeToAll: true
+    - name: ssh
+      port: 22
+      exposeToAll: true
+  exposedPorts: ${map_by(filter_by(variable.services, svc => svc.exposeToAll), svc => svc.port) + map_by(variable.applications, app => app.port)}
+  httpProxy: ''
+  httpsProxy: ''
+  noProxy: ''
+resources:
+  cciNamespace:
+    type: CCI.Supervisor.Namespace
+    properties:
+      name: ${input.namespace}
+      existing: true
+  dlVmService:
+    type: CCI.Supervisor.Resource
+    dependsOn:
+      - dlVmSecret
+    properties:
+      context: ${resource.cciNamespace.id}
+      wait:
+        fields:
+          - indicatesFailure: false
+            path: status.loadBalancer.ingress[0].ip
+            value: '*'
+      manifest:
+        apiVersion: vmoperator.vmware.com/v1alpha3
+        kind: VirtualMachineService
+        metadata:
+          name: vm-service-${env.shortDeploymentId}
+        spec:
+          ports: '${map_by(variable.exposedPorts, port => {"name": "tcp" + port, "port": port, "protocol": "TCP", "targetPort": port})}'
+          selector:
+            vm-selector: ${input.serverName}
+          type: LoadBalancer
+  dlVm:
+    type: CCI.Supervisor.Resource
+    dependsOn:
+      - dlVmDataStorage
+      - dlVmSecret
+      - dlVmService
+    properties:
+#      wait:
+#        conditions:
+#          - type: GuestBootstrap
+#            status: 'True'
+#          - type: GuestBootstrap
+#            status: 'False'
+#            reason: Failure
+#            indicatesFailure: true
+#          - type: GuestBootstrap
+#            status: 'False'
+#            reason: DLWorkloadFailure
+#            indicatesFailure: true
+#          - type: VirtualMachineCreated
+#            status: 'True'
+      context: ${resource.cciNamespace.id}
+      manifest:
+        apiVersion: vmoperator.vmware.com/v1alpha3
+        kind: VirtualMachine
+        metadata:
+          name: ${input.serverName}
+          labels:
+            vm-selector: ${input.serverName}
+        spec:
+          imageName: vmi-7039186724bc1fe0c
+          className: ${input.vmClassName}
+          powerState: PoweredOn
+          storageClass: cluster1-optimal-datastore-default-policy-raid1
+          volumes:
+            - name: dl-vm-data-vol
+              persistentVolumeClaim:
+                claimName: storage-${env.shortDeploymentId}
+          network:
+            hostName: ${input.serverName}
+            nameservers:
+              - 10.0.37.42
+            domainName: sdemo.lan
+            searchDomains:
+              - sdemo.lan
+              - tsdc.local
+          bootstrap:
+            linuxPrep:
+              hardwareClockIsUTC: true
+  dlVmDataStorage:
+    type: CCI.Supervisor.Resource
+    properties:
+      context: ${resource.cciNamespace.id}
+      manifest:
+        apiVersion: v1
+        kind: PersistentVolumeClaim
+        metadata:
+          name: storage-${env.shortDeploymentId}
+        spec:
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: ${input.dataStorageSize}
+          storageClassName: cluster1-optimal-datastore-default-policy-raid1
+          volumeMode: Filesystem
+  dlVmSecret:
+    type: CCI.Supervisor.Resource
+    properties:
+      context: ${resource.cciNamespace.id}
+      manifest:
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: secret-${env.shortDeploymentId}
+        stringData:
+          hostname: host-${env.shortDeploymentId}
+          password: ${input.password}

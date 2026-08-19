@@ -1,0 +1,13 @@
+{
+  "id" : "blueprint-resource-type-subscriber",
+  "type" : "SUBSCRIBABLE",
+  "eventTopicId" : "provider.resource.type.change",
+  "ownerId" : "service-account-tango-blueprint-serviceaccount",
+  "subscriberId" : "blueprint-resource-type-subscriber",
+  "blocking" : false,
+  "description" : "Event is fired when underlying resource type is updated",
+  "broadcast" : false,
+  "disabled" : false,
+  "system" : false,
+  "contextual" : false
+}

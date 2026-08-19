@@ -1,0 +1,7 @@
+{
+  "enabled" : true,
+  "scenarioCategory" : "Policies",
+  "subject" : "Rejected - {{ workItem.deploymentName }}",
+  "scenarioId" : "work-item-rejected",
+  "scenarioName" : "Work Item Rejected"
+}

@@ -1,0 +1,321 @@
+formatVersion: 2
+outputs:
+  __deploymentOverview:
+    value: |-
+
+      ## Ubuntu Server
+
+      Your Ubuntu Server was deployed successfully. Below is a table of useful information
+
+      #### Virtual Machines
+      <table class="table">
+        <tr>
+          <th>Name</th>
+          <th>Hostname</th>
+          <th>Domain</th>
+          <th>Status</th>
+          <th>Power State</th>
+          <th>Zone</th>
+          <th>Internal Address</th>
+          <th>Public Address</th>
+          <th>Class</th>
+          <th>Console</th>
+        </tr>
+        <tr>
+          <td><strong>{{resource.linux_vm.object.metadata.name}}</strong></td>
+          <td>{{resource.linux_vm.object.spec.network.hostName}}</td>
+          <td>{{resource.linux_vm.object.spec.network.domainName}}</td>
+          <td><span class="label label-success">Ready</span></td>
+          <td><span class="label"> {{resource.linux_vm.object.spec.powerState}} </span></td>
+          <td>{{resource.linux_vm.object.status.zone}}</td>
+          <td>{{resource.linux_vm.object.status.network.primaryIP4}}</td>
+          <td>%{if input.expose-ssh == true}${resource.loadbalancer[*].object.status.loadBalancer.ingress[0].ip[0]}%{else}-%{endif}</td>
+          <td><span class="label label-info"> {{resource.linux_vm.object.spec.className}} </span></td>
+          <td><a href="#/machines/remote-console/${env.projectName}/${input.namespace-name}/vm-${resource.Custom_computerName_1.computerName}" target="_blank">Open Console</a></td>
+        </tr>
+      </table>
+
+      #### SSH
+
+      %{if input.expose-ssh == true}
+          ${variable.user}@${resource.loadbalancer[*].object.status.loadBalancer.ingress[0].ip[0]}
+      %{else}
+          ${variable.user}@{{resource.linux_vm.object.status.network.primaryIP4}}
+      %{endif}
+
+      > **Disclaimer**: IP address may still be populating, if it's blank please come back in a minute.
+variables:
+  # Create a hostname prefix from the user's email. Dots are replaced with dashes to ensure a valid RFC 1123 hostname.
+  # This prefix can be replaced with a static string if desired.
+  hostname-prefix: ${replace(to_lower(split(env.requestedBy, '@')[0]), '.', '-')}
+  generated-hostname: ${substring(to_lower(variable.hostname-prefix + '-' + env.shortDeploymentId), 0, 14)}
+  user: ${propgroup.osconfig.osUsername}
+  domain: ${propgroup.osconfig.networkDomain}
+  timezone: ${propgroup.osconfig.networkTimezone}
+  nameservers: ${propgroup.osconfig.networkNameservers}
+  searchdomains: ${propgroup.osconfig.networkSearchDomains}
+  os-password-hash: ${secret.os-password-hash}
+  root-password-hash: ${secret.root-password-hash}
+  root-password: ${input.root-password}
+  operations-for-logs: ${propgroup.osconfig.operationsForLogsHost}
+  svc-account: ${propgroup.osconfig.windowsSvcAccount}
+  ad-group: ${propgroup.osconfig.adJoinGroup}
+  ad-join-password: ${secret.ad-join-password}
+inputs:
+  namespace-name:
+    type: string
+    title: Namespace
+    description: |
+      <h4>Namespace</h4> <p>Provide existing namespace name which is used as deployment target</p>
+    $data: /data/namespaces?projectId={{project}}
+  custom-hostname:
+    type: string
+    title: Custom Hostname
+    description: Leave blank to auto-generate a hostname. Use lowercase, numbers and hyphens only.
+    default: ''
+  vm-class:
+    type: string
+    title: Virtual Machine Size
+    description: |
+      <h4>Select a Virtual Machine Size</h4>
+      <p>
+      <table class="table table-vertical table-compact">
+        <tr>
+          <th class="left">Size Name</th>
+          <th class="left">Value</th>
+        </tr>
+        <tr>
+          <td class="left"><small>Extra Small<br>(2 vCPUs - 2 GiB MEM)</small></td>
+          <td class="left"><span class="label label-info">best-effort-xsmall</label></td>
+        </tr>
+        <tr>
+          <td class="left"><small>Small<br>(2 vCPUs - 4 GiB MEM)</small></td>
+          <td class="left"><span class="label label-info">best-effort-small</label></td>
+        </tr>
+        <tr>
+          <td class="left"><small>Medium<br>(2 vCPUs - 4 GiB MEM)</small></td>
+          <td class="left"><span class="label label-info">best-effort-medium</label></td>
+        </tr>
+        <tr>
+          <td class="left"><small>Large<br>(2 vCPUs - 2 GiB MEM)</small></td>
+          <td class="left"><span class="label label-info">best-effort-large</label></td>
+        </tr>
+      </table>
+      </p>
+    $data: /data/virtualmachineclasses?namespace={{namespace-name}}
+    default: best-effort-xsmall
+  storage-class:
+    type: string
+    title: Storage Class
+    description: |
+      <h4>Storage Class</h4> <p>Select the storage class for the virtual machine disks</p>
+    $data: /data/storageclasses?namespace={{namespace-name}}
+  vm-image:
+    type: string
+    title: Virtual Machine Image
+    description: Select a Virtual Machine Image
+    oneOf:
+      - title: Ubuntu 26.04 LTS (server-cloudimg)
+        const: vmi-a217f582984480b37
+      - title: Ubuntu 24.04 LTS (server-cloudimg)
+        const: vmi-07d1c89adeef4cd77
+      - title: Ubuntu 24.10 (server-cloudimg)
+        const: vmi-c6a7afb23da3e8793
+      - title: Ubuntu-25.10 (server-cloudimg)
+        const: vmi-dacb0335fb68240cb
+      - title: Ubuntu (OLD)
+        const: vmi-61b5d80cc2711abba
+    default: vmi-a217f582984480b37
+  expose-ssh:
+    type: boolean
+    title: Assign public ip
+  root-password:
+    type: string
+    title: Root Password
+    description: Leave blank to use the default hash from VCF Secrets
+    encrypted: true
+    default: ''
+  join-ad:
+    type: boolean
+    title: Join Active Directory
+    description: If checked, the system will be joined to the Active Directory domain
+    default: false
+  install-logs:
+    type: boolean
+    title: Install Aria Operations for Logs Agent
+    description: If checked, the vRealize/Aria Operations for Logs agent will be installed
+    default: false
+resources:
+  Custom_computerName_1:
+    type: Custom.computerName
+    metadata:
+      layoutPosition:
+        - 0
+        - 0
+    properties:
+      prefix: ${env.projectName}
+  namespace:
+    type: CCI.Supervisor.Namespace
+    metadata:
+      layoutPosition:
+        - 1
+        - 0
+    properties:
+      name: ${input.namespace-name}
+      existing: true
+  linux_vm:
+    type: CCI.Supervisor.Resource
+    dependsOn:
+      - secret
+      - loadbalancer
+      - Custom_computerName_1
+      - tags
+    metadata:
+      layoutPosition:
+        - 0
+        - 0
+    properties:
+      context: ${resource.namespace.id}
+      wait:
+        conditions:
+          - type: VirtualMachineCreated
+            status: 'True'
+      manifest:
+        apiVersion: vmoperator.vmware.com/v1alpha3
+        kind: VirtualMachine
+        metadata:
+          name: vm-${resource.Custom_computerName_1.computerName}
+          labels:
+            tier: production
+            vm-lb-selector: vm-${resource.Custom_computerName_1.computerName}
+            vm-selector: vm-${resource.Custom_computerName_1.computerName}
+        spec:
+          className: ${input.vm-class}
+          imageName: ${input.vm-image}
+          powerState: PoweredOn
+          storageClass: ${input.storage-class}
+          network:
+            hostName: ${resource.Custom_computerName_1.computerName}
+            domainName: ${variable.domain}
+            nameservers: ${variable.nameservers}
+            searchDomains: ${variable.searchdomains}
+          bootstrap:
+            cloudInit:
+              rawCloudConfig:
+                name: vm-${resource.Custom_computerName_1.computerName}-bootstrap-secret
+                key: cloud-config
+            policies:
+              - apiVersion: vsphere.policy.vmware.com/v1alpha1
+                kind: TagPolicy
+                name: mattias-policy
+  loadbalancer:
+    type: CCI.Supervisor.Resource
+    metadata:
+      layoutPosition:
+        - 1
+        - 0
+    properties:
+      count: ${input.expose-ssh == true ? 1:0}
+      context: ${resource.namespace.id}
+      manifest:
+        apiVersion: vmoperator.vmware.com/v1alpha3
+        kind: VirtualMachineService
+        metadata:
+          name: vm-lb-${resource.Custom_computerName_1.computerName}
+          namespace: ${input.namespace-name}
+        spec:
+          selector:
+            vm-lb-selector: vm-${resource.Custom_computerName_1.computerName}
+          type: LoadBalancer
+          ports:
+            - name: ssh
+              port: 22
+              protocol: TCP
+              targetPort: 22
+  secret:
+    type: CCI.Supervisor.Resource
+    metadata:
+      layoutPosition:
+        - 2
+        - 0
+    properties:
+      context: ${resource.namespace.id}
+      manifest:
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: vm-${resource.Custom_computerName_1.computerName}-bootstrap-secret
+          labels:
+            vm-selector: vm-${resource.Custom_computerName_1.computerName}
+        stringData:
+          cloud-config: |
+            #cloud-config
+            timezone: ${variable.timezone}
+            fqdn: ${resource.Custom_computerName_1.computerName}.${variable.domain}
+            ssh_pwauth: true
+            chpasswd:
+              expire: false
+              users:
+                - ${input.root-password != "" ? '{name: root, password: "' + variable.root-password + '", type: text}':'{name: root, password: "' + variable.root-password-hash + '"}'}
+            users:
+              - name: ${variable.user}
+                gecos: ${variable.user}
+                lock_passwd: false
+                groups: sudo, users, admin
+                shell: /bin/bash
+                sudo: ALL=(ALL) NOPASSWD:ALL
+                passwd: ${variable.os-password-hash}
+            package_upgrade: true
+            package_update: true
+            package_reboot_if_required: true
+            packages:
+              - sssd-ad
+              - sssd-tools
+              - realmd
+              - adcli
+              - samba-common-bin 
+            runcmd:
+              - |
+                if [ "${input.join-ad}" = "true" ]; then
+                  realm -v discover ${variable.domain}
+                  echo "${variable.ad-join-password}" | realm join --membership-software=samba -U ${variable.svc-account} ${variable.domain}
+                  echo "%local-admins@sdemo.lan ALL=(ALL:ALL) ALL" >> /etc/sudoers.d/local-admins
+                  echo "%local-admins ALL=(ALL:ALL) ALL" >> /etc/sudoers.d/local-admins
+                  pam-auth-update --enable mkhomedir
+                  sed -i -E 's/^use_fully_qualified_names\s*=.*/use_fully_qualified_names = False/' /etc/sssd/sssd.conf
+                  echo "GSSAPIAuthentication yes" > /etc/ssh/sshd_config.d/99-ad-sso.conf
+                  echo "GSSAPIStrictAcceptorCheck no" >> /etc/ssh/sshd_config.d/99-ad-sso.conf
+                  systemctl restart sssd
+                  systemctl restart ssh.socket ssh.service                  
+                else
+                  echo "Skipping Active Directory join"
+                fi
+              - |
+                if [ "${input.install-logs}" = "true" ]; then
+                  wget https://${variable.operations-for-logs}/api/v1/agent/packages/types/deb --no-check-certificate -O /tmp/liagent-current.deb --quiet
+                  SERVERHOST=${variable.operations-for-logs} SERVERPROTO=cfapi SERVERPORT=9000 LIAGENT_AUTOUPDATE=yes LIAGENT_SSL=no dpkg -i /tmp/liagent-current.deb > /dev/null 2>&1
+                else
+                  echo "Skipping Aria Operations for Logs agent installation"
+                fi
+            power_state:
+              delay: now
+              mode: reboot
+              message: Rebooting the OS
+              condition: if [ -e /var/run/reboot-required ]; then exit 0; else exit 1; fi
+  tags:
+    type: CCI.Supervisor.Resource
+    metadata:
+      layoutPosition:
+        - 3
+        - 0
+    properties:
+      context: ${resource.namespace.id}
+      manifest:
+        apiVersion: vsphere.policy.vmware.com/v1alpha1
+        kind: TagPolicy
+        metadata:
+          name: mattias-policy
+          # namespace: ${input.namespace-name}
+        spec:
+          tags:
+            - urn:vmomi:InventoryServiceTag:13feb5a3-d43c-4c6c-a3f3-2c3f70d2f26a:GLOBAL

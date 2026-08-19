@@ -1,0 +1,116 @@
+{
+  "id" : "19ba998d-71fe-42af-bad0-ef7591671a10",
+  "displayName" : "Harbor Project v2",
+  "description" : "",
+  "resourceType" : "Custom.harbor.v2",
+  "status" : "RELEASED",
+  "orgId" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "schemaType" : "VRO_USER_DEFINED",
+  "mainActions" : {
+    "create" : {
+      "id" : "6408ad23-c80e-42d6-8472-29148f4e9c94",
+      "name" : "Create Harbor Project V2",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "projectName",
+        "description" : "Namnet på projektet som ska skapas"
+      }, {
+        "type" : "string",
+        "name" : "adminGroupDn",
+        "description" : "(Frivillig) DN för LDAP-gruppen, krävs om typ är LDAP."
+      }, {
+        "type" : "string",
+        "name" : "developerGroupDn",
+        "description" : "(Frivillig) DN för LDAP-gruppen, krävs om typ är LDAP."
+      } ],
+      "outputParameters" : [ {
+        "type" : "string",
+        "name" : "robotName"
+      }, {
+        "type" : "string",
+        "name" : "robotSecret"
+      }, {
+        "type" : "number",
+        "name" : "projectId"
+      }, {
+        "type" : "string",
+        "name" : "groupIds"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "read" : {
+      "id" : "de48c0a7-3a63-486d-9c67-c76d08866496",
+      "name" : "Read Harbor Project v2",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "number",
+        "name" : "projectIdIn"
+      } ],
+      "outputParameters" : [ {
+        "type" : "number",
+        "name" : "projectIdOut"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "delete" : {
+      "id" : "d6cd3071-837e-440e-a96d-f5aceefcc2b5",
+      "name" : "Destroy Harbor Project v2",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "projectName",
+        "description" : "Namnet på projektet som ska raderas"
+      }, {
+        "type" : "string",
+        "name" : "groupIds",
+        "description" : "JSON-sträng med ID:n för de användargrupper som ska raderas"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    }
+  },
+  "properties" : {
+    "type" : "object",
+    "properties" : {
+      "adminGroupDn" : {
+        "type" : "string",
+        "title" : "(Frivillig) DN för LDAP-gruppen, krävs om typ är LDAP."
+      },
+      "projectName" : {
+        "type" : "string",
+        "title" : "Namnet på projektet som ska skapas"
+      },
+      "developerGroupDn" : {
+        "type" : "string",
+        "title" : "(Frivillig) DN för LDAP-gruppen, krävs om typ är LDAP."
+      },
+      "robotName" : {
+        "type" : "string",
+        "title" : "robotName",
+        "computed" : true
+      },
+      "robotSecret" : {
+        "type" : "string",
+        "title" : "robotSecret",
+        "computed" : true
+      },
+      "projectId" : {
+        "type" : "number",
+        "title" : "projectId",
+        "computed" : true
+      },
+      "groupIds" : {
+        "type" : "string",
+        "title" : "groupIds",
+        "computed" : true
+      },
+      "isPublic" : {
+        "type" : "boolean",
+        "title" : "isPublic",
+        "default" : true
+      }
+    },
+    "required" : [ ]
+  },
+  "name" : "Custom.harbor.v2"
+}

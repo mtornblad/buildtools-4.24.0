@@ -1,0 +1,240 @@
+{
+  "layout": {
+    "pages": [
+      {
+        "id": "page_general",
+        "title": "General",
+        "sections": [
+          {
+            "id": "section_name",
+            "fields": [
+              {
+                "id": "name",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_administrators",
+            "fields": [
+              {
+                "id": "administrators",
+                "display": "multiSelect",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_advancedUsers",
+            "fields": [
+              {
+                "id": "advancedUsers",
+                "display": "multiSelect",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_users",
+            "fields": [
+              {
+                "id": "users",
+                "display": "multiSelect",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_cpuLimit",
+            "fields": [
+              {
+                "id": "cpuLimit",
+                "display": "decimalField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_memLimit",
+            "fields": [
+              {
+                "id": "memLimit",
+                "display": "decimalField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_storageLimit",
+            "fields": [
+              {
+                "id": "storageLimit",
+                "display": "decimalField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          }
+        ],
+        "state": {}
+      }
+    ]
+  },
+  "schema": {
+    "name": {
+      "label": "Name",
+      "description": "Project name",
+      "signpost": "Project name",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "placeholder": "Name of project",
+      "constraints": {
+        "required": true
+      }
+    },
+    "administrators": {
+      "label": "Administrators",
+      "description": "Select administrators for project",
+      "signpost": "Select administrators for project",
+      "type": {
+        "dataType": "string",
+        "isMultiple": true
+      },
+      "valueList": {
+        "id": "/data/vro-actions/se.ts.test/getUserAndGroups",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "tier": "`tier1`"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "advancedUsers": {
+      "label": "Advanced Users",
+      "description": "Select advanced users for project",
+      "signpost": "Select advanced users for project",
+      "type": {
+        "dataType": "string",
+        "isMultiple": true
+      },
+      "valueList": {
+        "id": "/data/vro-actions/se.ts.test/getUserAndGroups",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "tier": "`tier1`"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "users": {
+      "label": "Users",
+      "description": "Select users for project",
+      "signpost": "Select users for project",
+      "type": {
+        "dataType": "string",
+        "isMultiple": true
+      },
+      "valueList": {
+        "id": "/data/vro-actions/se.ts.test/getUserAndGroups",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "tier": "`tier2`"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "cpuLimit": {
+      "label": "CPU Limit (GHz)",
+      "type": {
+        "dataType": "decimal",
+        "isMultiple": false
+      },
+      "default": 20,
+      "constraints": {
+        "max-value": 128
+      }
+    },
+    "memLimit": {
+      "label": "Memory Limit (GB)",
+      "type": {
+        "dataType": "decimal",
+        "isMultiple": false
+      },
+      "default": 20,
+      "constraints": {
+        "max-value": 512
+      }
+    },
+    "storageLimit": {
+      "label": "Storage Limit (GB)",
+      "type": {
+        "dataType": "decimal",
+        "isMultiple": false
+      },
+      "default": 200,
+      "constraints": {
+        "max-value": 2048
+      }
+    }
+  },
+  "options": {
+    "externalValidations": []
+  }
+}

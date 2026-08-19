@@ -1,0 +1,12 @@
+{
+  "id" : "deployment.action.post.subscription",
+  "type" : "SUBSCRIBABLE",
+  "eventTopicId" : "deployment.action.post",
+  "ownerId" : "service-account-tango-blueprint-serviceaccount",
+  "subscriberId" : "deployment.action.post.subscription",
+  "blocking" : false,
+  "broadcast" : false,
+  "disabled" : false,
+  "system" : false,
+  "contextual" : false
+}

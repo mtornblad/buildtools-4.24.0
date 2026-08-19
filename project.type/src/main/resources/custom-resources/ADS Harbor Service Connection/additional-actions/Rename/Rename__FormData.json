@@ -1,0 +1,95 @@
+{
+  "tenant" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "id" : "39cbd4f0-db14-4408-8201-449f2a1689c0",
+  "name" : "renameAdsHarborServiceConnection",
+  "form" : {
+    "layout" : {
+      "pages" : [ {
+        "id" : "page_1",
+        "title" : "General",
+        "sections" : [ {
+          "id" : "section_0",
+          "fields" : [ {
+            "id" : "organization",
+            "display" : "textField",
+            "state" : {
+              "visible" : true,
+              "read-only" : false
+            },
+            "signpostPosition" : "right-middle"
+          } ]
+        }, {
+          "id" : "section_1",
+          "fields" : [ {
+            "id" : "project",
+            "display" : "textField",
+            "signpostPosition" : "right-middle"
+          } ]
+        }, {
+          "id" : "section_2",
+          "fields" : [ {
+            "id" : "newEndpointName",
+            "display" : "textField",
+            "signpostPosition" : "right-middle"
+          } ]
+        }, {
+          "id" : "section_lfe99raw",
+          "fields" : [ {
+            "id" : "serviceEnpointId",
+            "display" : "textField",
+            "state" : {
+              "visible" : true,
+              "read-only" : false
+            },
+            "signpostPosition" : "right-middle"
+          } ]
+        } ]
+      } ]
+    },
+    "schema" : {
+      "organization" : {
+        "label" : "organization",
+        "type" : {
+          "dataType" : "string",
+          "isMultiple" : false
+        },
+        "constraints" : { }
+      },
+      "project" : {
+        "label" : "project",
+        "type" : {
+          "dataType" : "string",
+          "isMultiple" : false
+        },
+        "constraints" : { }
+      },
+      "newEndpointName" : {
+        "label" : "newEndpointName",
+        "type" : {
+          "dataType" : "string",
+          "isMultiple" : false
+        },
+        "constraints" : { }
+      },
+      "serviceEnpointId" : {
+        "label" : "serviceEnpointId",
+        "type" : {
+          "dataType" : "string",
+          "isMultiple" : false
+        },
+        "constraints" : {
+          "required" : false
+        }
+      }
+    },
+    "options" : {
+      "externalValidations" : [ ]
+    }
+  },
+  "sourceType" : "resource.action",
+  "sourceId" : "Custom.adsHarborServiceConnection.custom.renameadsharborserviceconnection",
+  "type" : "requestForm",
+  "status" : "ON",
+  "formFormat" : "JSON",
+  "externalSourceFormSchemas" : [ ]
+}

@@ -1,0 +1,7 @@
+{
+  "enabled" : true,
+  "scenarioCategory" : "Policies",
+  "subject" : "Waiting for input - {{ workItem.deploymentName }}",
+  "scenarioId" : "work-item-create-requester",
+  "scenarioName" : "Pending Work Item (Notification sent to requester)"
+}

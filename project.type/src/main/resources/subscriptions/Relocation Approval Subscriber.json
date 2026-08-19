@@ -1,0 +1,15 @@
+{
+  "id" : "relocation-service-deployment-onboarding-approval",
+  "name" : "Relocation Approval Subscriber",
+  "type" : "SUBSCRIBABLE",
+  "eventTopicId" : "relocation-service.deployment.approval",
+  "ownerId" : "service-account-relocation-serviceaccount",
+  "subscriberId" : "relocation-service",
+  "blocking" : false,
+  "description" : "Relocation Service subscription for policy approvals",
+  "timeout" : 5,
+  "broadcast" : false,
+  "disabled" : false,
+  "system" : false,
+  "contextual" : false
+}

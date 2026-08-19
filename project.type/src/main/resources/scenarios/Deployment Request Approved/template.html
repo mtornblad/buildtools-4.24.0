@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <title></title>
+</head>
+<body style='background: #fafafa'>
+<table align='center' border='0' cellspacing='0' cellpadding='0' style='font-family: Metropolis, Avenir Next, Helvetica Neue, Arial, sans-serif;border-collapse:collapse;'>
+    <tbody>
+    {{{__header}}}
+    <tr style='height:45.0pt'>
+        <td width='623' valign='middle' style='background:#314351;padding: 0in 0pt 5.4pt 11pt;height:31.5pt'>
+            <p style='background:#314351'>
+                <span style='font-size:18.0pt;color:#fafafa'>
+                    "{{ deploymentApprovalRequest.actionDescription }}" ({{ deploymentApprovalRequest.action }}) on {{ deploymentApprovalRequest.deploymentName }} is Approved
+                </span>
+            </p>
+        </td>
+    </tr>
+    <tr style='background: #ffffff'>
+        <td width='623' valign='middle' style='width:467.5pt;border:none;padding:0in 5.4pt 0in 5.4pt;border-color: #999;'>
+            <table border='0' cellspacing='0' cellpadding='0' style='font-family: Metropolis, Avenir Next, Helvetica Neue, Arial, sans-serif;border-collapse:collapse;font-size: 11pt;line-height: 18pt;'>
+                <tbody>
+                <br>
+                <tr style='height:27.85pt'>
+                    <td width='608' valign='middle' style='width:455.9pt;padding:0in 5.4pt 0in 5.4pt;height:27.85pt'>
+                        <p>
+                            <span style='color:#666666'>
+                                Your <b> "{{ deploymentApprovalRequest.actionDescription }}" ({{ deploymentApprovalRequest.action }}) </b>  request on <b> {{ deploymentApprovalRequest.deploymentName }} </b> is <b> Approved </b>.
+                            </span>
+                        </p>
+                        <p>
+                            <span style='color:#666666'> <a href="{{ deploymentApprovalRequest.vcfaDeploymentRequestUrl }}">click here</a> to see your request.</span>
+                        </p>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+    {{{__footer}}}
+    </tbody>
+</table>
+</body>
+</html>

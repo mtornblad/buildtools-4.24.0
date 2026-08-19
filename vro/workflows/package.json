@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@vmware-pscoe/vro-scripting-api": "file:../../../.m2/repository/com/vmware/pscoe/iac/vro-scripting-api/4.24.0/vro-scripting-api-4.24.0.tgz",
+    "@vmware-pscoe/vropkg": "file:../../../.m2/repository/com/vmware/pscoe/iac/vropkg/4.24.0/vropkg-4.24.0.tgz",
+    "@vmware-pscoe/vrotest": "file:../../../.m2/repository/com/vmware/pscoe/iac/vrotest/4.24.0/vrotest-4.24.0.tgz"
+  }
+}

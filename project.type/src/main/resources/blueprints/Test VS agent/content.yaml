@@ -1,0 +1,304 @@
+# This blueprint is not meant to be an optimal production blueprint, but rather be a MVP/POC blueprint to showcase some of the capabilities in VCF Automation. To make it work there are some things that can not currently (9.0.2) be fetched dynamically that you need to input.
+# most of these values are under variables: , but you also need to edit the "vmi-" for your windows image in the content catalogue.
+# you also need to create a secret under "Administer" -> "Secrets" called ad-join-password
+# the image used can be created by simply creating a virtual machine, installing windows, installing vmware-tools, and then shutting the vm down.
+# then clone the VM to content catalogue, as an OVF file. It should be available in VCFA after this.
+#
+# HOW-TO: Use Property Groups for environment-specific values.
+#
+# To make this blueprint reusable, environment-specific values like domain names or IP addresses
+# are managed via Property Groups in VCF Automation.
+#
+# 1. In VCF Automation, navigate to "Build & Deploy" -> "Blueprint Design" -> "Property Groups".
+# 2. Click "New" and choose "Constant Values".
+#    - Name: osconfig
+# 3. Add the following properties and your corresponding values:
+#    - networkDomain:           (Type: String, e.g., your-ad-domain.local)
+#    - networkNameservers:      (Type: Array, entered as YAML list, e.g.:)
+#                                 - 192.168.0.1
+#                                 - 192.168.0.2
+#    - networkSearchDomains:    (Type: Array, entered as YAML list, e.g.:)
+#                                 - your-ad-domain.local
+#                                 - other-domain.local
+#    - windowsSvcAccount:       (Type: String, e.g., svc-ad-join)
+#    - windowsProductKey:       (Type: String, e.g., xxxxx-xxxxx-xxxxx-xxxxx-xxxxx)
+#    - operationsForLogsHost:   (Type: String, e.g., logs.your-domain.local)
+#    - hostnamePrefix:          (Type: String, e.g., win)
+# 4. Save the Property Group.
+#
+# The blueprint will now fetch these values automatically using ${propgroup.osconfig.propertyName}.
+#
+# HOW-TO: Use Secrets for sensitive values.
+#
+# To securely manage passwords and keys, this blueprint relies on VCF Automation Secrets.
+#
+# 1. In VCF Automation, navigate to "Administer" -> "Secrets".
+# 2. Click "New Secret".
+# 3. Create the following secrets and ensure they are assigned to your project:
+#    - Name: local-admin-password     (Value: The default local administrator password)
+#    - Name: ad-join-password         (Value: The password for the AD service account)
+# 4. The blueprint will securely fetch these using ${secret.secretName}.
+#
+# Note: The default fallback local administrator password is 'VMw@re1!'.
+formatVersion: 2
+outputs:
+  __deploymentOverview:
+    value: |-
+
+      ## Windows Server
+
+      Your Windows Server was deployed successfully. Below is a table of useful information
+
+      #### Virtual Machines
+      <table class="table">
+        <tr>
+          <th>Name</th>
+          <th>Hostname</th>
+          <th>Domain</th>
+          <th>Status</th>
+          <th>Power State</th>
+          <th>Zone</th>
+          <th>Internal Address</th>
+          <th>Public Address</th>
+          <th>Class</th>
+          <th>Console</th>
+        </tr>
+        <tr>
+          <td><strong>{{resource.windows_vm.object.metadata.name}}</strong></td>
+          <td>{{resource.windows_vm.object.spec.network.hostName}}</td>
+          <td>{{resource.windows_vm.object.spec.network.domainName}}</td>
+          <td><span class="label label-success">Ready</span></td>
+          <td><span class="label"> {{resource.windows_vm.object.spec.powerState}} </span></td>
+          <td>{{resource.windows_vm.object.status.zone}}</td>
+          <td>{{resource.windows_vm.object.status.network.primaryIP4}}</td>
+          <td>%{if input.expose-rdp == true}${resource.loadbalancer[*].object.status.loadBalancer.ingress[0].ip[0]}%{else}-%{endif}</td>
+          <td><span class="label label-info"> {{resource.windows_vm.object.spec.className}} </span></td>
+          <td><a href="#/machines/remote-console/${env.projectName}/${input.namespace-name}/vm-${variable.hostname}" target="_blank">Open Console</a></td>
+        </tr>
+      </table>
+
+      #### RDP
+
+      %{if input.expose-rdp == true}
+          ${variable.user}@${resource.loadbalancer[*].object.status.loadBalancer.ingress[0].ip[0]}
+      %{else}
+          ${variable.user}@{{resource.windows_vm.object.status.network.primaryIP4}}
+      %{endif}
+
+      > **Disclaimer**: IP address may still be populating, if it's blank please come back in a minute.
+variables:
+  # Create a hostname prefix from the user's email. Dots are replaced with dashes to ensure a valid RFC 1123 hostname.
+  # This prefix can be replaced with a static string if desired.
+  # hostname-prefix: ${replace(to_lower(split(env.requestedBy, '@')[0]), '.', '-')}
+  hostname-prefix: ${propgroup.osconfig.hostnamePrefix}
+  generated-hostname: ${substring(to_lower(variable.hostname-prefix + '-' + env.shortDeploymentId), 0, 14)}
+  hostname: ${input.custom-hostname != "" ? input.custom-hostname:variable.generated-hostname}
+  user: ${propgroup.osconfig.osUsername}
+  nameservers: ${propgroup.osconfig.networkNameservers}
+  domain: ${propgroup.osconfig.networkDomain}
+  searchdomains: ${propgroup.osconfig.networkSearchDomains}
+  svc-account: ${propgroup.osconfig.windowsSvcAccount}
+  operations-for-logs: ${propgroup.osconfig.operationsForLogsHost}
+  ms-product-key: ${matches(propgroup.osconfig.windowsProductKey, '^[a-zA-Z0-9]{5}-[a-zA-Z0-9]{5}-[a-zA-Z0-9]{5}-[a-zA-Z0-9]{5}-[a-zA-Z0-9]{5}$') ? propgroup.osconfig.windowsProductKey:""}
+  local-admin-password: ${input.local-admin-password != "" ? input.local-admin-password:secret.local-admin-password}
+  ad-join-password: ${secret.ad-join-password}
+  ad-ident:
+    joinDomain: ${variable.domain}
+    domainAdmin: ${variable.svc-account}
+    domainAdminPassword:
+      name: vm-${variable.hostname}-bootstrap-secret
+      key: domainAdminPassword
+  wg-ident:
+    joinWorkgroup: WORKGROUP
+  userdata-with-key:
+    fullName: fullName
+    orgName: orgName
+    productID:
+      name: vm-${variable.hostname}-bootstrap-secret
+      key: productID
+  userdata-without-key:
+    fullName: fullName
+    orgName: orgName
+inputs:
+  namespace-name:
+    type: string
+    title: Namespace
+    description: |
+      <h4>Namespace</h4> <p>Provide existing namespace name which is used as deployment target</p>
+    $data: /data/namespaces?projectId={{project}}
+  custom-hostname:
+    type: string
+    title: Custom Hostname
+    description: Leave blank to auto-generate a hostname. Use lowercase, numbers and hyphens only.
+    default: ''
+  vm-class:
+    type: string
+    title: Virtual Machine Size
+    description: |
+      <h4>Select a Virtual Machine Size</h4>
+      <p>
+      <table class="table table-vertical table-compact">
+        <tr>
+          <th class="left">Size Name</th>
+          <th class="left">Value</th>
+        </tr>
+        <tr>
+          <td class="left"><small>Extra Small<br>(2 vCPUs - 2 GiB MEM)</small></td>
+          <td class="left"><span class="label label-info">best-effort-xsmall</label></td>
+        </tr>
+        <tr>
+          <td class="left"><small>Small<br>(2 vCPUs - 4 GiB MEM)</small></td>
+          <td class="left"><span class="label label-info">best-effort-small</label></td>
+        </tr>
+        <tr>
+          <td class="left"><small>Medium<br>(2 vCPUs - 4 GiB MEM)</small></td>
+          <td class="left"><span class="label label-info">best-effort-medium</label></td>
+        </tr>
+        <tr>
+          <td class="left"><small>Large<br>(2 vCPUs - 2 GiB MEM)</small></td>
+          <td class="left"><span class="label label-info">best-effort-large</label></td>
+        </tr>
+      </table>
+      </p>
+    $data: /data/virtualmachineclasses?namespace={{namespace-name}}
+    default: best-effort-xsmall
+  storage-class:
+    type: string
+    title: Storage Class
+    description: |
+      <h4>Storage Class</h4> <p>Select the storage class for the virtual machine disks</p>
+    $data: /data/storageclasses?namespace={{namespace-name}}
+  vm-image:
+    type: string
+    title: Virtual Machine Image
+    description: Select a Virtual Machine Image
+    oneOf:
+      - title: Windows 2025
+        const: vmi-d08aea7ba30efbe89
+      - title: Windows 2022
+        const: vmi-4ed19adf250424280
+      - title: Windows 2025 (OLD)
+        const: vmi-c053ea6935fada0d1
+    default: vmi-d08aea7ba30efbe89
+  expose-rdp:
+    type: boolean
+    title: Assign public IP for RDP
+  local-admin-password:
+    type: string
+    title: Local Admin Password
+    description: Leave blank to use the default password from VCF Secrets
+    encrypted: true
+    default: ''
+  join-ad:
+    type: boolean
+    title: Join Active Directory
+    description: If checked, the system will be joined to the Active Directory domain
+    default: true
+  install-logs:
+    type: boolean
+    title: Install Aria Operations for Logs Agent
+    description: If checked, the vRealize/Aria Operations for Logs agent will be installed
+    default: false
+resources:
+  namespace:
+    type: CCI.Supervisor.Namespace
+    metadata:
+      layoutPosition:
+        - 0
+        - 0
+    properties:
+      name: ${input.namespace-name}
+      existing: true
+  windows_vm:
+    type: CCI.Supervisor.Resource
+    dependsOn:
+      - secret
+      - loadbalancer
+    metadata:
+      layoutPosition:
+        - 0
+        - 0
+    properties:
+      context: ${resource.namespace.id}
+      wait:
+        conditions:
+          - type: VirtualMachineCreated
+            status: 'True'
+      manifest:
+        apiVersion: vmoperator.vmware.com/v1alpha3
+        kind: VirtualMachine
+        metadata:
+          name: vm-${variable.hostname}
+          namespace: ${input.namespace-name}
+          labels:
+            vm-lb-selector: vm-${variable.hostname}
+            vm-selector: vm-${variable.hostname}
+        spec:
+          className: ${input.vm-class}
+          # Friendly image name: tpl-win2022
+          imageName: ${input.vm-image}
+          storageClass: ${input.storage-class}
+          powerState: PoweredOn
+          network:
+            hostName: ${variable.hostname}
+            domainName: ${input.join-ad ? variable.domain:""}
+            nameservers: ${variable.nameservers}
+            searchDomains: ${variable.searchdomains}
+          bootstrap:
+            sysprep:
+              sysprep:
+                guiUnattended:
+                  # Workaround for an issue where the password is not set (blank password issue), solved with enabling autologon
+                  autoLogon: true
+                  autoLogonCount: 1
+                  password:
+                    name: vm-${variable.hostname}-bootstrap-secret
+                    key: password
+                  commands:
+                    - powershell.exe -ExecutionPolicy Bypass -Command "if ('${input.install-logs}' -eq 'true') { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; [Net.ServicePointManager]::ServerCertificateValidationCallback = {$true}; Invoke-WebRequest -Uri 'https://${variable.operations-for-logs}/api/v1/agent/packages/types/msi' -UseBasicParsing -OutFile 'C:\liagent.msi'; Start-Process msiexec.exe -ArgumentList '/i C:\liagent.msi SERVERHOST=${variable.operations-for-logs} SERVERPROTO=cfapi SERVERPORT=9000 LIAGENT_AUTOUPDATE=yes LIAGENT_SSL=no /qn' -Wait }"
+                userData: ${variable.ms-product-key != "" ? variable.userdata-with-key:variable.userdata-without-key}
+                identification: ${input.join-ad ? variable.ad-ident:variable.wg-ident}
+  loadbalancer:
+    type: CCI.Supervisor.Resource
+    metadata:
+      layoutPosition:
+        - 1
+        - 0
+    properties:
+      count: ${input.expose-rdp == true ? 1:0}
+      context: ${resource.namespace.id}
+      manifest:
+        apiVersion: vmoperator.vmware.com/v1alpha3
+        kind: VirtualMachineService
+        metadata:
+          name: vm-lb-${variable.hostname}
+          namespace: ${input.namespace-name}
+        spec:
+          selector:
+            vm-lb-selector: vm-${variable.hostname}
+          type: LoadBalancer
+          ports:
+            - name: rdp
+              port: 3389
+              protocol: TCP
+              targetPort: 3389
+  secret:
+    type: CCI.Supervisor.Resource
+    metadata:
+      layoutPosition:
+        - 2
+        - 0
+    properties:
+      context: ${resource.namespace.id}
+      manifest:
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: vm-${variable.hostname}-bootstrap-secret
+          namespace: ${input.namespace-name}
+          labels:
+            vm-selector: vm-${variable.hostname}
+        stringData:
+          productID: ${variable.ms-product-key}
+          password: ${variable.local-admin-password}
+          domainAdminPassword: ${variable.ad-join-password}

@@ -1,0 +1,7 @@
+{
+  "enabled" : true,
+  "scenarioCategory" : "Policies",
+  "subject" : "Lease Expiring",
+  "scenarioId" : "deployment-lease-expiring",
+  "scenarioName" : "Deployment Lease Expiring"
+}

@@ -1,0 +1,38 @@
+{
+  "id" : "Custom.harbor.custom.repair",
+  "name" : "Repair",
+  "displayName" : "Repair Harbor Project",
+  "providerName" : "vro-workflow",
+  "resourceType" : "Custom.harbor",
+  "status" : "RELEASED",
+  "orgId" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "runnableItem" : {
+    "id" : "094345d2-18eb-46da-b785-bf856616fbc7",
+    "name" : "Create Harbor Project",
+    "type" : "vro.workflow",
+    "inputParameters" : [ {
+      "type" : "string",
+      "name" : "projectName",
+      "description" : "Namnet på projektet som ska skapas"
+    }, {
+      "type" : "string",
+      "name" : "adminGroupDn",
+      "description" : "(Frivillig) DN för LDAP-gruppen, krävs om typ är LDAP."
+    }, {
+      "type" : "string",
+      "name" : "developerGroupDn",
+      "description" : "(Frivillig) DN för LDAP-gruppen, krävs om typ är LDAP."
+    } ],
+    "outputParameters" : [ {
+      "type" : "string",
+      "name" : "robotName"
+    }, {
+      "type" : "string",
+      "name" : "robotSecret"
+    }, {
+      "type" : "number",
+      "name" : "projectId"
+    } ],
+    "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+  }
+}

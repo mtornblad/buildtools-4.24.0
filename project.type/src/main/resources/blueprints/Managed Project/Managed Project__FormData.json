@@ -1,0 +1,312 @@
+{
+  "layout": {
+    "pages": [
+      {
+        "id": "page_general",
+        "title": "General",
+        "sections": [
+          {
+            "id": "section_name",
+            "fields": [
+              {
+                "id": "name",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_administrators",
+            "fields": [
+              {
+                "id": "administrators",
+                "display": "multiSelect",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_advancedUsers",
+            "fields": [
+              {
+                "id": "advancedUsers",
+                "display": "multiSelect",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_users",
+            "fields": [
+              {
+                "id": "users",
+                "display": "multiSelect",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_8a6cde32",
+            "fields": [
+              {
+                "id": "cpuLimit",
+                "display": "decimalField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_86a10e17",
+            "fields": [
+              {
+                "id": "memLimit",
+                "display": "decimalField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_543c0993",
+            "fields": [
+              {
+                "id": "storageLimit",
+                "display": "decimalField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_5fb41e16",
+            "fields": [
+              {
+                "id": "deployUbuntu",
+                "display": "checkbox",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_0a5534e3",
+            "fields": [
+              {
+                "id": "team",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_c13f7065",
+            "fields": [
+              {
+                "id": "clusterVmClass",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schema": {
+    "name": {
+      "label": "Name",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "constraints": {
+        "required": true,
+        "min-value": 4,
+        "max-value": 32,
+        "pattern": {
+          "value": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+          "message": "Constraint Description: must be compliant with ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$ regular expression."
+        }
+      }
+    },
+    "administrators": {
+      "label": "Administrators",
+      "type": {
+        "dataType": "string",
+        "isMultiple": true
+      },
+      "valueList": {
+        "id": "/data/vro-actions/se.ts.test/getUserAndGroups",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "tier": "`tier1`"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "advancedUsers": {
+      "label": "Advanced Users",
+      "type": {
+        "dataType": "string",
+        "isMultiple": true
+      },
+      "valueList": {
+        "id": "/data/vro-actions/se.ts.test/getUserAndGroups",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "tier": "`tier1`"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "users": {
+      "label": "Users",
+      "type": {
+        "dataType": "string",
+        "isMultiple": true
+      },
+      "valueList": {
+        "id": "/data/vro-actions/se.ts.test/getUserAndGroups",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "tier": "`tier2`"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "cpuLimit": {
+      "label": "CPU Limit (GHz)",
+      "signpost": "CPU Limit in GHz, max 128",
+      "type": {
+        "dataType": "decimal",
+        "isMultiple": false
+      },
+      "default": 20,
+      "constraints": {
+        "max-value": 128
+      }
+    },
+    "memLimit": {
+      "label": "Memory Limit (GB)",
+      "signpost": "Memory Limit in GB, max 512",
+      "type": {
+        "dataType": "decimal",
+        "isMultiple": false
+      },
+      "default": 20,
+      "constraints": {
+        "max-value": 512
+      }
+    },
+    "storageLimit": {
+      "label": "Storage Limit (GB)",
+      "signpost": "Storage Limit in GB, max 2048",
+      "type": {
+        "dataType": "decimal",
+        "isMultiple": false
+      },
+      "default": 200,
+      "constraints": {
+        "max-value": 2048
+      }
+    },
+    "deployUbuntu": {
+      "label": "Deploy Ubuntu machine",
+      "type": {
+        "dataType": "boolean",
+        "isMultiple": false
+      },
+      "constraints": {}
+    },
+    "team": {
+      "label": "Team",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "placeholder": "Team name",
+      "constraints": {
+        "required": false
+      }
+    },
+    "clusterVmClass": {
+      "label": "Cluster VM Class",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "valueList": {
+        "id": "se.ts.test/getConstantVmClasses",
+        "type": "scriptAction",
+        "parameters": []
+      }
+    }
+  },
+  "options": {
+    "externalValidations": []
+  }
+}

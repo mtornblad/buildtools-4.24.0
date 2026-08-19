@@ -1,0 +1,7 @@
+{
+  "enabled" : true,
+  "scenarioCategory" : "Policies",
+  "subject" : "Answered - {{ workItem.deploymentName }}",
+  "scenarioId" : "work-item-answered",
+  "scenarioName" : "Work Item Answered"
+}

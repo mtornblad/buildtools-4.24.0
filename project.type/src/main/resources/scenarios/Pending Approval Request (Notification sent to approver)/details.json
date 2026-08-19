@@ -1,0 +1,7 @@
+{
+  "enabled" : true,
+  "scenarioCategory" : "Policies",
+  "subject" : "Waiting for your approval - {{ deploymentApprovalRequest.deploymentName }} - {{ deploymentApprovalRequest.action }}",
+  "scenarioId" : "deployment-approval-request-create-approvers",
+  "scenarioName" : "Pending Approval Request (Notification sent to approver)"
+}

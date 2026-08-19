@@ -1,0 +1,129 @@
+formatVersion: 1
+inputs:
+  name:
+    type: string
+    description: Cluster name
+    title: Name
+  namespace:
+    type: string
+    description: What namespace you would like to deploy to.
+    title: Namespace
+    $data: /data/namespaces
+  virtualmachineclasses:
+    title: Machine Class
+    type: string
+    $data: /data/virtualmachineclasses?namespace={{namespace}}
+  storageclasses:
+    title: Storage Class
+    type: string
+    $data: /data/storageclasses?namespace={{namespace}}
+  ctrlreplicas:
+    title: Controlplane Replicas
+    type: number
+    default: 1
+  wrkreplicas:
+    title: Worker Replicas
+    type: number
+    default: 1
+resources:
+  CCI_Supervisor_Namespace_1:
+    type: CCI.Supervisor.Namespace
+    metadata:
+      layoutPosition:
+        - 0
+        - 0
+    properties:
+      name: ${input.namespace}
+      existing: true
+  Secret_1:
+    type: CCI.Supervisor.Resource
+    metadata:
+      layoutPosition:
+        - 0
+        - 0
+    properties:
+      existing: true
+      context: ${resource.CCI_Supervisor_Namespace_1.id}
+      manifest:
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: secret-1-${env.shortDeploymentId}
+        stringData:
+          password: $6$rounds=4096$s9WCz3cTzQH2KNNO$lzZ79j2twj5MeOF16keRRuUd6oIYpKILXt.RFJqZrBKZILy.g7GeSbzK2hOKZiDJpkz1NGXZ1gFHCBWzVm..K.
+  vksCluster:
+    type: CCI.Supervisor.Resource
+    dependsOn:
+      - Secret_1
+    metadata:
+      layoutPosition:
+        - 1
+        - 0
+    properties:
+      existing: true
+      context: ${resource.CCI_Supervisor_Namespace_1.id}
+      manifest:
+        apiVersion: cluster.x-k8s.io/v1beta1
+        kind: Cluster
+        metadata:
+          name: ${input.name}
+        spec:
+          clusterNetwork:
+            pods:
+              cidrBlocks:
+                - 192.168.156.0/20
+            services:
+              cidrBlocks:
+                - 10.96.0.0/12
+            serviceDomain: cluster.local
+          topology:
+            class: builtin-generic-v3.4.0
+            classNamespace: vmware-system-vks-public
+            version: v1.35.2---vmware.1-vkr.3
+            variables:
+              - name: osConfiguration
+                value:
+                  user:
+                    passwordSecret:
+                      key: password
+                      name: secret-1-${env.shortDeploymentId}
+                    user: testuser
+              - name: kubernetes
+                value:
+                  certificateRotation:
+                    enabled: true
+                    renewalDaysBeforeExpiry: 90
+              - name: vmClass
+                value: best-effort-small
+              - name: storageClass
+                value: ${input.storageclasses}
+            controlPlane:
+              replicas: ${input.ctrlreplicas}
+              metadata:
+                annotations:
+                  run.tanzu.vmware.com/resolve-os-image: os-name=photon, content-library=cl-e47e8eb7416b0ae53
+            workers:
+              machineDeployments:
+                - class: node-pool
+                  name: ${input.namespace}
+                  replicas: ${input.wrkreplicas}
+                  metadata:
+                    annotations:
+                      run.tanzu.vmware.com/resolve-os-image: os-name=photon, content-library=cl-e47e8eb7416b0ae53
+                  variables:
+                    overrides:
+                      - name: vmClass
+                        value: ${input.virtualmachineclasses}
+  vksNamespace:
+    type: Custom.vksNamespace
+    dependsOn:
+      - vksCluster
+    metadata:
+      layoutPosition:
+        - 0
+        - 1
+    properties:
+      projectName: ${env.projectName}
+      supervisorNamespaceName: ${resource.CCI_Supervisor_Namespace_1.name}
+      vksClusterName: ${resource.vksCluster.manifest.metadata.name}
+      vksNamespaceName: second-ns

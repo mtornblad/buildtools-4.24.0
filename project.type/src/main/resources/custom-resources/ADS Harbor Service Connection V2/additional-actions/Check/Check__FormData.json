@@ -1,0 +1,16 @@
+{
+  "tenant" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "id" : "ae3708e5-5524-4e29-ae33-bcd290f38ad6",
+  "name" : "check",
+  "form" : {
+    "layout" : {
+      "pages" : [ ]
+    },
+    "schema" : { }
+  },
+  "sourceType" : "resource.action",
+  "sourceId" : "Custom.adsHarborServiceConnectionV2.custom.check",
+  "type" : "requestForm",
+  "status" : "ON",
+  "formFormat" : "JSON"
+}

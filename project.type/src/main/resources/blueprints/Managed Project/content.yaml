@@ -1,0 +1,122 @@
+formatVersion: 2
+inputs:
+  name:
+    type: string
+    title: Name
+    maxLength: 32
+    minLength: 4
+    pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+  administrators:
+    type: array
+    title: Administrators
+    items:
+      type: string
+      $data: /data/vro-actions/se.ts.test/getUserAndGroups?tier=tier1
+  advancedUsers:
+    type: array
+    title: Advanced Users
+    items:
+      type: string
+      $data: /data/vro-actions/se.ts.test/getUserAndGroups?tier=tier1
+  users:
+    type: array
+    title: Users
+    items:
+      type: string
+      $data: /data/vro-actions/se.ts.test/getUserAndGroups?tier=tier2
+  cpuLimit:
+    title: CPU Limit (GHz)
+    type: number
+    default: 20
+    maximum: 128
+  memLimit:
+    title: Memory Limit (GB)
+    type: number
+    default: 20
+    maximum: 512
+  storageLimit:
+    title: Storage Limit (GB)
+    type: number
+    default: 200
+    maximum: 2048
+  deployUbuntu:
+    type: boolean
+    title: Deploy Ubuntu machine
+  team:
+    type: string
+    title: Team
+    default: ''
+  clusterVmClass:
+    type: string
+    title: Cluster VM Class
+    default: ''
+    $data: /data/vro-actions/se.ts.test/getConstantVmClasses
+#  auditors:
+#    type: array
+#    title: Auditors
+#    items:
+#      type: string
+#      $data: /data/vro-actions/se.ts.test/getUserAndGroups?tier=tier2
+resources:
+  Project:
+    type: Custom.myProjct
+    metadata:
+      layoutPosition:
+        - 0
+        - 0
+    properties:
+      baseOuDn: OU=APPLICATIONS,OU=TS,DC=sdemo,DC=lan
+      projectName: ${input.name}
+      roleMembers:
+        - roleName: administrators
+          memberDNs: ${input.administrators}
+        - roleName: users
+          memberDNs: ${input.users}
+        - roleName: advancedUsers
+          memberDNs: ${input.advancedUsers}
+#        - roleName: auditors
+#          memberDNs: ${input.auditors}
+      catalogItemNames:
+        - Windows
+        - Ubuntu
+        - Redhat Enterprise Linux
+        - Kubernetes Kluster
+      labels:
+        - key: se.ts/team
+          value: ${input.team}
+        - key: se.ts/cluster-vm-class
+          value: ${input.clusterVmClass}
+  SupervisorNamespace:
+    type: Custom.Namespace
+    dependsOn:
+      - VPC
+      - Project
+    metadata:
+      layoutPosition:
+        - 0
+        - 1
+    properties:
+      className: large
+      namespacePrefix: ${input.name}-ns-tier0
+      projectName: ${resource.Project.vcfaProject.name}
+      projectId: ${resource.Project.vcfaProject.id}
+      vpcName: ${resource.VPC.name}
+      cpuLimit: ${input.cpuLimit}G
+      memLimit: ${input.memLimit}Gi
+      storageLimit: ${input.storageLimit}Gi
+  VPC:
+    type: Custom.VPC
+    metadata:
+      layoutPosition:
+        - 0
+        - 2
+    properties:
+      name: ${input.name}-vpc
+      cidrBlocks:
+        - 192.168.0.0/24
+outputs:
+  __deploymentOverview:
+    value: |-
+      ### Qwerty
+      Denna blueprint deployar ......
+      Name: ${resource.Project.projectName} med ID: ${resource.Project.vcfaProject.id}

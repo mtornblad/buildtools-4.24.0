@@ -1,0 +1,14 @@
+{
+  "id" : "endpoints-cud-ebs-connect",
+  "name" : "EBS Connect refresh endpoints",
+  "type" : "SUBSCRIBABLE",
+  "eventTopicId" : "endpoint.cud",
+  "ownerId" : "service-account-provisioning-serviceaccount",
+  "subscriberId" : "event-broker-connect",
+  "blocking" : false,
+  "criteria" : "event.data.endpointType == 'vsphere'",
+  "broadcast" : true,
+  "disabled" : false,
+  "system" : false,
+  "contextual" : false
+}

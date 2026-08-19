@@ -1,0 +1,15 @@
+{
+  "id" : "cgs-content-update-response",
+  "name" : "Subscribe to content update event response",
+  "type" : "SUBSCRIBABLE",
+  "eventTopicId" : "cgs-content-update-topic",
+  "ownerId" : "service-account-cgs-serviceaccount",
+  "subscriberId" : "contentgatewayservice",
+  "blocking" : false,
+  "description" : "Subscription to process response to content update event",
+  "timeout" : 10,
+  "broadcast" : false,
+  "disabled" : false,
+  "system" : false,
+  "contextual" : false
+}

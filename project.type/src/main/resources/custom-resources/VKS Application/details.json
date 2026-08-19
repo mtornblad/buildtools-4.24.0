@@ -1,0 +1,65 @@
+{
+  "id" : "e9b850fa-de13-4596-a9ef-d22516a2d1bd",
+  "displayName" : "VKS Application",
+  "description" : "",
+  "resourceType" : "Custom.vksApplication",
+  "status" : "RELEASED",
+  "orgId" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "schemaType" : "VRO_USER_DEFINED",
+  "mainActions" : {
+    "create" : {
+      "id" : "41f3a4c2-7f4e-4ad9-b1ea-0ec019dae1cb",
+      "name" : "Create VKS Application",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "name"
+      } ],
+      "outputParameters" : [ {
+        "type" : "string",
+        "name" : "vksApplicationId"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "read" : {
+      "id" : "6c591531-39f1-4ea4-9c16-54fdffcb9fd4",
+      "name" : "Read VKS Application",
+      "type" : "vro.workflow",
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "delete" : {
+      "id" : "e945d2c5-d168-4da8-8dc4-94c0a2678f72",
+      "name" : "Destroy VKS Application",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "vksApplicationId"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    }
+  },
+  "properties" : {
+    "type" : "object",
+    "properties" : {
+      "name" : {
+        "type" : "string",
+        "title" : "name"
+      },
+      "vksApplicationId" : {
+        "type" : "string",
+        "title" : "vksApplicationId",
+        "computed" : true
+      },
+      "adsProjectId" : {
+        "type" : "string",
+        "title" : "adsProjectId"
+      },
+      "vksCluster" : {
+        "type" : "string",
+        "title" : "vksCluster"
+      }
+    },
+    "required" : [ ]
+  },
+  "name" : "Custom.vksApplication"
+}

@@ -1,0 +1,63 @@
+{
+  "name" : "osconfig",
+  "displayName" : "Settings for operating system configuration",
+  "description" : "",
+  "type" : "CONSTANT",
+  "properties" : {
+    "osUsername" : {
+      "type" : "string",
+      "encrypted" : false,
+      "const" : "tsadmin"
+    },
+    "adJoinGroup" : {
+      "type" : "string",
+      "encrypted" : false,
+      "const" : "local-admins"
+    },
+    "networkDomain" : {
+      "type" : "string",
+      "encrypted" : false,
+      "const" : "sdemo.lan"
+    },
+    "hostnamePrefix" : {
+      "type" : "string",
+      "encrypted" : false,
+      "const" : "myvm"
+    },
+    "networkTimezone" : {
+      "type" : "string",
+      "encrypted" : false,
+      "const" : "Europe/Stockholm"
+    },
+    "rhcOrganization" : {
+      "type" : "string",
+      "encrypted" : false,
+      "const" : "none"
+    },
+    "windowsProductKey" : {
+      "type" : "string",
+      "encrypted" : false,
+      "const" : "null"
+    },
+    "windowsSvcAccount" : {
+      "type" : "string",
+      "encrypted" : false,
+      "const" : "svc-ad-join"
+    },
+    "networkNameservers" : {
+      "type" : "array",
+      "encrypted" : false,
+      "const" : [ "10.0.37.42", "10.0.229.110" ]
+    },
+    "networkSearchDomains" : {
+      "type" : "array",
+      "encrypted" : false,
+      "const" : [ "ssdemo.lan", "tsdc.local" ]
+    },
+    "operationsForLogsHost" : {
+      "type" : "string",
+      "encrypted" : false,
+      "const" : "vcf-operations-logs.tsdc.local"
+    }
+  }
+}

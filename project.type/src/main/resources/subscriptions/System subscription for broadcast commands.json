@@ -1,0 +1,14 @@
+{
+  "id" : "broker.broadcast.command-cache.invalidate-provisioning",
+  "name" : "System subscription for broadcast commands",
+  "type" : "SUBSCRIBABLE",
+  "eventTopicId" : "broker.broadcast.command",
+  "ownerId" : "service-account-provisioning-serviceaccount",
+  "subscriberId" : "provisioning",
+  "blocking" : false,
+  "criteria" : "event.sourceType =='provisioning'",
+  "broadcast" : true,
+  "disabled" : false,
+  "system" : false,
+  "contextual" : false
+}

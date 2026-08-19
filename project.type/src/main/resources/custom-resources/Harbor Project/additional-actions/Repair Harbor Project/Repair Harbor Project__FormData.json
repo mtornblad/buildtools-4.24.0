@@ -1,0 +1,86 @@
+{
+  "tenant" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "id" : "6a2cbe0f-5c79-4354-86b3-ef4cbb1dbd95",
+  "name" : "Repair",
+  "form" : {
+    "layout" : {
+      "pages" : [ {
+        "id" : "page_tv7n8s2p",
+        "title" : "General",
+        "sections" : [ {
+          "id" : "section_8huckqf5",
+          "fields" : [ {
+            "id" : "projectName",
+            "display" : "textField",
+            "state" : {
+              "visible" : true,
+              "read-only" : false
+            },
+            "signpostPosition" : "right-middle"
+          } ]
+        }, {
+          "id" : "section_x5d22ugt",
+          "fields" : [ {
+            "id" : "adminGroupDn",
+            "display" : "textField",
+            "state" : {
+              "visible" : true,
+              "read-only" : false
+            },
+            "signpostPosition" : "right-middle"
+          } ]
+        }, {
+          "id" : "section_4ctwqom5",
+          "fields" : [ {
+            "id" : "developerGroupDn",
+            "display" : "textField",
+            "state" : {
+              "visible" : true,
+              "read-only" : false
+            },
+            "signpostPosition" : "right-middle"
+          } ]
+        } ]
+      } ]
+    },
+    "schema" : {
+      "projectName" : {
+        "label" : "projectName",
+        "type" : {
+          "dataType" : "string"
+        },
+        "default" : "$resource.properties.projectName",
+        "constraints" : {
+          "required" : false
+        }
+      },
+      "adminGroupDn" : {
+        "label" : "adminGroupDn",
+        "type" : {
+          "dataType" : "string"
+        },
+        "constraints" : {
+          "required" : false
+        }
+      },
+      "developerGroupDn" : {
+        "label" : "developerGroupDn",
+        "type" : {
+          "dataType" : "string"
+        },
+        "constraints" : {
+          "required" : false
+        }
+      }
+    },
+    "options" : {
+      "externalValidations" : [ ]
+    }
+  },
+  "sourceType" : "resource.action",
+  "sourceId" : "Custom.harbor.custom.repair",
+  "type" : "requestForm",
+  "status" : "ON",
+  "formFormat" : "JSON",
+  "externalSourceFormSchemas" : [ ]
+}

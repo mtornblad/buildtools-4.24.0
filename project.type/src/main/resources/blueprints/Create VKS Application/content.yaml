@@ -1,0 +1,77 @@
+formatVersion: 1
+inputs:
+  namespace:
+    type: string
+    description: Vilken namespace finns klustret i.
+    title: Namespace
+    $data: /data/namespaces?projectId={{project}}
+  cluster:
+    title: Kluster
+    type: string
+    description: Vilket kluster skall applikationen köras i.
+    $data: /data/vro-actions/se.ts.vks/getVksClusterNamesShared?namespace={{namespace}}
+  adsProject:
+    type: string
+    title: ADS Project
+    description: I vilket ADS-projekt finns applikationen
+    $data: /data/vro-actions/se.ts.ads/getAdsProjects
+  name:
+    type: string
+    title: Namn
+    description: Namnet på applikationen
+    minLength: 3
+    pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+  teamDeployment:
+    type: string
+    title: Team deployment
+    $data: /data/vro-actions/se.ts.vcfa/listOnboardTeamDeployments?projectId={{_projectId}}
+  harborProject:
+    type: string
+    title: Harbor Project
+    $data: /data/vro-actions/se.ts.harbor/getHarborProjectsNamesForDeployment?deploymentId={{teamDeployment}}
+resources:
+  pullSecret:
+    type: Custom.vksDockerRegistrySecretV2
+    metadata:
+      layoutPosition:
+        - 0
+        - 1
+    properties:
+      name: ${resource.vksApplication.name}-harbor-pull
+      vksNamespace: ${resource.vksNamespace.vksNamespaceName}
+      projectName: ${resource.HarborPullAccount.harborProjectName}
+      username: ${resource.HarborPullAccount.harborRobotName}
+      password: ${resource.HarborPullAccount.harborRobotSecret}
+      vksClusterName: ${resource.vksNamespace.vksClusterName}
+      supervisorNamespaceName: ${input.namespace}
+  vksApplication:
+    type: Custom.vksApplication
+    metadata:
+      layoutPosition:
+        - 0
+        - 2
+    properties:
+      name: ${input.name}
+      vksCluster: ${input.cluster}
+      adsProjectId: ${input.adsProject}
+  HarborPullAccount:
+    type: Custom.harborRobotAccountV2
+    metadata:
+      layoutPosition:
+        - 0
+        - 3
+    properties:
+      harborProjectName: ${input.harborProject}
+      harborRobotNameSuffix: ${resource.vksApplication.name}-pull
+  vksNamespace:
+    type: Custom.vksNamespace
+    metadata:
+      layoutPosition:
+        - 1
+        - 1
+    properties:
+      projectName: ${env.projectName}
+      supervisorNamespaceName: ${input.namespace}
+      vksClusterName: ${input.cluster}
+      vksNamespaceName: ${input.name}-ns
+      adsProject: ${input.adsProject}

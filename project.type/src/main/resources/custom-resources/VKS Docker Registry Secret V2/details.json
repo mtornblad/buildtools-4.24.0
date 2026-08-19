@@ -1,0 +1,102 @@
+{
+  "id" : "4c218900-4636-44c7-9d75-0c9947164ba9",
+  "displayName" : "VKS Docker Registry Secret V2",
+  "description" : "",
+  "resourceType" : "Custom.vksDockerRegistrySecretV2",
+  "status" : "RELEASED",
+  "orgId" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "schemaType" : "VRO_USER_DEFINED",
+  "mainActions" : {
+    "create" : {
+      "id" : "b84d95cd-7547-49b9-9d4f-508e75ecf7e3",
+      "name" : "Create VKS Docker Registry Secret",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "username"
+      }, {
+        "type" : "string",
+        "name" : "password"
+      }, {
+        "type" : "string",
+        "name" : "name"
+      }, {
+        "type" : "string",
+        "name" : "vksNamespace"
+      }, {
+        "type" : "string",
+        "name" : "vksClusterName"
+      }, {
+        "type" : "string",
+        "name" : "projectName"
+      }, {
+        "type" : "string",
+        "name" : "supervisorNamespaceName"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "read" : {
+      "id" : "97f76818-1a4a-4523-87a5-8329e115b1a5",
+      "name" : "Read VKS Secret",
+      "type" : "vro.workflow",
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "delete" : {
+      "id" : "44f55e74-d774-4c2e-b3ad-7e04017d1687",
+      "name" : "Destroy VKS Secret",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "supervisorNamespaceName"
+      }, {
+        "type" : "string",
+        "name" : "projectName"
+      }, {
+        "type" : "string",
+        "name" : "vksClusterName"
+      }, {
+        "type" : "string",
+        "name" : "secretNamespace"
+      }, {
+        "type" : "string",
+        "name" : "secretName"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    }
+  },
+  "properties" : {
+    "type" : "object",
+    "properties" : {
+      "username" : {
+        "type" : "string",
+        "title" : "username"
+      },
+      "password" : {
+        "type" : "string",
+        "title" : "password"
+      },
+      "name" : {
+        "type" : "string",
+        "title" : "name"
+      },
+      "vksClusterName" : {
+        "type" : "string",
+        "title" : "vksClusterName"
+      },
+      "projectName" : {
+        "type" : "string",
+        "title" : "projectName"
+      },
+      "supervisorNamespaceName" : {
+        "type" : "string",
+        "title" : "supervisorNamespaceName"
+      },
+      "vksNamespace" : {
+        "type" : "string",
+        "title" : "vksNamespace"
+      }
+    },
+    "required" : [ ]
+  },
+  "name" : "Custom.vksDockerRegistrySecretV2"
+}

@@ -1,0 +1,306 @@
+{
+  "layout": {
+    "pages": [
+      {
+        "id": "page_general",
+        "title": "General",
+        "sections": [
+          {
+            "id": "section_namespace-name",
+            "fields": [
+              {
+                "id": "namespace-name",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_custom-hostname",
+            "fields": [
+              {
+                "id": "custom-hostname",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_vm-class",
+            "fields": [
+              {
+                "id": "vm-class",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_storage-class",
+            "fields": [
+              {
+                "id": "storage-class",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_vm-image",
+            "fields": [
+              {
+                "id": "vm-image",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_expose-ssh",
+            "fields": [
+              {
+                "id": "expose-ssh",
+                "display": "checkbox",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_root-password",
+            "fields": [
+              {
+                "id": "root-password",
+                "display": "passwordField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_join-ad",
+            "fields": [
+              {
+                "id": "join-ad",
+                "display": "checkbox",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_install-logs",
+            "fields": [
+              {
+                "id": "install-logs",
+                "display": "checkbox",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schema": {
+    "namespace-name": {
+      "label": "Namespace",
+      "description": "\u003ch4\u003eNamespace\u003c/h4\u003e \u003cp\u003eProvide existing namespace name which is used as deployment target\u003c/p\u003e\n",
+      "signpost": "\u003ch4\u003eNamespace\u003c/h4\u003e \u003cp\u003eProvide existing namespace name which is used as deployment target\u003c/p\u003e\n",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "valueList": {
+        "id": "/data/namespaces",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "projectId": "project"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "custom-hostname": {
+      "label": "Custom Hostname",
+      "description": "Leave blank to auto-generate a hostname. Use lowercase, numbers and hyphens only.",
+      "signpost": "Leave blank to auto-generate a hostname. Use lowercase, numbers and hyphens only.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "vm-class": {
+      "label": "Virtual Machine Size",
+      "description": "\u003ch4\u003eSelect a Virtual Machine Size\u003c/h4\u003e\n\u003cp\u003e\n\u003ctable class\u003d\"table table-vertical table-compact\"\u003e\n  \u003ctr\u003e\n    \u003cth class\u003d\"left\"\u003eSize Name\u003c/th\u003e\n    \u003cth class\u003d\"left\"\u003eValue\u003c/th\u003e\n  \u003c/tr\u003e\n  \u003ctr\u003e\n    \u003ctd class\u003d\"left\"\u003e\u003csmall\u003eExtra Small\u003cbr\u003e(2 vCPUs - 2 GiB MEM)\u003c/small\u003e\u003c/td\u003e\n    \u003ctd class\u003d\"left\"\u003e\u003cspan class\u003d\"label label-info\"\u003ebest-effort-xsmall\u003c/label\u003e\u003c/td\u003e\n  \u003c/tr\u003e\n  \u003ctr\u003e\n    \u003ctd class\u003d\"left\"\u003e\u003csmall\u003eSmall\u003cbr\u003e(2 vCPUs - 4 GiB MEM)\u003c/small\u003e\u003c/td\u003e\n    \u003ctd class\u003d\"left\"\u003e\u003cspan class\u003d\"label label-info\"\u003ebest-effort-small\u003c/label\u003e\u003c/td\u003e\n  \u003c/tr\u003e\n  \u003ctr\u003e\n    \u003ctd class\u003d\"left\"\u003e\u003csmall\u003eMedium\u003cbr\u003e(2 vCPUs - 4 GiB MEM)\u003c/small\u003e\u003c/td\u003e\n    \u003ctd class\u003d\"left\"\u003e\u003cspan class\u003d\"label label-info\"\u003ebest-effort-medium\u003c/label\u003e\u003c/td\u003e\n  \u003c/tr\u003e\n  \u003ctr\u003e\n    \u003ctd class\u003d\"left\"\u003e\u003csmall\u003eLarge\u003cbr\u003e(2 vCPUs - 2 GiB MEM)\u003c/small\u003e\u003c/td\u003e\n    \u003ctd class\u003d\"left\"\u003e\u003cspan class\u003d\"label label-info\"\u003ebest-effort-large\u003c/label\u003e\u003c/td\u003e\n  \u003c/tr\u003e\n\u003c/table\u003e\n\u003c/p\u003e\n",
+      "signpost": "\u003ch4\u003eSelect a Virtual Machine Size\u003c/h4\u003e\n\u003cp\u003e\n\u003ctable class\u003d\"table table-vertical table-compact\"\u003e\n  \u003ctr\u003e\n    \u003cth class\u003d\"left\"\u003eSize Name\u003c/th\u003e\n    \u003cth class\u003d\"left\"\u003eValue\u003c/th\u003e\n  \u003c/tr\u003e\n  \u003ctr\u003e\n    \u003ctd class\u003d\"left\"\u003e\u003csmall\u003eExtra Small\u003cbr\u003e(2 vCPUs - 2 GiB MEM)\u003c/small\u003e\u003c/td\u003e\n    \u003ctd class\u003d\"left\"\u003e\u003cspan class\u003d\"label label-info\"\u003ebest-effort-xsmall\u003c/label\u003e\u003c/td\u003e\n  \u003c/tr\u003e\n  \u003ctr\u003e\n    \u003ctd class\u003d\"left\"\u003e\u003csmall\u003eSmall\u003cbr\u003e(2 vCPUs - 4 GiB MEM)\u003c/small\u003e\u003c/td\u003e\n    \u003ctd class\u003d\"left\"\u003e\u003cspan class\u003d\"label label-info\"\u003ebest-effort-small\u003c/label\u003e\u003c/td\u003e\n  \u003c/tr\u003e\n  \u003ctr\u003e\n    \u003ctd class\u003d\"left\"\u003e\u003csmall\u003eMedium\u003cbr\u003e(2 vCPUs - 4 GiB MEM)\u003c/small\u003e\u003c/td\u003e\n    \u003ctd class\u003d\"left\"\u003e\u003cspan class\u003d\"label label-info\"\u003ebest-effort-medium\u003c/label\u003e\u003c/td\u003e\n  \u003c/tr\u003e\n  \u003ctr\u003e\n    \u003ctd class\u003d\"left\"\u003e\u003csmall\u003eLarge\u003cbr\u003e(2 vCPUs - 2 GiB MEM)\u003c/small\u003e\u003c/td\u003e\n    \u003ctd class\u003d\"left\"\u003e\u003cspan class\u003d\"label label-info\"\u003ebest-effort-large\u003c/label\u003e\u003c/td\u003e\n  \u003c/tr\u003e\n\u003c/table\u003e\n\u003c/p\u003e\n",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "best-effort-xsmall",
+      "valueList": {
+        "id": "/data/virtualmachineclasses",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "namespace": "namespace-name"
+          }
+        ],
+        "isPageable": false
+      }
+    },
+    "storage-class": {
+      "label": "Storage Class",
+      "description": "\u003ch4\u003eStorage Class\u003c/h4\u003e \u003cp\u003eSelect the storage class for the virtual machine disks\u003c/p\u003e\n",
+      "signpost": "\u003ch4\u003eStorage Class\u003c/h4\u003e \u003cp\u003eSelect the storage class for the virtual machine disks\u003c/p\u003e\n",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "valueList": {
+        "id": "/data/storageclasses",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "namespace": "namespace-name"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "vm-image": {
+      "label": "Virtual Machine Image",
+      "description": "Select a Virtual Machine Image",
+      "signpost": "Select a Virtual Machine Image",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "vmi-a217f582984480b37",
+      "valueList": [
+        {
+          "value": "vmi-a217f582984480b37",
+          "label": "Ubuntu 26.04 LTS (server-cloudimg)"
+        },
+        {
+          "value": "vmi-07d1c89adeef4cd77",
+          "label": "Ubuntu 24.04 LTS (server-cloudimg)"
+        },
+        {
+          "value": "vmi-c6a7afb23da3e8793",
+          "label": "Ubuntu 24.10 (server-cloudimg)"
+        },
+        {
+          "value": "vmi-dacb0335fb68240cb",
+          "label": "Ubuntu-25.10 (server-cloudimg)"
+        },
+        {
+          "value": "vmi-61b5d80cc2711abba",
+          "label": "Ubuntu (OLD)"
+        }
+      ]
+    },
+    "expose-ssh": {
+      "label": "Assign public ip",
+      "type": {
+        "dataType": "boolean",
+        "isMultiple": false
+      },
+      "default": true,
+      "constraints": {}
+    },
+    "root-password": {
+      "label": "Root Password",
+      "description": "Leave blank to use the default hash from VCF Secrets",
+      "signpost": "Leave blank to use the default hash from VCF Secrets",
+      "type": {
+        "dataType": "secureString",
+        "isMultiple": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "join-ad": {
+      "label": "Join Active Directory",
+      "description": "If checked, the system will be joined to the Active Directory domain",
+      "signpost": "If checked, the system will be joined to the Active Directory domain",
+      "type": {
+        "dataType": "boolean",
+        "isMultiple": false
+      },
+      "default": false,
+      "constraints": {}
+    },
+    "install-logs": {
+      "label": "Install Aria Operations for Logs Agent",
+      "description": "If checked, the vRealize/Aria Operations for Logs agent will be installed",
+      "signpost": "If checked, the vRealize/Aria Operations for Logs agent will be installed",
+      "type": {
+        "dataType": "boolean",
+        "isMultiple": false
+      },
+      "default": false,
+      "constraints": {}
+    }
+  },
+  "options": {
+    "externalValidations": []
+  }
+}

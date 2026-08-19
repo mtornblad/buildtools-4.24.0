@@ -1,0 +1,70 @@
+formatVersion: 1
+inputs: {}
+resources:
+  Supervisor_NS:
+    type: CCI.Supervisor.Namespace
+    metadata:
+      layoutPosition:
+        - 0
+        - 0
+    properties:
+      name: linux-serers-7j2j7
+      existing: true
+  En_Linux:
+    type: CCI.Supervisor.Resource
+    dependsOn:
+      - Bootstrap_Secret
+    metadata:
+      layoutPosition:
+        - 0
+        - 0
+    properties:
+      context: ${resource.Supervisor_NS.id}
+      manifest:
+        apiVersion: vmoperator.vmware.com/v1alpha3
+        kind: VirtualMachine
+        metadata:
+          name: en-linux-${env.shortDeploymentId}
+        spec:
+          className: best-effort-small
+          imageName: vmi-cae8751c076aedff5
+          powerState: PoweredOn
+          storageClass: cluster1-optimal-datastore-default-policy-raid1
+          bootstrap:
+            cloudInit:
+              rawCloudConfig:
+                name: bootstrap-en-linux
+                key: user-data
+      wait:
+        conditions:
+          - type: VirtualMachineCreated
+            status: 'True'
+  Bootstrap_Secret:
+    type: CCI.Supervisor.Resource
+    metadata:
+      layoutPosition:
+        - 0
+        - 1
+    properties:
+      context: ${resource.Supervisor_NS.id}
+      manifest:
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: bootstrap-en-linux
+        stringData:
+          user-data: |
+            #cloud-config
+            users:
+              - name: kalle
+                groups: wheel
+                shell: /bin/bash
+                wheel: ALL=(ALL) ALL
+                passwd: $6$62yORIgQ2zba0XRV$1YHbDFSuJxCAwunUB7iYhbFN5QXpBWmWCiYogILTfUqXs7bNvuW/88KEL6E9iwz8fr1arHAoPly5XnGfBJn6.1
+                lock_passwd: false
+            run-cmd:
+              - apt update
+              - apt upgrade
+            write_files:
+              - path: /etc/motd
+                content: "hej på dig"

@@ -1,0 +1,6 @@
+{
+  "id": "af25342e-92ce-42f0-9f55-f49b01a450c7",
+  "name": "Ubuntu ADSAgent Byggserver",
+  "description": "Ubuntu med ADS Agent, Docker, Docker-compose, Docker-buildx",
+  "requestScopeOrg": true
+}

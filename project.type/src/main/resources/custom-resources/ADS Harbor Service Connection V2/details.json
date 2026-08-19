@@ -1,0 +1,138 @@
+{
+  "id" : "d8056921-6ab5-43d9-8dc3-eed9aaeaae66",
+  "displayName" : "ADS Harbor Service Connection V2",
+  "description" : "",
+  "resourceType" : "Custom.adsHarborServiceConnectionV2",
+  "status" : "RELEASED",
+  "orgId" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "schemaType" : "VRO_USER_DEFINED",
+  "mainActions" : {
+    "create" : {
+      "id" : "faace573-a1b2-46d1-b825-cf4380b98cd3",
+      "name" : "Create ADS Harbor Service Connection Resource",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "adsOrganization",
+        "description" : "ADS Organization"
+      }, {
+        "type" : "string",
+        "name" : "adsProject",
+        "description" : "ADS Project (Id or name)"
+      }, {
+        "type" : "string",
+        "name" : "endpointName"
+      }, {
+        "type" : "number",
+        "name" : "harborProjectId"
+      }, {
+        "type" : "string",
+        "name" : "harborProjectName"
+      } ],
+      "outputParameters" : [ {
+        "type" : "string",
+        "name" : "serviceEnpointId"
+      }, {
+        "type" : "string",
+        "name" : "harborRobotName"
+      }, {
+        "type" : "number",
+        "name" : "harborRobotId"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "read" : {
+      "id" : "67a98861-3b9d-4456-bb48-d8d893d6fb8a",
+      "name" : "Read ADS Harbor Service Connection Resource",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "serviceEndpointId"
+      }, {
+        "type" : "string",
+        "name" : "adsOrganization"
+      }, {
+        "type" : "string",
+        "name" : "adsProject"
+      } ],
+      "outputParameters" : [ {
+        "type" : "string",
+        "name" : "serviceEndpointName"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "delete" : {
+      "id" : "5b24996c-3cd1-4438-833d-e6284274ec54",
+      "name" : "Destroy ADS Harbor Service Connection Resource",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "serviceEndpointId"
+      }, {
+        "type" : "string",
+        "name" : "adsOrganisation",
+        "description" : "ADS Organisation"
+      }, {
+        "type" : "string",
+        "name" : "adsProject",
+        "description" : "ADS project (id or name)"
+      }, {
+        "type" : "string",
+        "name" : "harborRobotName"
+      }, {
+        "type" : "number",
+        "name" : "harborProjectId"
+      } ],
+      "outputParameters" : [ {
+        "type" : "boolean",
+        "name" : "endpointDeleted"
+      }, {
+        "type" : "boolean",
+        "name" : "robotDeleted"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    }
+  },
+  "properties" : {
+    "type" : "object",
+    "properties" : {
+      "endpointName" : {
+        "type" : "string",
+        "title" : "endpointName"
+      },
+      "adsOrganization" : {
+        "type" : "string",
+        "title" : "adsOrganization"
+      },
+      "adsProject" : {
+        "type" : "string",
+        "title" : "adsProject"
+      },
+      "harborProjectId" : {
+        "type" : "number",
+        "title" : "harborProjectId"
+      },
+      "harborProjectName" : {
+        "type" : "string",
+        "title" : "harborProjectName"
+      },
+      "serviceEnpointId" : {
+        "type" : "string",
+        "title" : "serviceEnpointId",
+        "computed" : true
+      },
+      "harborRobotName" : {
+        "type" : "string",
+        "title" : "harborRobotName",
+        "computed" : true
+      },
+      "harborRobotId" : {
+        "type" : "number",
+        "title" : "harborRobotId",
+        "computed" : true
+      }
+    },
+    "required" : [ ]
+  },
+  "name" : "Custom.adsHarborServiceConnectionV2"
+}

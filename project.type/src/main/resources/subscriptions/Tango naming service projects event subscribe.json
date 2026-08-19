@@ -1,0 +1,17 @@
+{
+  "id" : "tango-naming-project-lifecycle-subscriber",
+  "name" : "Tango naming service projects event subscribe",
+  "type" : "SUBSCRIBABLE",
+  "eventTopicId" : "project-service.project.lifecycle",
+  "ownerId" : "service-account-provisioning-serviceaccount",
+  "subscriberId" : "tango-naming",
+  "blocking" : false,
+  "description" : "Tango naming service subscription to receive project lifecycle events ",
+  "criteria" : "event.sourceIdentity == 'project-service'",
+  "timeout" : 180,
+  "broadcast" : false,
+  "priority" : 10,
+  "disabled" : false,
+  "system" : false,
+  "contextual" : false
+}

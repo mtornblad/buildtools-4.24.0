@@ -1,0 +1,81 @@
+{
+  "layout": {
+    "pages": [
+      {
+        "id": "page_general",
+        "title": "General",
+        "sections": [
+          {
+            "id": "section_d770991b",
+            "fields": [
+              {
+                "id": "test",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schema": {
+    "test": {
+      "label": "Test",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "valueList": {
+        "id": "/data/storageclasses",
+        "type": "dynamic",
+        "parameters": []
+      }
+    },
+    "multiValuePicker_f92c3a77": {
+      "label": "Multi Value Picker",
+      "type": {
+        "dataType": "complex",
+        "fields": [
+          {
+            "label": "col1",
+            "type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "id": "col1"
+          },
+          {
+            "label": "col2",
+            "type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "id": "col2"
+          },
+          {
+            "label": "col3",
+            "type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "id": "col3"
+          }
+        ],
+        "isMultiple": true
+      },
+      "default": {
+        "id": "se.ts.test/arrayOfProperties",
+        "type": "scriptAction",
+        "parameters": []
+      }
+    }
+  },
+  "options": {
+    "externalValidations": []
+  }
+}

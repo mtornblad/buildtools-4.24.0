@@ -1,0 +1,15 @@
+{
+  "id" : "Custom.adsHarborServiceConnectionV2.custom.check",
+  "name" : "check",
+  "displayName" : "Check",
+  "providerName" : "vro-workflow",
+  "resourceType" : "Custom.adsHarborServiceConnectionV2",
+  "status" : "RELEASED",
+  "orgId" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "runnableItem" : {
+    "id" : "ccef5d99-52d1-405d-8c3a-708ef0dbe8fc",
+    "name" : "Check ADS Harbor Service Connection Resource",
+    "type" : "vro.workflow",
+    "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+  }
+}

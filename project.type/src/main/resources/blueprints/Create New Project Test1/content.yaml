@@ -1,0 +1,171 @@
+formatVersion: 1
+inputs:
+  name:
+    type: string
+    title: Name
+    description: Project name
+  administrators:
+    type: array
+    title: Administrators
+    description: Select administrators for project
+    items:
+      type: string
+      $data: /data/vro-actions/se.ts.test/getUserAndGroups?tier=tier1
+  advancedUsers:
+    type: array
+    title: Advanced Users
+    description: Select advanced users for project
+    items:
+      type: string
+      $data: /data/vro-actions/se.ts.test/getUserAndGroups?tier=tier1
+  users:
+    type: array
+    title: Users
+    description: Select users for project
+    items:
+      type: string
+      $data: /data/vro-actions/se.ts.test/getUserAndGroups?tier=tier2
+  cpuLimit:
+    title: CPU Limit (GHz)
+    type: number
+    default: 20
+    maximum: 128
+  memLimit:
+    title: Memory Limit (GB)
+    type: number
+    default: 20
+    maximum: 512
+  storageLimit:
+    title: Storage Limit (GB)
+    type: number
+    default: 200
+    maximum: 2048
+  nameOfCluster:
+    type: string
+    description: Cluster name
+    title: Cluster name
+  virtualmachineclasses:
+    title: Virtual Machine Class
+    type: string
+    $data: /data/vro-actions/se.ts.test/getConstantVmClasses_Copy
+  storageclasses:
+    title: Storage Class
+    type: string
+    $data: /data/vro-actions/se.ts.test/getConstantStorageClasses
+    default: getConstantStorageClasses
+  controlplanereplicas:
+    title: Controlplane Replicas
+    type: number
+    default: 1
+  workreplicas:
+    title: Worker Replicas
+    type: number
+    default: 1
+resources:
+  SupervisorNamespace:
+    type: CCI.Supervisor.Namespace
+    dependsOn:
+      - Project
+      - VPC
+    properties:
+      name: ${input.name}-ns-1
+      className: large
+      existing: true
+      projectName: ${resource.Project.vcfaProject.name}
+      cpuLimit: ${input.cpuLimit}G
+      memLimit: ${input.memLimit}Gi
+      storageLimit: ${input.storageLimit}Gi
+  Secret:
+    type: CCI.Supervisor.Resource
+    properties:
+      context: ${resource.SupervisorNamespace.id}
+      manifest:
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: ${resource.SupervisorNamespace.vpcName}secret-${env.shortDeploymentId}
+        stringData:
+          password: $6$rounds=4096$s9WCz3cTzQH2KNNO$lzZ79j2twj5MeOF16keRRuUd6oIYpKILXt.RFJqZrBKZILy.g7GeSbzK2hOKZiDJpkz1NGXZ1gFHCBWzVm..K.
+  KubernetesCluster:
+    type: CCI.Supervisor.Resource
+    dependsOn:
+      - Secret
+    properties:
+      context: ${resource.SupervisorNamespace.id}
+      manifest:
+        apiVersion: cluster.x-k8s.io/v1beta1
+        kind: Cluster
+        metadata:
+          name: ${input.name}
+        spec:
+          clusterNetwork:
+            pods:
+              cidrBlocks:
+                - 192.168.156.0/20
+            services:
+              cidrBlocks:
+                - 10.96.0.0/12
+            serviceDomain: cluster.local
+          topology:
+            class: builtin-generic-v3.4.0
+            classNamespace: vmware-system-vks-public
+            version: v1.33.6---vmware.1-fips-vkr.2
+            variables:
+              - name: osConfiguration
+                value:
+                  user:
+                    passwordSecret:
+                      key: password
+                      name: secret-1-${env.shortDeploymentId}
+                    user: testuser
+              - name: kubernetes
+                value:
+                  certificateRotation:
+                    enabled: true
+                    renewalDaysBeforeExpiry: 90
+              - name: vmClass
+                value: best-effort-small
+              - name: storageClass
+                value: ${input.storageclasses}
+            controlPlane:
+              replicas: ${input.controlplanereplicas}
+              metadata:
+                annotations:
+                  run.tanzu.vmware.com/resolve-os-image: os-name=photon, content-library=cl-e47e8eb7416b0ae53
+            workers:
+              machineDeployments:
+                - class: node-pool
+                  name: ${input.nameOfCluster}-worker
+                  replicas: ${input.workreplicas}
+                  metadata:
+                    annotations:
+                      run.tanzu.vmware.com/resolve-os-image: os-name=photon, content-library=cl-e47e8eb7416b0ae53
+                  variables:
+                    overrides:
+                      - name: vmClass
+                        value: ${input.virtualmachineclasses}
+  Project:
+    type: Custom.myProjct
+    properties:
+      baseOuDn: OU=APPLICATIONS,OU=TS,DC=sdemo,DC=lan
+      projectName: ${input.name}
+      roleMembers:
+        - roleName: administrators
+          memberDNs: ${input.administrators}
+        - roleName: users
+          memberDNs: ${input.users}
+        - roleName: advancedUsers
+          memberDNs: ${input.advancedUsers}
+#        - roleName: auditors
+#          memberDNs: ${input.auditors}
+      catalogItemNames:
+        - Windows
+        - Ubuntu
+        - Redhat Enterprise Linux
+        - Kubernetes Kluster
+  VPC:
+    type: Custom.VPC
+    properties:
+      name: ${input.name}-vpc
+      cidrBlocks:
+        - 192.168.0.0/24

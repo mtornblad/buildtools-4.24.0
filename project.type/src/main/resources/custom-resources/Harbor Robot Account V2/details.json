@@ -1,0 +1,105 @@
+{
+  "id" : "86003827-5cdb-4003-9755-4712ceaf150e",
+  "displayName" : "Harbor Robot Account V2",
+  "description" : "",
+  "resourceType" : "Custom.harborRobotAccountV2",
+  "status" : "RELEASED",
+  "orgId" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "schemaType" : "VRO_USER_DEFINED",
+  "mainActions" : {
+    "create" : {
+      "id" : "0cb5a79f-a565-4618-b1f0-1ab523cb2bca",
+      "name" : "Create Harbor Robot Account V2",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "harborProjectName",
+        "description" : "Namnet på projektet som ska roboten ska skapas i"
+      }, {
+        "type" : "string",
+        "name" : "harborRobotNameSuffix",
+        "description" : "Suffix för namn på robot att skapa"
+      } ],
+      "outputParameters" : [ {
+        "type" : "string",
+        "name" : "harborRobotName",
+        "description" : "Namn på robotkontot"
+      }, {
+        "type" : "string",
+        "name" : "harborRobotSecret",
+        "description" : "Hemlighet för skapad robot"
+      }, {
+        "type" : "number",
+        "name" : "harborRobotId",
+        "description" : "Id för den skapade roboten"
+      }, {
+        "type" : "boolean",
+        "name" : "enabled"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "read" : {
+      "id" : "f7223ca8-4df1-41ee-beca-d085cc0f73f6",
+      "name" : "Read Harbor Robot Account V2",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "number",
+        "name" : "robotId"
+      } ],
+      "outputParameters" : [ {
+        "type" : "string",
+        "name" : "name"
+      }, {
+        "type" : "boolean",
+        "name" : "enabled"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "delete" : {
+      "id" : "f3ff0af5-b786-4c2f-91ff-4a8b1ba4bc92",
+      "name" : "Destroy Harbor Robot Account V2",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "number",
+        "name" : "harborRobotId",
+        "description" : "Robotkonto"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    }
+  },
+  "properties" : {
+    "type" : "object",
+    "properties" : {
+      "harborProjectName" : {
+        "type" : "string",
+        "title" : "harborProjectName"
+      },
+      "harborRobotNameSuffix" : {
+        "type" : "string",
+        "title" : "harborRobotNameSuffix"
+      },
+      "harborRobotName" : {
+        "type" : "string",
+        "title" : "Namn på robotkontot",
+        "computed" : true
+      },
+      "harborRobotSecret" : {
+        "type" : "string",
+        "title" : "Hemlighet för skapad robot",
+        "computed" : true
+      },
+      "harborRobotId" : {
+        "type" : "number",
+        "title" : "Id för den skapade roboten",
+        "computed" : true
+      },
+      "enabled" : {
+        "type" : "boolean",
+        "title" : "enabled",
+        "computed" : true
+      }
+    },
+    "required" : [ ]
+  },
+  "name" : "Custom.harborRobotAccountV2"
+}

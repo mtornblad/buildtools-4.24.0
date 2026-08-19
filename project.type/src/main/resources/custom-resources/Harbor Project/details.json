@@ -1,0 +1,106 @@
+{
+  "id" : "f6bd0cf8-23bd-4d9a-b671-729a364bcadc",
+  "displayName" : "Harbor Project",
+  "description" : "",
+  "resourceType" : "Custom.harbor",
+  "status" : "RELEASED",
+  "orgId" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "schemaType" : "VRO_USER_DEFINED",
+  "mainActions" : {
+    "create" : {
+      "id" : "094345d2-18eb-46da-b785-bf856616fbc7",
+      "name" : "Create Harbor Project",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "projectName",
+        "description" : "Namnet på projektet som ska skapas"
+      }, {
+        "type" : "string",
+        "name" : "adminGroupName",
+        "description" : "Namnet på gruppen (t.ex. LDAP-gruppens namn)."
+      }, {
+        "type" : "string",
+        "name" : "adminGroupDn",
+        "description" : "(Frivillig) DN för LDAP-gruppen, krävs om typ är LDAP."
+      }, {
+        "type" : "string",
+        "name" : "developerGroupName",
+        "description" : "Namnet på gruppen (t.ex. LDAP-gruppens namn)."
+      }, {
+        "type" : "string",
+        "name" : "developerGroupDn",
+        "description" : "(Frivillig) DN för LDAP-gruppen, krävs om typ är LDAP."
+      } ],
+      "outputParameters" : [ {
+        "type" : "string",
+        "name" : "robotName"
+      }, {
+        "type" : "string",
+        "name" : "robotSecret"
+      }, {
+        "type" : "number",
+        "name" : "projectId"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "read" : {
+      "id" : "f19786ec-4617-4c8a-9810-0dcd28daea41",
+      "name" : "Read Harbor Project",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "number",
+        "name" : "projectIdIn"
+      } ],
+      "outputParameters" : [ {
+        "type" : "number",
+        "name" : "projectIdOut"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "delete" : {
+      "id" : "90132fa5-73a6-40e6-a7fd-05bb8c87be3b",
+      "name" : "Destroy Harbor Project",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "number",
+        "name" : "projectId"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    }
+  },
+  "properties" : {
+    "type" : "object",
+    "properties" : {
+      "projectName" : {
+        "type" : "string",
+        "title" : "projectName"
+      },
+      "adminGroupDn" : {
+        "type" : "string",
+        "title" : "adminGroupDn"
+      },
+      "developerGroupDn" : {
+        "type" : "string",
+        "title" : "developerGroupDn"
+      },
+      "robotName" : {
+        "type" : "string",
+        "title" : "robotName",
+        "computed" : true
+      },
+      "robotSecret" : {
+        "type" : "string",
+        "title" : "robotSecret",
+        "computed" : true
+      },
+      "projectId" : {
+        "type" : "number",
+        "title" : "projectId",
+        "computed" : true
+      }
+    },
+    "required" : [ ]
+  },
+  "name" : "Custom.harbor"
+}

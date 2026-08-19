@@ -1,0 +1,96 @@
+{
+  "id" : "c6b79b63-e9f7-4131-82c5-4d504a33ea73",
+  "displayName" : "VPC",
+  "description" : "",
+  "resourceType" : "Custom.VPC",
+  "status" : "RELEASED",
+  "orgId" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "schemaType" : "VRO_USER_DEFINED",
+  "mainActions" : {
+    "create" : {
+      "id" : "c741e787-ef72-443e-886d-46874376b166",
+      "name" : "Create VPC",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "name",
+        "description" : "vpcName"
+      }, {
+        "type" : "Array/string",
+        "name" : "cidrBlocks"
+      } ],
+      "outputParameters" : [ {
+        "type" : "string",
+        "name" : "attachmentName"
+      }, {
+        "type" : "string",
+        "name" : "loadBalancerName"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "read" : {
+      "id" : "748453aa-c7f6-4017-b343-6880c2972930",
+      "name" : "Read VPC",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "name"
+      }, {
+        "type" : "string",
+        "name" : "loadBalancerName"
+      }, {
+        "type" : "string",
+        "name" : "attachmentName"
+      } ],
+      "outputParameters" : [ {
+        "type" : "Array/string",
+        "name" : "cidrBlocks"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "delete" : {
+      "id" : "12206989-fc36-4475-9f18-0919f3169df9",
+      "name" : "Destroy VPC",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "name"
+      }, {
+        "type" : "string",
+        "name" : "loadBalancerName"
+      }, {
+        "type" : "string",
+        "name" : "attachmentName"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    }
+  },
+  "properties" : {
+    "type" : "object",
+    "properties" : {
+      "cidrBlocks" : {
+        "type" : "array",
+        "title" : "cidrBlocks",
+        "items" : {
+          "type" : "string"
+        }
+      },
+      "name" : {
+        "type" : "string",
+        "title" : "name"
+      },
+      "attachmentName" : {
+        "type" : "string",
+        "title" : "attachmentName",
+        "computed" : true
+      },
+      "loadBalancerName" : {
+        "type" : "string",
+        "title" : "loadBalancerName",
+        "computed" : true
+      }
+    },
+    "required" : [ ]
+  },
+  "name" : "Custom.VPC"
+}

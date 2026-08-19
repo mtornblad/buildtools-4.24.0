@@ -1,0 +1,6 @@
+{
+  "id": "15097451-4a53-4b28-8388-9a8e7dee7ada",
+  "name": "kubernetes-bp1",
+  "description": "first test of a kubernetes blue print",
+  "requestScopeOrg": true
+}

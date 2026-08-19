@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title></title>
+</head>
+<body style="background: #fafafa">
+<table align="center"
+       border="0"
+       cellspacing="0"
+       cellpadding="0"
+       style="font-family: Metropolis, Avenir Next, Helvetica Neue, Arial, sans-serif;border-collapse:collapse;">
+  <tbody>
+  {{{__header}}}
+  <tr style="background: #ffffff">
+    <td width="623"
+        valign="middle"
+        style="width:467.5pt;border:none;padding:0in 5.4pt 0in 5.4pt;border-color: #999;">
+      <table border="0"
+             cellspacing="0"
+             cellpadding="0"
+             style="font-family: Metropolis, Avenir Next, Helvetica Neue, Arial, sans-serif;border-collapse:collapse;font-size: 11pt;line-height: 18pt;">
+        <tbody>
+        <br>
+        <tr style="height:27.85pt">
+          <td width="608"
+              valign="middle"
+              style="width:455.9pt;padding:0in 5.4pt 0in 5.4pt;height:27.85pt">
+            <p>
+              <span style="color:#666666">
+                <b>{{  workItem.requester }}</b> has requested the deployment <b> {{  workItem.deploymentName }}</b> which requires your input to proceed.
+              </span>
+            </p>
+            <p>
+              <a href="{{ workItem.workItemURL }}">Click here</a> to answer or reject the request.
+            </p>
+            <p>
+              <span style='color:#666666'> <a href="{{ workItem.vcfaDeploymentRequestURL }}">click here</a> to see the deployment.</span>
+            </p>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </td>
+  </tr>
+  {{{__footer}}}
+  </tbody>
+</table>
+</body>
+</html>

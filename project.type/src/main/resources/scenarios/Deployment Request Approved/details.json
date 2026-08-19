@@ -1,0 +1,7 @@
+{
+  "enabled" : true,
+  "scenarioCategory" : "Policies",
+  "subject" : "Approved - {{ deploymentApprovalRequest.deploymentName }} - {{ deploymentApprovalRequest.action }}",
+  "scenarioId" : "deployment-approval-request-approved",
+  "scenarioName" : "Deployment Request Approved"
+}

@@ -1,0 +1,109 @@
+formatVersion: 1
+inputs:
+  name:
+    type: string
+    title: Name
+    description: Project name
+  administrators:
+    type: array
+    title: Administrators
+    description: Select administrators for project
+    items:
+      type: string
+      $data: /data/vro-actions/se.ts.test/getUserAndGroups?tier=tier1
+  advancedUsers:
+    type: array
+    title: Advanced Users
+    description: Select advanced users for project
+    items:
+      type: string
+      $data: /data/vro-actions/se.ts.test/getUserAndGroups?tier=tier1
+  users:
+    type: array
+    title: Users
+    description: Select users for project
+    items:
+      type: string
+      $data: /data/vro-actions/se.ts.test/getUserAndGroups?tier=tier2
+  cpuLimit:
+    title: CPU Limit (GHz)
+    type: number
+    default: 20
+    maximum: 128
+  memLimit:
+    title: Memory Limit (GB)
+    type: number
+    default: 20
+    maximum: 512
+  storageLimit:
+    title: Storage Limit (GB)
+    type: number
+    default: 200
+    maximum: 2048
+  controlplanereplicas:
+    title: Controlplane Replicas
+    type: number
+    default: 1
+  workreplicas:
+    title: Worker Replicas
+    type: number
+    default: 1
+  virtualmachineclasses:
+    title: Virtual Machine Class
+    type: string
+    $data: /data/vro-actions/se.ts.test/getConstantVmClasses_Copy
+  storageclasses:
+    title: Storage Class
+    type: string
+    $data: /data/vro-actions/se.ts.test/getConstantStorageClasses
+resources:
+  SupervisorNamespace:
+    type: Custom.Namespace
+    dependsOn:
+      - Project
+      - VPC
+    metadata:
+      layoutPosition:
+        - 1
+        - 1
+    properties:
+      vpcName: ${resource.VPC.name}
+      namespacePrefix: ${input.name}
+      className: large
+      projectName: ${resource.Project.vcfaProject.name}
+      cpuLimit: ${input.cpuLimit}G
+      memLimit: ${input.memLimit}Gi
+      storageLimit: ${input.storageLimit}Gi
+  Project:
+    type: Custom.myProjct
+    metadata:
+      layoutPosition:
+        - 1
+        - 2
+    properties:
+      baseOuDn: OU=APPLICATIONS,OU=TS,DC=sdemo,DC=lan
+      projectName: ${input.name}
+      roleMembers:
+        - roleName: administrators
+          memberDNs: ${input.administrators}
+        - roleName: users
+          memberDNs: ${input.users}
+        - roleName: advancedUsers
+          memberDNs: ${input.advancedUsers}
+#        - roleName: auditors
+#          memberDNs: ${input.auditors}
+      catalogItemNames:
+        - Windows
+        - Ubuntu
+        - Redhat Enterprise Linux
+        - Kubernetes Kluster
+  VPC:
+    type: Custom.VPC
+    metadata:
+      layoutPosition:
+        - 2
+        - 2
+    properties:
+      name: ${input.name}-vpc
+      cidrBlocks:
+        - 192.168.0.0/24

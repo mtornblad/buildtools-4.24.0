@@ -1,0 +1,16 @@
+{
+  "id" : "resource-quota-policy-service-onboarding-approval",
+  "name" : "Quota enforcement",
+  "type" : "SUBSCRIBABLE",
+  "eventTopicId" : "relocation-service.deployment.approval",
+  "ownerId" : "service-account-approval-serviceaccount",
+  "subscriberId" : "quota-service",
+  "blocking" : true,
+  "description" : "Subscription to check the limits defined in the resource quota and deployment limit policies for onboarding deployments",
+  "timeout" : 300,
+  "broadcast" : false,
+  "priority" : 10,
+  "disabled" : false,
+  "system" : false,
+  "contextual" : false
+}

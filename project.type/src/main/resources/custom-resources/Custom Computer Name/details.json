@@ -1,0 +1,65 @@
+{
+  "id" : "7de1c5f3-ddde-4660-9380-16d0726f8970",
+  "displayName" : "Custom Computer Name",
+  "description" : "",
+  "resourceType" : "Custom.computerName",
+  "status" : "RELEASED",
+  "orgId" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "schemaType" : "VRO_USER_DEFINED",
+  "mainActions" : {
+    "create" : {
+      "id" : "32d26a17-1b75-4b21-8233-75dbcb17fc2d",
+      "name" : "Create Custom Name",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "prefix"
+      } ],
+      "outputParameters" : [ {
+        "type" : "string",
+        "name" : "computerName"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "read" : {
+      "id" : "216ce39a-6cc6-471b-8833-04f8b98ab94c",
+      "name" : "Read Custom Name",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "computerNameIn"
+      } ],
+      "outputParameters" : [ {
+        "type" : "string",
+        "name" : "computerNameOut"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "delete" : {
+      "id" : "dd85b73f-5f9d-4eb3-b42b-df489a465940",
+      "name" : "Destroy Custom Name",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "computerName"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    }
+  },
+  "properties" : {
+    "type" : "object",
+    "properties" : {
+      "prefix" : {
+        "type" : "string",
+        "title" : "prefix"
+      },
+      "computerName" : {
+        "type" : "string",
+        "title" : "computerName",
+        "computed" : true
+      }
+    },
+    "required" : [ ]
+  },
+  "name" : "Custom.computerName"
+}

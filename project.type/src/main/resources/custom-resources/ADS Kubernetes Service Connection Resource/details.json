@@ -1,0 +1,133 @@
+{
+  "id" : "7449879a-9fd0-4b8c-a3bb-1539ac7a4215",
+  "displayName" : "ADS Kubernetes Service Connection Resource",
+  "description" : "",
+  "resourceType" : "Custom.adsKubernetesServiceConnectionResource",
+  "status" : "RELEASED",
+  "orgId" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "schemaType" : "VRO_USER_DEFINED",
+  "mainActions" : {
+    "create" : {
+      "id" : "f72dd8a2-24f9-4736-b3ee-f125cdce4fdd",
+      "name" : "Create ADS Kubernetes Service Connection Resource",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "adsOrganization",
+        "description" : "Namnet på organisationen."
+      }, {
+        "type" : "string",
+        "name" : "adsProject",
+        "description" : "ID eller Namn för projektet i ADS"
+      }, {
+        "type" : "string",
+        "name" : "adsConnectionName",
+        "description" : "Namnet på din Service Connection."
+      }, {
+        "type" : "string",
+        "name" : "supervisorNamespaceName"
+      }, {
+        "type" : "string",
+        "name" : "projectName",
+        "description" : "VCF Project name"
+      }, {
+        "type" : "string",
+        "name" : "vksClusterName"
+      }, {
+        "type" : "string",
+        "name" : "vksNamespaceName"
+      }, {
+        "type" : "string",
+        "name" : "adsEnvironmentId"
+      } ],
+      "outputParameters" : [ {
+        "type" : "string",
+        "name" : "vksServiceAccountName"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "read" : {
+      "id" : "2f0a77a7-49fe-4de7-a923-785b2fb529b8",
+      "name" : "Read ADS Kubernetes Service Connection Resource",
+      "type" : "vro.workflow",
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "delete" : {
+      "id" : "98c4e954-2769-4c27-b880-9089b60e6b3b",
+      "name" : "Destroy ADS Kubernetes Service Connection Resource",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "serviceEndpointId"
+      }, {
+        "type" : "string",
+        "name" : "adsOrganisation",
+        "description" : "ADS Organisation"
+      }, {
+        "type" : "string",
+        "name" : "adsProject",
+        "description" : "ADS project (id or name)"
+      }, {
+        "type" : "string",
+        "name" : "supervisorNamespaceName"
+      }, {
+        "type" : "string",
+        "name" : "projectName"
+      }, {
+        "type" : "string",
+        "name" : "vksClusterName"
+      }, {
+        "type" : "string",
+        "name" : "serviceAccountName"
+      }, {
+        "type" : "string",
+        "name" : "vksNamespaceName"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    }
+  },
+  "properties" : {
+    "type" : "object",
+    "properties" : {
+      "adsOrganization" : {
+        "type" : "string",
+        "title" : "adsOrganization"
+      },
+      "adsProject" : {
+        "type" : "string",
+        "title" : "adsProject"
+      },
+      "adsConnectionName" : {
+        "type" : "string",
+        "title" : "adsConnectionName"
+      },
+      "supervisorNamespaceName" : {
+        "type" : "string",
+        "title" : "supervisorNamespaceName"
+      },
+      "projectName" : {
+        "type" : "string",
+        "title" : "projectName"
+      },
+      "vksClusterName" : {
+        "type" : "string",
+        "title" : "vksClusterName"
+      },
+      "vksNamespaceName" : {
+        "type" : "string",
+        "title" : "vksNamespaceName"
+      },
+      "adsEnvironmentId" : {
+        "type" : "string",
+        "title" : "adsEnvironmentId"
+      },
+      "vksServiceAccountName" : {
+        "type" : "string",
+        "title" : "vksServiceAccountName",
+        "computed" : true
+      }
+    },
+    "required" : [ ]
+  },
+  "name" : "Custom.adsKubernetesServiceConnectionResource"
+}

@@ -1,0 +1,14 @@
+{
+  "id" : "relocation-service-deployment-resource-action-post",
+  "name" : "Relocation Action Subscriber",
+  "type" : "SUBSCRIBABLE",
+  "eventTopicId" : "deployment.resource.action.post",
+  "ownerId" : "service-account-relocation-serviceaccount",
+  "subscriberId" : "relocation-service-deployment-resource-action-post",
+  "blocking" : false,
+  "description" : "Relocation Service subscription for Day2 Deployment Actions",
+  "broadcast" : true,
+  "disabled" : false,
+  "system" : false,
+  "contextual" : false
+}

@@ -1,0 +1,104 @@
+{
+  "id" : "398234b5-6e5b-40f0-a087-4f8add81ff53",
+  "displayName" : "vksns",
+  "description" : "",
+  "resourceType" : "Custom.vksns",
+  "status" : "RELEASED",
+  "orgId" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "schemaType" : "VRO_USER_DEFINED",
+  "mainActions" : {
+    "create" : {
+      "id" : "27898f5c-407d-4321-b180-aec82cb9dc9b",
+      "name" : "Create VKS Namespace Resource V2",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "supervisorNamespaceName"
+      }, {
+        "type" : "string",
+        "name" : "projectName"
+      }, {
+        "type" : "string",
+        "name" : "vksClusterName"
+      }, {
+        "type" : "string",
+        "name" : "vksNamespaceName"
+      } ],
+      "outputParameters" : [ {
+        "type" : "string",
+        "name" : "state"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "read" : {
+      "id" : "45f9d283-e093-4e1f-ad94-f54181acc299",
+      "name" : "Read VKS Namespace Resource V2",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "supervisorNamespaceName"
+      }, {
+        "type" : "string",
+        "name" : "projectName"
+      }, {
+        "type" : "string",
+        "name" : "vksClusterName"
+      }, {
+        "type" : "string",
+        "name" : "vksNamespaceName"
+      } ],
+      "outputParameters" : [ {
+        "type" : "string",
+        "name" : "state"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    },
+    "delete" : {
+      "id" : "ade2d61f-5fa3-4b28-aef3-9c67ec389126",
+      "name" : "Destroy VKS Namespace Resource V2",
+      "type" : "vro.workflow",
+      "inputParameters" : [ {
+        "type" : "string",
+        "name" : "vksNamespaceName"
+      }, {
+        "type" : "string",
+        "name" : "projectName"
+      }, {
+        "type" : "string",
+        "name" : "vksClusterName"
+      }, {
+        "type" : "string",
+        "name" : "supervisorNamespaceName"
+      } ],
+      "endpointLink" : "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    }
+  },
+  "properties" : {
+    "type" : "object",
+    "properties" : {
+      "supervisorNamespaceName" : {
+        "type" : "string",
+        "title" : "supervisorNamespaceName"
+      },
+      "projectName" : {
+        "type" : "string",
+        "title" : "projectName"
+      },
+      "vksClusterName" : {
+        "type" : "string",
+        "title" : "vksClusterName"
+      },
+      "vksNamespaceName" : {
+        "type" : "string",
+        "title" : "vksNamespaceName"
+      },
+      "state" : {
+        "type" : "string",
+        "title" : "state",
+        "computed" : true
+      }
+    },
+    "required" : [ ]
+  },
+  "name" : "Custom.vksns"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "a061612e-b5e8-4902-99e6-cf51f3674f2f",
+  "name": "ubuntu-secret",
+  "description": "Ubuntu with Secret Store",
+  "requestScopeOrg": true
+}

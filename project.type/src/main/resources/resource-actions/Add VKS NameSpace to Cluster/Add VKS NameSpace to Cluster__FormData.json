@@ -1,0 +1,76 @@
+{
+  "tenant" : "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "id" : "ec8d5a11-c236-4621-869e-a47101b394b1",
+  "name" : "test",
+  "form" : {
+    "layout" : {
+      "pages" : [ {
+        "id" : "page_couto7x3",
+        "title" : "General",
+        "sections" : [ {
+          "id" : "section_jovp4mp7",
+          "fields" : [ {
+            "id" : "inputProperties",
+            "display" : "datagrid",
+            "state" : {
+              "visible" : true,
+              "read-only" : false
+            },
+            "signpostPosition" : "right-middle"
+          } ]
+        }, {
+          "id" : "section_teyfaacy",
+          "fields" : [ {
+            "id" : "manifest",
+            "display" : "valuePicker",
+            "state" : {
+              "visible" : true,
+              "read-only" : true
+            },
+            "signpostPosition" : "right-middle"
+          } ]
+        } ]
+      } ]
+    },
+    "schema" : {
+      "inputProperties" : {
+        "label" : "inputProperties",
+        "type" : {
+          "dataType" : "complex",
+          "fields" : [ {
+            "label" : "key",
+            "type" : {
+              "dataType" : "string"
+            },
+            "id" : "key"
+          }, {
+            "label" : "value",
+            "type" : {
+              "dataType" : "string"
+            },
+            "id" : "value"
+          } ],
+          "isMultiple" : true
+        },
+        "constraints" : {
+          "required" : false
+        }
+      },
+      "manifest" : {
+        "label" : "manifest",
+        "type" : {
+          "dataType" : "reference",
+          "referenceType" : "Any"
+        },
+        "constraints" : {
+          "required" : false
+        }
+      }
+    }
+  },
+  "sourceType" : "resource.action",
+  "sourceId" : "CCI.Supervisor.Resource.custom.test",
+  "type" : "requestForm",
+  "status" : "ON",
+  "formFormat" : "JSON"
+}

@@ -1,0 +1,7 @@
+{
+  "enabled" : true,
+  "scenarioCategory" : "Policies",
+  "subject" : "Not Approved - {{ deploymentApprovalRequest.deploymentName }} - {{ deploymentApprovalRequest.action }}",
+  "scenarioId" : "deployment-approval-request-rejected",
+  "scenarioName" : "Deployment Request Rejected"
+}

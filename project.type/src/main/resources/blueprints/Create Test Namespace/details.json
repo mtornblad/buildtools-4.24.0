@@ -1,0 +1,6 @@
+{
+  "id": "730b0071-584c-4900-99a1-aabd8b805fc8",
+  "name": "Create Test Namespace",
+  "description": "Skapar ett namespace i ett existerande projekt",
+  "requestScopeOrg": true
+}

@@ -1,0 +1,284 @@
+formatVersion: 2
+inputs:
+  name:
+    type: string
+    title: Cluster Name
+    description: Ange ett unikt namn för ditt nya Kubernetes-kluster.
+    minLength: 1
+    maxLength: 63
+  namespace:
+    type: string
+    title: Supervisor Namespace
+    description: Välj det namespace i Supervisor där klustret ska skapas.
+    $data: /data/namespaces
+  storageclasses:
+    type: string
+    title: Storage Class
+    description: Välj lagringsklass för klustrets diskar.
+    $data: /data/storageclasses?namespace={{namespace}}
+  virtualmachineclasses:
+    type: string
+    title: Worker VM Class
+    description: 'Välj storlek på Worker-noderna (Viktigt: Välj minst medium för demo-appen).'
+    $data: /data/virtualmachineclasses?namespace={{namespace}}
+  ctrlreplicas:
+    type: integer
+    title: Control Plane Replicas
+    description: Välj 1 för testmiljö eller 3 för High Availability (HA).
+    default: 1
+    oneOf:
+      - title: 1 Node (Development)
+        const: 1
+      - title: 3 Nodes (HA/Production)
+        const: 3
+  wrkreplicas:
+    type: integer
+    title: Worker Replicas
+    description: Antal worker-noder för att köra dina applikationer.
+    default: 1
+    minimum: 1
+    maximum: 10
+  debugMode:
+    type: boolean
+    title: Enable SSH Debug Mode
+    description: Skapa en extern LoadBalancer för SSH-åtkomst till noder.
+    default: false
+resources:
+  # 1. Kontext för Supervisor
+  Supervisor_Context:
+    type: CCI.Supervisor.Namespace
+    metadata:
+      layoutPosition:
+        - 0
+        - 0
+    properties:
+      name: ${input.namespace}
+      existing: true
+  # 2. Lösenord för klustrets noder (vksadmin)
+  Node_Password_Secret:
+    type: CCI.Supervisor.Resource
+    metadata:
+      layoutPosition:
+        - 0
+        - 0
+    properties:
+      context: ${resource.Supervisor_Context.id}
+      manifest:
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: node-password-${env.shortDeploymentId}
+        stringData:
+          password: $6$rounds=4096$s9WCz3cTzQH2KNNO$lzZ79j2twj5MeOF16keRRuUd6oIYpKILXt.RFJqZrBKZILy.g7GeSbzK2hOKZiDJpkz1NGXZ1gFHCBWzVm..K.
+  # 3. VKS Kluster (Guest Cluster)
+  VKS_Guest_Cluster:
+    type: CCI.Supervisor.Resource
+    dependsOn:
+      - Node_Password_Secret
+    metadata:
+      layoutPosition:
+        - 1
+        - 0
+    properties:
+      context: ${resource.Supervisor_Context.id}
+      manifest:
+        apiVersion: cluster.x-k8s.io/v1beta1
+        kind: Cluster
+        metadata:
+          name: ${input.name}
+        spec:
+          clusterNetwork:
+            pods:
+              cidrBlocks:
+                - 192.168.156.0/20
+            services:
+              cidrBlocks:
+                - 10.96.0.0/12
+          topology:
+            class: builtin-generic-v3.6.0
+            classNamespace: vmware-system-vks-public
+            version: v1.35.0---vmware.2-vkr.4
+            variables:
+              - name: vmClass
+                value: best-effort-small
+              - name: storageClass
+                value: ${input.storageclasses}
+              - name: osConfiguration
+                value:
+                  user:
+                    passwordSecret:
+                      key: password
+                      name: node-password-${env.shortDeploymentId}
+                    user: vksadmin
+            controlPlane:
+              replicas: ${input.ctrlreplicas}
+            workers:
+              machineDeployments:
+                - class: node-pool
+                  name: ${input.namespace}
+                  replicas: ${input.wrkreplicas}
+                  variables:
+                    overrides:
+                      - name: vmClass
+                        value: ${input.virtualmachineclasses}
+  # 4. SSH LoadBalancer (Skapas endast om debugMode är sant)
+  SSH_Debug_Service:
+    type: CCI.Supervisor.Resource
+    dependsOn:
+      - VKS_Guest_Cluster
+    metadata:
+      layoutPosition:
+        - 2
+        - 0
+    condition: ${input.debugMode}
+    properties:
+      context: ${resource.Supervisor_Context.id}
+      manifest:
+        apiVersion: vmoperator.vmware.com/v1alpha4
+        kind: VirtualMachineService
+        metadata:
+          name: node-ssh-${env.shortDeploymentId}
+        spec:
+          type: LoadBalancer
+          ports:
+            - name: ssh
+              port: 22
+              protocol: TCP
+              targetPort: 22
+          selector:
+            capw.vmware.com/cluster.name: ${input.name}
+  # 5. Installationsjobb för applikation (Körs i Supervisor)
+  Application_Deployment_Job:
+    type: CCI.Supervisor.Resource
+    dependsOn:
+      - VKS_Guest_Cluster
+    metadata:
+      layoutPosition:
+        - 3
+        - 0
+    properties:
+      context: ${resource.Supervisor_Context.id}
+      manifest:
+        apiVersion: batch/v1
+        kind: Job
+        metadata:
+          name: deploy-job-${env.shortDeploymentId}
+        spec:
+          backoffLimit: 0
+          template:
+            spec:
+              containers:
+                - name: installer
+                  image: bitnami/kubectl:latest
+                  volumeMounts:
+                    - name: cluster-kubeconfig-volume
+                      mountPath: /etc/vks-kubeconfig
+                  command:
+                    - /bin/bash
+                    - '-c'
+                  args:
+                    - |
+                      export KUBECONFIG=/etc/vks-kubeconfig/k8s-cluster-kubeconfig-admin
+
+                      echo "--- Deployar applikation ---"
+                      kubectl create ns demo || true
+
+                      # Sätt privilegierad säkerhetspolicy för att tillåta poddar att starta
+                      kubectl label --overwrite ns demo pod-security.kubernetes.io/enforce=privileged
+
+                      curl -L http://10.3.15.23/~admmato13/kubernetes-manifests-harbor.yaml | kubectl apply -f - -n demo
+
+                      echo "--- Väntar på IP-adress (LoadBalancer) ---"
+                      for i in {1..30}; do
+                        IP=$(kubectl get svc frontend-external -n demo -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+                        if [ -n "$IP" ]; then
+                          echo "******************************************"
+                          echo "DEPLOYMENT KLAR!"
+                          echo "URL: http://$IP"
+                          echo "******************************************"
+                          exit 0
+                        fi
+                        echo "Försök $i: Väntar på LoadBalancer..."
+                        sleep 15
+                      done
+
+                      echo "FEIL: Timeout vid väntan på IP-adress."
+                      exit 1
+              restartPolicy: Never
+              volumes:
+                - name: cluster-kubeconfig-volume
+                  secret:
+                    secretName: ${input.name}-kubeconfig
+                    items:
+                      - key: value
+                        path: k8s-cluster-kubeconfig-admin
+outputs:
+  Deployment_Status:
+    value: 'Installation pågår. SSH Debug är ${input.debugMode ? ''aktiverat'' : ''inaktiverat''}.'
+  __deploymentOverview:
+    value: |-
+      ### Google Microservices Demo (Online Boutique)
+      Denna blueprint deployar Googles mikrotjänst-demo "Online Boutique" i en isolerad VPC.
+
+      #### 1. Förberedelser (Management Server)
+      Hantering sker från `ssrv5005` då den har kontakt med Supervisor-kontrollplanet.
+      ```bash
+      ssh ssrv5005
+      # Sätt din token permanent om du inte redan gjort det
+      echo "export VCF_CLI_VCFA_API_TOKEN=<DIN_VCF_API_TOKEN>" >> ~/.bashrc && source ~/.bashrc
+      ```
+
+      #### 2. Konfigurera VCF CLI (Kontext för Supervisor)
+      Innan vi kan prata med Kubernetes behöver vi en säker anslutning.
+
+      **A. Kontrollera/Förnya befintlig anslutning:**
+      ```bash
+      # Se om 'cci' redan finns
+      vcf context list
+      # Försök logga in igen
+      vcf context refresh cci
+      ```
+
+      **B. Vid behov (Skapa ny kontext om den saknas):**
+      ```bash
+      # 1. Hämta serverns säkerhetscertifikat
+      openssl s_client -connect vcf-automation.tsdc.local:443 -showcerts </dev/null 2>/dev/null | openssl x509 -outform PEM > vcfa-ca-cert.pem
+
+      # 2. Skapa anslutningen 'cci'
+      vcf context create cci \
+        --server vcf-automation.tsdc.local \
+        --type cci \
+        --api-token $VCF_CLI_VCFA_API_TOKEN \
+        --tenant-name sdemo \
+        --ca-certificate vcfa-ca-cert.pem
+      ```
+
+      **C. Aktivera rätt projektmiljö:**
+      ```bash
+      vcf context use cci:${input.namespace}:${env.projectName}
+      ```
+
+      #### 3. Hantera VKS-klustret (Guest Cluster Access)
+      Registrera först autentiseringen mot det nya klustret:
+      ```bash
+      vcf cluster register-vcfa-jwt-authenticator ${input.name}
+      ```
+
+      **Alternativ A: Kontext-skifte (Global kubeconfig)**
+      ```bash
+      # 1. Hämta credentials till din lokala config
+      vcf cluster kubeconfig get ${input.name}
+
+      # 2. Byt till den nya kontexten
+      kubectl config use-context vcf-cli-${input.name}-${input.namespace}@${input.name}-${input.namespace}
+
+      # 3. Verifiera anslutning
+      kubectl get nodes
+      ```
+
+      **Alternativ B: Export till separat fil (Smidigt för isolering)**
+      ```bash
+      vcf cluster kubeconfig get ${input.name} --export-file vks.conf
+
+      # Verifiera med flaggan --kubeconfig
+      kubectl --kubeconfig vks.conf get nodes

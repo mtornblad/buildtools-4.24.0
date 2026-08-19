@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/html">
+<head>
+  <meta charset='utf-8'>
+  <title></title>
+</head>
+<body style='background: #fafafa'>
+<table align='center' border='0' cellspacing='0' cellpadding='0' style='font-family: Metropolis, Avenir Next, Helvetica Neue, Arial, sans-serif;border-collapse:collapse;'>
+  <tbody>
+  {{{__header}}}
+  <tr style='background: #ffffff'>
+    <td width='623' valign='middle' style='width:467.5pt;border:none;padding:0in 5.4pt 0in 5.4pt;border-color: #999;'>
+      <table border='0' cellspacing='0' cellpadding='0' style='font-family: Metropolis, Avenir Next, Helvetica Neue, Arial, sans-serif;border-collapse:collapse;font-size: 11pt;line-height: 18pt;'>
+        <tbody>
+        <br>
+        <tr style='height:27.85pt'>
+          <td width='608' valign='middle' style='width:455.9pt;padding:0in 5.4pt 0in 5.4pt;height:27.85pt'>
+            <p>
+              Your <b>{{ workItem.deploymentName }}</b> request is waiting for input from <b>{{ workItem.assignee }}</b> and others.
+            </p>
+
+            <p>
+              You will receive another message when the input request is answered. If the request is rejected, you will also receive a message.
+            </p>
+            <p>
+              <span style='color:#666666'> <a href="{{ workItem.workItemURL }}">click here</a> to see your request.</span>
+            </p>
+
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </td>
+  </tr>
+  {{{__footer}}}
+  </tbody>
+</table>
+</body>
+</html>
