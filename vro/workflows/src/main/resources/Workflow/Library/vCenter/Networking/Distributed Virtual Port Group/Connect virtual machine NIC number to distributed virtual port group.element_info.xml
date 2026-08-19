@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Networking.Distributed Virtual Port Group</entry>
+  <entry key="name">Connect virtual machine NIC number to distributed virtual port group</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">88808080808080808080808080808080318080800130083743428644e3e2f3214</entry>
+  <entry key="description">Reconfigures the network connection of the specified virtual machine NIC number to connect to the specified distributed virtual port group. If no NIC number is specified, the number zero is used.</entry>
+</properties>

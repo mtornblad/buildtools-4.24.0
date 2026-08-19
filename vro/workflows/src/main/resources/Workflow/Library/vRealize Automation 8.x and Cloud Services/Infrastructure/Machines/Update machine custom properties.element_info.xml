@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vRealize Automation 8.x and Cloud Services.Infrastructure.Machines</entry>
+  <entry key="name">Update machine custom properties</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">0e8e66e2-e141-4171-8396-fe9a018c2c8b</entry>
+  <entry key="description">Update custom properties to a machine</entry>
+</properties>

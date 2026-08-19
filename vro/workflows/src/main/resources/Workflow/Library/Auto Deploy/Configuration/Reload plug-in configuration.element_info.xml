@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Auto Deploy.Configuration</entry>
+  <entry key="name">Reload plug-in configuration</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">5E838080808080808080808080808080888080800126658240472157fdafc0fce</entry>
+  <entry key="description">Reloads the list of public depots. You can run this workflow after you import a package of public depots.</entry>
+</properties>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Auto Deploy.Configuration</entry>
+  <entry key="name">Set deploy option</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">a9f3f37b-a17b-4c9d-9642-bce76cf76e34</entry>
+  <entry key="description">Sets a value for an Auto Deploy global configuration option.</entry>
+</properties>

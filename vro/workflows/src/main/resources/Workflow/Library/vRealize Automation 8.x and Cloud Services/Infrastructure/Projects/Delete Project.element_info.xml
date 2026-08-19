@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vRealize Automation 8.x and Cloud Services.Infrastructure.Projects</entry>
+  <entry key="name">Delete Project</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">a3de8148-e0e6-4119-989d-886ce0a23ac7</entry>
+  <entry key="description">Delete a Project.</entry>
+</properties>

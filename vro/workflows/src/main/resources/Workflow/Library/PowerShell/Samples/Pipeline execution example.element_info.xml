@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.PowerShell.Samples</entry>
+  <entry key="name">Pipeline execution example</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">D78080808080808080808080808080808880808001304933636362ce882292c2a</entry>
+  <entry key="description">Demonstrates how you can run multiple cmdlets arranged into a pipe.</entry>
+</properties>

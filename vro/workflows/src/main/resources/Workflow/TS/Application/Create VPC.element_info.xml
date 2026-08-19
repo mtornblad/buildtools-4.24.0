@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">TS.Application</entry>
+  <entry key="name">Create VPC</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">c741e787-ef72-443e-886d-46874376b166</entry>
+  <entry key="description"/>
+</properties>

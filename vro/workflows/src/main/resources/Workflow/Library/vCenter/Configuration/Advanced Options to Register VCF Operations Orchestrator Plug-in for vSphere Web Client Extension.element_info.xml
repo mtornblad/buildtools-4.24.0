@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Configuration</entry>
+  <entry key="name">Advanced Options to Register VCF Operations Orchestrator Plug-in for vSphere Web Client Extension</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">06732cb9-fd46-4a14-9a95-ac6167a18150</entry>
+  <entry key="description">Register the VCF Operations Orchestrator Plug-in for vSphere Web Client instance as a vCenter Server extension. The required extension registration information - plugin endpoint, endpoint certificate and version are required to be specified explicitly.</entry>
+</properties>

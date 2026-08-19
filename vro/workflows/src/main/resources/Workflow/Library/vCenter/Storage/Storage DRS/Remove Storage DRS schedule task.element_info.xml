@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Storage.Storage DRS</entry>
+  <entry key="name">Remove Storage DRS schedule task</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">DE8080808080808080808080808080808580808001307697398827b9fa1e6d00d</entry>
+  <entry key="description">Removes a scheduled Storage DRS task.</entry>
+</properties>

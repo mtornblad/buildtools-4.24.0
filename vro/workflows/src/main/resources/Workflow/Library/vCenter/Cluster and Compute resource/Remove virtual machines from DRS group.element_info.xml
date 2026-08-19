@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Cluster and Compute resource</entry>
+  <entry key="name">Remove virtual machines from DRS group</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">82808080808080808080808080808080758280800131356136599119c1c1aef2e</entry>
+  <entry key="description">Removes virtual machines from a cluster DRS group.</entry>
+</properties>

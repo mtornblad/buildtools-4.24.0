@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.SQL</entry>
+  <entry key="name">Generate CRUD workflows for a table</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">B6808080808080808080808080808080B8808080013050415040353c595e3a533</entry>
+  <entry key="description">Generates Create, Read, Update and Delete workflows for a particular table.</entry>
+</properties>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.VCFA.Configuration</entry>
+  <entry key="name">Delete a VCF Automation Host</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">d060af52-8d55-41ac-aa6a-aeda20c1c0d1</entry>
+  <entry key="description"/>
+</properties>

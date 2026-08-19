@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.AMQP.Configuration</entry>
+  <entry key="name">Add a broker</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">8B81808080808080808080808080808080808080012995053491651398b094fa1</entry>
+  <entry key="description">Adds an AMQP broker.</entry>
+</properties>

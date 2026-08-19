@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">TS.Harbor</entry>
+  <entry key="name">Destroy Harbor Project</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">90132fa5-73a6-40e6-a7fd-05bb8c87be3b</entry>
+  <entry key="description"/>
+</properties>

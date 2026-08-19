@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">TS.Custom Resources.VKS Namepsace</entry>
+  <entry key="name">Destroy VKS Namespace Resource</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">fe793851-5845-411b-8de2-457e678ed02f</entry>
+  <entry key="description"/>
+</properties>

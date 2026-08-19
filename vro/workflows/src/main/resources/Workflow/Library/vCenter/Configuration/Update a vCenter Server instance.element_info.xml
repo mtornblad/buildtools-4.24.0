@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Configuration</entry>
+  <entry key="name">Update a vCenter Server instance</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">353047b7-cb32-4810-a79a-96b553983012</entry>
+  <entry key="description">Updates the connection to a vCenter Server instance. For example, if the IP address of your vCenter Server changes, you will need to update the connection in order to continue with its orchestration.</entry>
+</properties>

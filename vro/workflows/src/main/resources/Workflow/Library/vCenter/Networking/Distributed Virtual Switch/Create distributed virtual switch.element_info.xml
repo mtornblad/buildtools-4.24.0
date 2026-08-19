@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Networking.Distributed Virtual Switch</entry>
+  <entry key="name">Create distributed virtual switch</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">8B808080808080808080808080808080C78080800127197184441049b4e6c2cc2</entry>
+  <entry key="description">Creates a distributed virtual switch in the specified network folder with a name and uplink port names that you specify. You must specify at least one uplink port name.</entry>
+</properties>

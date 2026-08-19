@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.SNMP.Trap Host Management</entry>
+  <entry key="name">Stop the trap host</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">478080808080808080808080808080809E80808001297259131125b940b51f82d</entry>
+  <entry key="description">Stops listening for SNMP traps.</entry>
+</properties>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Microsoft.Active Directory.User</entry>
+  <entry key="name">Destroy a user</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">838080808080808080808080808080804B80808001175609873343b6bbd2e3eea</entry>
+  <entry key="description">Deletes a user from an Active Directory instance.</entry>
+</properties>

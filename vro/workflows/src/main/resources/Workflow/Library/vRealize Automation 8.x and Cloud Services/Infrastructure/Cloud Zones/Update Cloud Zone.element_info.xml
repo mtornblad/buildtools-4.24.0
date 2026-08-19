@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vRealize Automation 8.x and Cloud Services.Infrastructure.Cloud Zones</entry>
+  <entry key="name">Update Cloud Zone</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">30c29b8a-32e3-4ae4-bfc2-e506d01313f9</entry>
+  <entry key="description">Updates the configuration of the VMware Cloud Foundation Automation Cloud Zone.</entry>
+</properties>

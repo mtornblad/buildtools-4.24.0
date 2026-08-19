@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.HTTP-REST Samples</entry>
+  <entry key="name">Invoke a REST operation with dynamic params</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">91d243c8-c61a-487b-8b62-7e6936c1c726</entry>
+  <entry key="description">Invokes a REST operation. Users can dynamically change the operation base URL and credentials used for request execution.</entry>
+</properties>

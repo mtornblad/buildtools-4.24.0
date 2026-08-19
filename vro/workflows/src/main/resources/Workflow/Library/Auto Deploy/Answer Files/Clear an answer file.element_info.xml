@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Auto Deploy.Answer Files</entry>
+  <entry key="name">Clear an answer file</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">0E848080808080808080808080808080988080800126658240472157fdafc0fce</entry>
+  <entry key="description">Clears the content of an answer file associated with a specified ESXi host.</entry>
+</properties>

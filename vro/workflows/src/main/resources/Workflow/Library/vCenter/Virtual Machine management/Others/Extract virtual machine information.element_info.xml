@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Others</entry>
+  <entry key="name">Extract virtual machine information</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">BD80808080808080808080808080808099C380800122528313869552e41805bb1</entry>
+  <entry key="description">Returns the virtual machine folder, host system, resource pool, compute resource, datastore, hard drives sizes, CPU and memory, network, and IP address for a given virtual machine. Note: Might require VMware Tools.</entry>
+</properties>

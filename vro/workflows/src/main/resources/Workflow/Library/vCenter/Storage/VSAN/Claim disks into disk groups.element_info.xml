@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Storage.VSAN</entry>
+  <entry key="name">Claim disks into disk groups</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">eaaa732e-cf9d-40f2-a8d9-bb8559956872</entry>
+  <entry key="description">Claim disks for use by the VSAN system and automatically create disk groups and/or distribute the disks into existing disk groups
+</entry>
+</properties>

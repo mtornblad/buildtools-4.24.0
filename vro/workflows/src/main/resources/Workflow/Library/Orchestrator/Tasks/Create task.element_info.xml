@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Orchestrator.Tasks</entry>
+  <entry key="name">Create task</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">B8808080808080808080808080808080A580808001223281930284530e3e80cba</entry>
+  <entry key="description">Schedules a workflow to run at a later time and date, as a task.</entry>
+</properties>

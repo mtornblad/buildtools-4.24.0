@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vRealize Automation 8.x and Cloud Services.Infrastructure.Cloud Zones</entry>
+  <entry key="name">Create Cloud Zone</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">28046eb4-4e5c-4aa5-8293-74793f1a49de</entry>
+  <entry key="description">Creates a new VMware Cloud Foundation Automation Cloud Zone with the selected configuration.</entry>
+</properties>

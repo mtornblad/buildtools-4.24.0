@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.SNMP</entry>
+  <entry key="name">Wait for a trap on all devices</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">dd3bc873-fdd7-48e2-8f96-c2460e561407</entry>
+  <entry key="description">Waits to recieve an SNMP trap from an unspecified device.
+If it is necessary to handle traps continuously - use the SNMP trap policy instead.</entry>
+</properties>

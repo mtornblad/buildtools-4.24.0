@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.SNMP.Device Management</entry>
+  <entry key="name">Register an SNMP device</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">9A8080808080808080808080808080808180808001297259131125b940b51f82d</entry>
+  <entry key="description">Registers an SNMP-enabled device to the plug-in's inventory.</entry>
+</properties>

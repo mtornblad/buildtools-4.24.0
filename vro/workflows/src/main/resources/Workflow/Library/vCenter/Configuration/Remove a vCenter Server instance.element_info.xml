@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Configuration</entry>
+  <entry key="name">Remove a vCenter Server instance</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">92fb9fd6-b304-45f7-874c-3ea462e831dd</entry>
+  <entry key="description">Removes a vCenter Server instance from the VCF Operations Orchestrator inventory. After removal you will no longer be able to orchestrate this vCenter Server instance.</entry>
+</properties>

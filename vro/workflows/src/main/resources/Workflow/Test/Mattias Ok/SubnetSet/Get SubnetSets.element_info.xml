@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Test.Mattias Ok.SubnetSet</entry>
+  <entry key="name">Get SubnetSets</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">18c2c2b4-2991-4c5b-8fbe-c2e6392c4854</entry>
+  <entry key="description"/>
+</properties>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Move and Migrate</entry>
+  <entry key="name">Mass migrate virtual machines with storage vMotionn</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">97808080808080808080808080808080808080800124522604009086868f99767</entry>
+  <entry key="description">Uses Storage vMotion to migrate a single virtual machine, a selection of virtual machines, or all available virtual machines.</entry>
+</properties>

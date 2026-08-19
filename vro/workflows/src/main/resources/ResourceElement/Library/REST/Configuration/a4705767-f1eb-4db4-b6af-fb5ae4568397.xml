@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<endpoint nativeId="7555bbb5-c9fc-4166-bc88-31f090549ec7" pluginVersion="2.6.1">
+    <properties>
+        <property type="string" name="redirectStrategy">defaultRedirect</property>
+        <property type="string" name="schema">&lt;com.vmware.o11n.plugin.rest.schema.SchemaRespository&gt;
+  &lt;sources/&gt;
+&lt;/com.vmware.o11n.plugin.rest.schema.SchemaRespository&gt;</property>
+        <property type="string" name="proxyAuthenticationType">NONE</property>
+        <property type="integer" name="operationTimeout">60</property>
+        <property type="string" name="proxySessionMode">Shared Session</property>
+        <property type="bool" name="useProxy">false</property>
+        <property type="string" name="url">https://harbor.tsdc.lan</property>
+        <property type="bool" name="cleanHttpContextPerRequest">false</property>
+        <property type="password" name="password">vcoencrypted:{riv}DsZKyLERYSedHBU5V/XPk0hm7OfIPMu1oi74c/q3DpE=</property>
+        <property type="string" name="operations">&lt;list/&gt;</property>
+        <property type="bool" name="hostVerification">true</property>
+        <property type="string" name="name">Harbor</property>
+        <property type="string" name="authenticationType">Basic</property>
+        <property type="string" name="sessionMode">Shared Session</property>
+        <property type="integer" name="connectionTimeout">30</property>
+        <property type="string" name="username">harborsvc</property>
+    </properties>
+</endpoint>

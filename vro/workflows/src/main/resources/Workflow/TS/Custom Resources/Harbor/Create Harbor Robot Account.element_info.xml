@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">TS.Custom Resources.Harbor</entry>
+  <entry key="name">Create Harbor Robot Account</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">7f381b09-d4b8-473e-b9d5-4ec6ed632a36</entry>
+  <entry key="description"/>
+</properties>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Orchestrator.Remote Execution.Server Proxies</entry>
+  <entry key="name">Delete proxy workflows for an Orchestrator server</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">A380808080808080808080808080808080808080013020934560494093ad70604</entry>
+  <entry key="description">Removes proxy workflows for the local VCF Operations Orchestrator server and deletes all generated workflows.</entry>
+</properties>

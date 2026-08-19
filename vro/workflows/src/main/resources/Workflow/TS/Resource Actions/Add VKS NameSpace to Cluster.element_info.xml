@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">TS.Resource Actions</entry>
+  <entry key="name">Add VKS NameSpace to Cluster</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">867794d0-91c0-44ac-9470-0896d23aa5f3</entry>
+  <entry key="description"/>
+</properties>

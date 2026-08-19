@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Device Management</entry>
+  <entry key="name">Convert independent disks</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">3F818080808080808080808080808080B180808001220976564066218f32d8ddf</entry>
+  <entry key="description">Converts all independent virtual machine disks to normal disks by removing the independent flag from the disks.</entry>
+</properties>

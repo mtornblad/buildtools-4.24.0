@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vRealize Automation 8.x and Cloud Services.Configuration.vRA</entry>
+  <entry key="name">Update vRA Host</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">00cfb0a5-d700-42cf-ab0f-1b0f3c6aac5c</entry>
+  <entry key="description">Updates the configuration of the VMware Cloud Foundation Automation Host in the plugin's inventory</entry>
+</properties>

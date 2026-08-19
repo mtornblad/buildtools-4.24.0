@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Storage.Storage DRS</entry>
+  <entry key="name">Create VMDK anti-affinity rule</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">E28080808080808080808080808080808080808001307697398827b9fa1e6d00d</entry>
+  <entry key="description">Creates a VMDK anti-affinity rule for a virtual machine that indicates which of its virtual disks must be kept on different datastores. The rule applies to the virtual disks of the selected virtual machine.</entry>
+</properties>

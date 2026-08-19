@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Microsoft.Active Directory.User</entry>
+  <entry key="name">Create a user in a group</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">958080808080808080808080808080802E81808001175609873343b6bbd2e3eea</entry>
+  <entry key="description">Creates a user without specifying a password. The password must be changed at the next login. Domain policies must allow users to have empty passwords.</entry>
+</properties>

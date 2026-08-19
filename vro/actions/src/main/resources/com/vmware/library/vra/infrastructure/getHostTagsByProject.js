@@ -1,0 +1,13 @@
+/**
+ * Gets the tags related to a host using Project object as input.
+ * @param {VRA:Project} project - VMware Cloud Foundation Automation Project
+ *
+ * @return {Array/VRA:Tag}
+ */
+(function (project) {
+    var result = new Array();
+    if (!project || !project.host) {
+        return result;
+    }
+    return System.getModule("com.vmware.library.vra.infrastructure").getHostTags(project.host);
+});

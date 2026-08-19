@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Storage.Storage DRS</entry>
+  <entry key="name">Configure datastore cluster</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">DC8080808080808080808080808080808B80808001307697398827b9fa1e6d00d</entry>
+  <entry key="description">Configures datastore cluster setting values for automation and runtime rules.</entry>
+</properties>

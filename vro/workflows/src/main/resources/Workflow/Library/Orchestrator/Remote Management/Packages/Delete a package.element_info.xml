@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Orchestrator.Remote Management.Packages</entry>
+  <entry key="name">Delete a package</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">1B8080808080808080808080808080808680808001297796784030ce882292c2a</entry>
+  <entry key="description">Deletes a package and its content from a remote VCF Operations Orchestrator server.</entry>
+</properties>

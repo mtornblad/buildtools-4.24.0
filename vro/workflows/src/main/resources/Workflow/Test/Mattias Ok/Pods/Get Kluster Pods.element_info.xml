@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Test.Mattias Ok.Pods</entry>
+  <entry key="name">Get Kluster Pods</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">6828e4cf-44a3-40d9-99ff-f0b6dc070acb</entry>
+  <entry key="description"/>
+</properties>

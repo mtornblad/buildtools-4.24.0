@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Move and Migrate</entry>
+  <entry key="name">Mass migrate virtual machines with vMotion</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">81808080808080808080808080808080558980800124522604009086868f99767</entry>
+  <entry key="description">Uses vMotion, Storage vMotion, or both vMotion and Storage vMotion to migrate a single virtual machine, a selection of virtual machines, or all available virtual machines.
+
+NOTE: vCenter Server does not allow storage vMotion and vMotion in the same pass for a powered on virtual machine. You must power off the virtual machine to use storage vMotion and vMotion in the same pass.
+</entry>
+</properties>

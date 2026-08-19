@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Orchestrator.Workflows</entry>
+  <entry key="name">Refresh stale workflow runs in waiting state</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">b1891743-cf92-41ad-a4a7-4cbc70ac8ba7</entry>
+  <entry key="description">Processes all workflow runs in waiting state for the specified remote server and updates their state according to their remote workflow run counterpart.
+This workflow is used in the event of data loss between the workflow runs, for example, when there is loss of connectivity between the VCF Operations Orchestrator servers.</entry>
+</properties>

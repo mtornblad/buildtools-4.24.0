@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Microsoft.Active Directory.Configuration</entry>
+  <entry key="name">Remove an Active Directory server</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">c4b6e2bb-4f3e-4457-bdcf-2bc826242e17</entry>
+  <entry key="description">Removes an Active Direcotry server configuration.</entry>
+</properties>

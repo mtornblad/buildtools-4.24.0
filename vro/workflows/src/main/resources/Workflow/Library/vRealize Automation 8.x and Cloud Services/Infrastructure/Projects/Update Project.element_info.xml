@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vRealize Automation 8.x and Cloud Services.Infrastructure.Projects</entry>
+  <entry key="name">Update Project</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">d4215e37-0420-44fd-83de-204866ea1e46</entry>
+  <entry key="description">Project update workflow</entry>
+</properties>

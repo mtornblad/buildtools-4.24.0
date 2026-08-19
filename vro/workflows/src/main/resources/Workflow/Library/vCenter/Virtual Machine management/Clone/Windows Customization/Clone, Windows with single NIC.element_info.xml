@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Clone.Windows Customization</entry>
+  <entry key="name">Clone, Windows with single NIC</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">BD808080808080808080808080808080D1C280800122528313869552e41805bb1</entry>
+  <entry key="description">Clones a Windows virtual machine, performs guest operating system customization and configures one virtual network card.
+
+Sysprep tools must be available on vCenter Server system.</entry>
+</properties>

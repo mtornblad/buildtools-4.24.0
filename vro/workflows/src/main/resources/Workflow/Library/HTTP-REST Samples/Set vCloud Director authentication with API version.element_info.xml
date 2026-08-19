@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.HTTP-REST Samples</entry>
+  <entry key="name">Set vCloud Director authentication with API version</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">27708e95-d2f1-4b5f-b3f5-3860689cf1c7</entry>
+  <entry key="description">Sets a REST host to use vCloud Director authentication. The vCloud Director session token retrieval and renewal are handled automatically by the HTTP-REST plug-in.</entry>
+</properties>

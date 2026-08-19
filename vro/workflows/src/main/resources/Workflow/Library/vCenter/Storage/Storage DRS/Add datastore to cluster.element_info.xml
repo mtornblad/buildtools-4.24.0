@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Storage.Storage DRS</entry>
+  <entry key="name">Add datastore to cluster</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">DB8080808080808080808080808080808080808001307697398827b9fa1e6d00d</entry>
+  <entry key="description">Adds datastores to a datastore cluster. Datastores must be able to connect to all hosts to be included in the datastore cluster. Datastores must have the same connection type to reside within a datastore cluster.</entry>
+</properties>

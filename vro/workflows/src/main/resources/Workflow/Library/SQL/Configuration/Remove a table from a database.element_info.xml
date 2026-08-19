@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.SQL.Configuration</entry>
+  <entry key="name">Remove a table from a database</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">9C8080808080808080808080808080809F80808001304924533492bf8ebee26f5</entry>
+  <entry key="description">Removes a database table from a database in the plug-in's inventory.</entry>
+</properties>

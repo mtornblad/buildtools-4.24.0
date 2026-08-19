@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Clone.Linked Clone.Helper</entry>
+  <entry key="name">Set up virtual machine for linked clone</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">98808080808080808080808080808080D58080800123417702800022547c1c312</entry>
+  <entry key="description">Prepares the virtual machine to be link cloned. 
+	
+A linked clone is a copy of a virtual machine that shares virtual disks with the parent virtual machine.</entry>
+</properties>

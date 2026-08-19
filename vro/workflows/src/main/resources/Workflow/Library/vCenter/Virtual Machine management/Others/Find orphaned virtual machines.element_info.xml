@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Others</entry>
+  <entry key="name">Find orphaned virtual machines</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">948080808080808080808080808080808180808001231146624761b79546544c2</entry>
+  <entry key="description">Lists all virtual machines in an orphaned state.
+Lists disks (*.vmdk), virtual machines (*.vmx) and templates (*.vmtx) for all datastores in the VCF Operations Orchestrator inventory that have no association with any virtual machines.
+Sends the lists by email (optional).</entry>
+</properties>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Orchestrator.Remote Management.Packages</entry>
+  <entry key="name">Deploy a package from a local server</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">AB8080808080808080808080808080808680808001297796784030ce882292c2a</entry>
+  <entry key="description">Deploys a package from a local VCF Operations Orchestrator server to remote VCF Operations Orchestrator servers.</entry>
+</properties>

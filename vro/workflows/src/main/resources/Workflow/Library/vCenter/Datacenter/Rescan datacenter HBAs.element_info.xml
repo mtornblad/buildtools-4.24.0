@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Datacenter</entry>
+  <entry key="name">Rescan datacenter HBAs</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">B08080808080808080808080808080808080808001226054118402efea776563c</entry>
+  <entry key="description">Scans the hosts in a datacenter and initiates a rescan on the host bus adapters to discover new storage.</entry>
+</properties>

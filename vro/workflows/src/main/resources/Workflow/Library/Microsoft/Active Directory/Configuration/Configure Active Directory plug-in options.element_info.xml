@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Microsoft.Active Directory.Configuration</entry>
+  <entry key="name">Configure Active Directory plug-in options</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">a02c9bf2-304a-41a0-83fe-961b406221e9</entry>
+  <entry key="description">Configures the Active Direcotry plug-in global options. 
+
+</entry>
+</properties>

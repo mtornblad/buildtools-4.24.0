@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Auto Deploy.Reprovision host</entry>
+  <entry key="name">Reprovision a host with a host profile and an answer file</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">058580808080808080808080808080808F8080800126658240472157fdafc0fce</entry>
+  <entry key="description">Reprovisions the ESXi host with a new host profile and an answer file. Validates the answer file before ESXi reboot. </entry>
+</properties>

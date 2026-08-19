@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Clone.Tools</entry>
+  <entry key="name">Get NIC setting map</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">BD80808080808080808080808080808094C280800122528313869552e41805bb1</entry>
+  <entry key="description">Returns the setting map for virtual network card by using VimAdapterMapping.
+
+Changes NIC information for workflows that clone and reconfigure virtual machines. Other clone workflows call this workflow.</entry>
+</properties>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Mail</entry>
+  <entry key="name">Retrieve messages via MailClient (TLSv1.2)</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">cab0eee5-3e76-41ec-a475-18fd60ad29f8</entry>
+  <entry key="description">Retrieves the messages of a certain email account, without deleting them, by using the new scripting API provided by Mail Client, using TLSv1.2.</entry>
+</properties>

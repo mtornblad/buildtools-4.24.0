@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Configuration</entry>
+  <entry key="name">Add certificate to action environment</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">00b01bda-b159-45db-b941-c6c567e004cf</entry>
+  <entry key="description">Add certificate to be used when establishing SSL connection during download of action environment dependencies.</entry>
+</properties>

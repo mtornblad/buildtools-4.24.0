@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Basic</entry>
+  <entry key="name">Upgrade virtual machine</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">BD808080808080808080808080808080EBC180800122528313869552e41805bb1</entry>
+  <entry key="description">Upgrades the virtual hardware to the latest revision that the host supports. An input parameter allows a forced upgrade even if VMware Tools is out of date.</entry>
+</properties>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Test.Mattias lab</entry>
+  <entry key="name">Get all Supervisor Resources</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">157aacb1-9b05-44fa-99d5-5b78d0335480</entry>
+  <entry key="description"/>
+</properties>

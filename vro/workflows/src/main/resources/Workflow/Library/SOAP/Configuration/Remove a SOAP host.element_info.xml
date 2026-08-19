@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.SOAP.Configuration</entry>
+  <entry key="name">Remove a SOAP host</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">83808080808080808080808080808080B58080800129726455395757fdafc0fce</entry>
+  <entry key="description">Removes a SOAP host from the plug-in's inventory. CAUTION! When you remove a host from the inventory, all workflows generated from it will stop working.</entry>
+</properties>

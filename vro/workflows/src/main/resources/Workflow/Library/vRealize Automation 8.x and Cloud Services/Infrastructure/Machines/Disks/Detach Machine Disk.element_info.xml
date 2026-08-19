@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vRealize Automation 8.x and Cloud Services.Infrastructure.Machines.Disks</entry>
+  <entry key="name">Detach Machine Disk</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">756a7a8b-6e60-4c59-aed6-ed35576e8a69</entry>
+  <entry key="description">Detach VMware Cloud Foundation Automation machine disk (block device) in asynchronous manner. On request submission, it will return RequestTracker object. Using RequestService and RequestTracker object one can get the status of the requested machine disk.</entry>
+</properties>

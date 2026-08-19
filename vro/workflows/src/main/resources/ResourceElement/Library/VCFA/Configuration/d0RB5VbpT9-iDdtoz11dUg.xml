@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<endpoint pluginVersion="9.0.2.0">
+    <properties>
+        <property type="password" name="apiToken">vcoencrypted:{riv}FRH2BgfsSRCwMVr6ru1BKzlAjIUnFgwJNwnptICeoSpc8FfqHXhdMJQnPRyWMKib2M48MrK5IBfxAHWyQpevHw==</property>
+        <property type="string" name="name">sdemo-shared.admmato13</property>
+        <property type="string" name="host">https://vcf-automation.tsdc.local</property>
+        <property type="string" name="hostId">d0RB5VbpT9-iDdtoz11dUg</property>
+        <property type="string" name="sessionMode">Shared Session</property>
+        <property type="string" name="tenant">sdemo</property>
+        <property type="string" name="k8sApiVersion"></property>
+    </properties>
+</endpoint>

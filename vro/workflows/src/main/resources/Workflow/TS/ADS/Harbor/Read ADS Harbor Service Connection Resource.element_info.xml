@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">TS.ADS.Harbor</entry>
+  <entry key="name">Read ADS Harbor Service Connection Resource</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">67a98861-3b9d-4456-bb48-d8d893d6fb8a</entry>
+  <entry key="description"/>
+</properties>

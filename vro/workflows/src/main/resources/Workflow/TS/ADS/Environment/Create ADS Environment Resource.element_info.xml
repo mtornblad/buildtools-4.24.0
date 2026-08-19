@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">TS.ADS.Environment</entry>
+  <entry key="name">Create ADS Environment Resource</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">7613cac2-d464-4991-b7c2-03ca736d0fba</entry>
+  <entry key="description"/>
+</properties>

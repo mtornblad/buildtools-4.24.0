@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.HTTP-REST.Configuration</entry>
+  <entry key="name">Update a REST host</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">918080808080808080808080808080809F80808001299080088268176866967b3</entry>
+  <entry key="description">Updates a REST host from the plug-in's inventory.</entry>
+</properties>

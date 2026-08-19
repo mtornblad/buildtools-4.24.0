@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vRealize Automation 8.x and Cloud Services.Infrastructure.Machines</entry>
+  <entry key="name">Resize Machine</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">44be494e-8faa-41ca-8967-d2b53e24b232</entry>
+  <entry key="description">Resize a VMware Cloud Foundation Automation machine in asynchronous manner. On request submission, it will return RequestTracker object. Using RequestService and RequestTracker object one can get the status of the requested machine.
+</entry>
+</properties>

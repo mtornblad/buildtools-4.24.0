@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">TS.Custom Resources.VKS Namepsace</entry>
+  <entry key="name">Create VKS Namespace Resource V2</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">27898f5c-407d-4321-b180-aec82cb9dc9b</entry>
+  <entry key="description"/>
+</properties>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<endpoint nativeId="466a4257-86b0-4fdf-8249-64b4e456b87b" pluginVersion="2.6.1">
+    <properties>
+        <property type="string" name="redirectStrategy">defaultRedirect</property>
+        <property type="string" name="schema">&lt;com.vmware.o11n.plugin.rest.schema.SchemaRespository&gt;
+  &lt;sources/&gt;
+&lt;/com.vmware.o11n.plugin.rest.schema.SchemaRespository&gt;</property>
+        <property type="string" name="proxyAuthenticationType">NONE</property>
+        <property type="integer" name="operationTimeout">60</property>
+        <property type="string" name="workstation"></property>
+        <property type="string" name="proxySessionMode">Shared Session</property>
+        <property type="bool" name="useProxy">false</property>
+        <property type="string" name="url">http://10.3.15.16</property>
+        <property type="bool" name="cleanHttpContextPerRequest">false</property>
+        <property type="password" name="password">vcoencrypted:{riv}iYTKKQ3bj/aRcPlKp/mJKDbBuI4UayKaZ0kV73162n8=</property>
+        <property type="string" name="operations">&lt;list/&gt;</property>
+        <property type="bool" name="hostVerification">false</property>
+        <property type="string" name="domain">sdemo</property>
+        <property type="string" name="name">Azure DevOps 2</property>
+        <property type="string" name="authenticationType">NTLM</property>
+        <property type="string" name="sessionMode">Shared Session</property>
+        <property type="integer" name="connectionTimeout">30</property>
+        <property type="string" name="username">admmato13</property>
+    </properties>
+</endpoint>

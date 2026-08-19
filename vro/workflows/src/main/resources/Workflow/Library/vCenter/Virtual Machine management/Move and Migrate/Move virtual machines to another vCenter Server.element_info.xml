@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Move and Migrate</entry>
+  <entry key="name">Move virtual machines to another vCenter Server</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">538080808080808080808080808080809A808080012233687034703cc9494706e</entry>
+  <entry key="description">Moves a list of virtual machines to another vCenter Server system.</entry>
+</properties>

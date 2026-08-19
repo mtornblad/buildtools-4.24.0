@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Snapshot</entry>
+  <entry key="name">Remove snapshots of a given size</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">35808080808080808080808080808080E7818080012233687034703cc9494706e</entry>
+  <entry key="description">Gets all snapshots that are larger than a given size and prompts the user to confirm deletion.</entry>
+</properties>

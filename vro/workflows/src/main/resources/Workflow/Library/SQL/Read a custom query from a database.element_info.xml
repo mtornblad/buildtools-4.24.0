@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.SQL</entry>
+  <entry key="name">Read a custom query from a database</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">048080808080808080808080808080808F808080013264596926189e8150e1493</entry>
+  <entry key="description">Executes a custom query on a specified database and returns the result in an array of ActiveRecord objects. You can run the workflow to select queries.</entry>
+</properties>

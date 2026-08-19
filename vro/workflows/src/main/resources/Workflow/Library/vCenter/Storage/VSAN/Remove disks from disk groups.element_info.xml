@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Storage.VSAN</entry>
+  <entry key="name">Remove disks from disk groups</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">caa212ca-3246-4ebf-8c04-218361d5e7d9</entry>
+  <entry key="description">Remove non-SSD disks from VSAN disk groups
+</entry>
+</properties>

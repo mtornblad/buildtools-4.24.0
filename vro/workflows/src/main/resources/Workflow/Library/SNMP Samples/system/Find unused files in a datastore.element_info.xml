@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.SNMP Samples.system</entry>
+  <entry key="name">Find unused files in a datastore</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">AD8180808080808080808080808080808680808001297259131125b940b51f82d</entry>
+  <entry key="description">Searches a datastore for all unused virtual machine (*.vmx) files that are not associated with any vCenter Server instances that are registered with VCF Operations Orchestrator.</entry>
+</properties>

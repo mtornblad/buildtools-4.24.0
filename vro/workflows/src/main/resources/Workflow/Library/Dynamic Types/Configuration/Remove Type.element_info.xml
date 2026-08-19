@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Dynamic Types.Configuration</entry>
+  <entry key="name">Remove Type</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">2fbe0f7a-c4d7-4f10-a561-2a77f83a2797</entry>
+  <entry key="description"/>
+</properties>

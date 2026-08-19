@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Clone.Linked Clone.Linux Customization</entry>
+  <entry key="name">Linked clone, Linux with multiple NICs</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">98808080808080808080808080808080A18080800123417702800022547c1c312</entry>
+  <entry key="description">
+        Creates a linked clone of a Linux virtual machine, performs the guest operating system customization, and configures up to four virtual network cards.</entry>
+</properties>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.VMware Tools</entry>
+  <entry key="name">Turn on time synchronization</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">B38080808080808080808080808080808B80808001231146624761b79546544c2</entry>
+  <entry key="description">Turns on time synchronization between the virtual machine and the ESX server in VMware Tools.</entry>
+</properties>

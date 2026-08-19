@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.HTTP-REST.Configuration</entry>
+  <entry key="name">Add a REST host by Swagger spec from a URL</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">bec45895-430c-414a-b26a-a0c8e9670f1d</entry>
+  <entry key="description">Add a REST host by Swagger spec from a web resource</entry>
+</properties>

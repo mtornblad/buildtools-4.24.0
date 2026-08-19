@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Networking</entry>
+  <entry key="name">Create distributed virtual switch with port group</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">84808080808080808080808080808080AF818080012978762916636f5d959cf40</entry>
+  <entry key="description">Creates a new distributed virtual switch with a distributed virtual port group.</entry>
+</properties>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.HTTP-REST.Configuration</entry>
+  <entry key="name">Remove a REST operation</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">C380808080808080808080808080808080808080012995053491651398b094fa1</entry>
+  <entry key="description">Removes an operation from a REST host.</entry>
+</properties>

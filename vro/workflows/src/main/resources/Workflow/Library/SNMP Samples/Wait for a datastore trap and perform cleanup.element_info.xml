@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.SNMP Samples</entry>
+  <entry key="name">Wait for a datastore trap and perform cleanup</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">A48180808080808080808080808080809480808001297259131125b940b51f82d</entry>
+  <entry key="description">Waits to recieve an SNMP trap from a vCenter Server instance, then runs a datastore cleanup procedure.</entry>
+</properties>

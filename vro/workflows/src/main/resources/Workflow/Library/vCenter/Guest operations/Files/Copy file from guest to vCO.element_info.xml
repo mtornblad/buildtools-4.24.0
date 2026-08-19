@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Guest operations.Files</entry>
+  <entry key="name">Copy file from guest to vCO</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">C3808080808080808080808080808080ED80808001322751030482b80adf61e7c</entry>
+  <entry key="description">Copies the specified file from the guest filesystem to the VCF Operations Orchestrator server.</entry>
+</properties>

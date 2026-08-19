@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Device Management</entry>
+  <entry key="name">Convert disks to thin provisioning</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">4E808080808080808080808080808080FA808080012233687034703cc9494706e</entry>
+  <entry key="description">Converts thick-provisioned disks of virtual machines to thin-provisioned disks.</entry>
+</properties>

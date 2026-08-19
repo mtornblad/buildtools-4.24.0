@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Microsoft.Active Directory.Configuration</entry>
+  <entry key="name">Reset configuration (Deprecated)</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">86392c31-1534-4f2d-bb86-edfbbe827643</entry>
+  <entry key="description">Deletes the default Active Directory server configuration.
+
+Deprecated since version 2.0.0.
+Use "Delete an Active Directory server"</entry>
+</properties>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.SQL.Configuration</entry>
+  <entry key="name">Validate a database</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">9180808080808080808080808080808080808080013050415040353c595e3a533</entry>
+  <entry key="description">Validates a database in the plug-in's inventory.</entry>
+</properties>

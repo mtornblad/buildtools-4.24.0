@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vRealize Automation 8.x and Cloud Services.Infrastructure.Cloud Accounts.vSphere Cloud Accounts</entry>
+  <entry key="name">Update vSphere Cloud Account</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">019d9eeb-ecc6-4610-93f8-63ea3004c13e</entry>
+  <entry key="description">Updates the configuration of the vSphere Cloud Account.</entry>
+</properties>

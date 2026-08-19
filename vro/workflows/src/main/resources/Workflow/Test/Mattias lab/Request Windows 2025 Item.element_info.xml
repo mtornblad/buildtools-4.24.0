@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Test.Mattias lab</entry>
+  <entry key="name">Request Windows 2025 Item</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">2ebe1b7a-e594-4609-b8ee-835e08d0967a</entry>
+  <entry key="description"/>
+</properties>

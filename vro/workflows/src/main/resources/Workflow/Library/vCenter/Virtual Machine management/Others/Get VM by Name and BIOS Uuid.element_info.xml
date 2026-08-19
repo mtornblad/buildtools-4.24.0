@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Others</entry>
+  <entry key="name">Get VM by Name and BIOS Uuid</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">76abc1d4-3ddb-470a-b18e-a24471435214</entry>
+  <entry key="description">Searches virtual machines by name and then filters the result with particular universally unique identifier (UUID) in order to identify a unique virtual machine.
+
+Note:
+This workflow is needed when DynamicOps calls VCF Operations Orchestrator workflows having input parameters of VC:VirtualMachine type in order to make the correspondence between a particular DynamicOps and VCF Operations Orchestrator virtual machine.</entry>
+</properties>

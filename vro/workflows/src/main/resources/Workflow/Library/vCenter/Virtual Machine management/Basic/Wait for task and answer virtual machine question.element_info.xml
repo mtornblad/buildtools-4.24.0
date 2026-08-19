@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Basic</entry>
+  <entry key="name">Wait for task and answer virtual machine question</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">B8808080808080808080808080808080C480808001231146624761b79546544c2</entry>
+  <entry key="description">Waits for a vCenter Server task to complete or for the virtual machine to ask a question. If the virtual machine requires an answer, accepts user input and answers the question.</entry>
+</properties>

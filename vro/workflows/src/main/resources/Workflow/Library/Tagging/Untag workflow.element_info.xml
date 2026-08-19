@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Tagging</entry>
+  <entry key="name">Untag workflow</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">5a067901-2ced-47ef-8973-ea49ceb60d5d</entry>
+  <entry key="description">Removes a tag from a workflow. You must specify the workflow you want to untag and the tag you want to remove from the specified workflow.</entry>
+</properties>

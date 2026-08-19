@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.PowerShell.Generate</entry>
+  <entry key="name">Generate an action from a PowerShell script</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">E38080808080808080808080808080806A80808001304933636362ce882292c2a</entry>
+  <entry key="description">Generates an action from a user-provided PowerShell script.
+{#ParamName#} can be used as a placeholder for user input.</entry>
+</properties>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Clone</entry>
+  <entry key="name">Customize virtual machine from properties</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">BD80808080808080808080808080808073E180800122528313869552e41805bb1</entry>
+  <entry key="description">Customizes a virtual machine by using properties as input parameters. Properties of different types have the following prefixes:
+- VMware properties start with vm
+- Windows properties start with win
+- Linux properties with lin
+- Networks properties start with nic1, nic2, nic3 or nic4
+- Other properties are ignored
+
+See the workflow attributes for the key name and object types.</entry>
+</properties>

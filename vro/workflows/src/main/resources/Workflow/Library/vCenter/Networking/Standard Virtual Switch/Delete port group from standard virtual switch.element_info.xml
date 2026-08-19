@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Networking.Standard Virtual Switch</entry>
+  <entry key="name">Delete port group from standard virtual switch</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">E18180808080808080808080808080805580808001273937934012aec475794b8</entry>
+  <entry key="description">Deletes a port group from a standard virtual switch.</entry>
+</properties>

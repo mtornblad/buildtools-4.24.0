@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Datastore and files</entry>
+  <entry key="name">Log all datastores files</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">85808080808080808080808080808080128080800123780023911323ba1c368d4</entry>
+  <entry key="description">Creates a log for every virtual machine configuration file and every virtual machine file found in all datastores.</entry>
+</properties>

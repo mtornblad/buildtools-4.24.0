@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Host management.Power</entry>
+  <entry key="name">Shut down host</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">BD80808080808080808080808080808026C180800122528313869552e41805bb1</entry>
+  <entry key="description">Shuts down a host. If the VCF Operations Orchestrator client is connected directly to the host, it does not receive an indication of success in the returned task, but rather loses the connection to the host if the operation succeeds. </entry>
+</properties>

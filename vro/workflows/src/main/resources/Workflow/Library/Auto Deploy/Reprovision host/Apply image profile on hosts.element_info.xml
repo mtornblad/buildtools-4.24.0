@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Auto Deploy.Reprovision host</entry>
+  <entry key="name">Apply image profile on hosts</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">b2659c99-bdb9-4696-b555-e8f9a9f59191</entry>
+  <entry key="description"> Associates a specified image profile with the specified ESXi hosts.</entry>
+</properties>

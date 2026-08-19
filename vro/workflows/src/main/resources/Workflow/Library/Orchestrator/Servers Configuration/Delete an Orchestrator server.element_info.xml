@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Orchestrator.Servers Configuration</entry>
+  <entry key="name">Delete an Orchestrator server</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">19053bce-e637-45f2-9ac8-4baa954fa144</entry>
+  <entry key="description">Removes an VCF Operations Orchestrator server from the plug-in's inventory.</entry>
+</properties>

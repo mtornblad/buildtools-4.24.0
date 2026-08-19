@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Configuration</entry>
+  <entry key="name">List the VCF Operations Orchestrator Plug-in for vSphere Web Client Extensions</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">0d6f401f-10e4-43a1-b55a-1f7d9fc879e0</entry>
+  <entry key="description">List the VCF Operations Orchestrator Plug-in for vSphere Web Client extensions registered at the specified vCenter Server instance.
+</entry>
+</properties>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Orchestrator.Servers Configuration</entry>
+  <entry key="name">Add an Orchestrator server</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">eaef3c7d-c71e-4fa9-b70a-1ac3d807ba86</entry>
+  <entry key="description">Adds an VCF Operations Orchestrator server to the plug-in's inventory.</entry>
+</properties>

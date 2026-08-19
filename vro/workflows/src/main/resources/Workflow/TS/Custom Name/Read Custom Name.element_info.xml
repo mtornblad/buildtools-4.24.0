@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">TS.Custom Name</entry>
+  <entry key="name">Read Custom Name</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">216ce39a-6cc6-471b-8833-04f8b98ab94c</entry>
+  <entry key="description"/>
+</properties>

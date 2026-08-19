@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Networking.Standard Virtual Switch</entry>
+  <entry key="name">Create standard virtual switch</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">CF8180808080808080808080808080806080808001273937934012aec475794b8</entry>
+  <entry key="description">Creates a standard virtual switch.</entry>
+</properties>

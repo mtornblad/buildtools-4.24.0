@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vRealize Automation 8.x and Cloud Services.Infrastructure.Cloud Accounts.vSphere Cloud Accounts</entry>
+  <entry key="name">Create vSphere Cloud Account</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">6e4dff70-985e-486b-9b04-09276eb625d8</entry>
+  <entry key="description">Creates a new vSphere Cloud Account with the selected configuration.</entry>
+</properties>

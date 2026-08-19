@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vRealize Automation 8.x and Cloud Services.Infrastructure.Disks</entry>
+  <entry key="name">Delete Disk</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">a4ba9343-a370-4d20-8199-744b0ccf3e26</entry>
+  <entry key="description">Request to delete a Disk in an asynchronous manner with the selected configuration. On request submission, it will return RequestTracker object. Using RequestService and RequestTracker object one can get the status of the requested disk operation. </entry>
+</properties>

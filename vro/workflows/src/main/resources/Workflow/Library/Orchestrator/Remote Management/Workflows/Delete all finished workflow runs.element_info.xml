@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Orchestrator.Remote Management.Workflows</entry>
+  <entry key="name">Delete all finished workflow runs</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">E28080808080808080808080808080808080808001300955347966963a24ff975</entry>
+  <entry key="description">Deletes all finished workflow tokens from a remote workflow.</entry>
+</properties>

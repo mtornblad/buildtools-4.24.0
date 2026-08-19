@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Networking.VSAN</entry>
+  <entry key="name">Set a host's VSAN traffic network</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">3cc71ddf-2ae6-4dbb-b75c-0cad5da1ddf9</entry>
+  <entry key="description">Set a host's VSAN traffic network
+</entry>
+</properties>

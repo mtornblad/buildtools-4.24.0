@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Dynamic Types.Configuration</entry>
+  <entry key="name">Update Namespace</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">ab171f38-4adb-4c75-ae15-4fff706ef2d6</entry>
+  <entry key="description"/>
+</properties>

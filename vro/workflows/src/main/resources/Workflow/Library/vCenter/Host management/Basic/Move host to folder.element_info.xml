@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Host management.Basic</entry>
+  <entry key="name">Move host to folder</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">BD808080808080808080808080808080E4C180800122528313869552e41805bb1</entry>
+  <entry key="description">Moves a host into a folder as a standalone host. The host must be part of a ClusterComputeResource in the same datacenter and the host must be in maintenance mode.</entry>
+</properties>

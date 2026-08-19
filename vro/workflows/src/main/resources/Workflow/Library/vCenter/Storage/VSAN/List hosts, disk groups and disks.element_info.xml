@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Storage.VSAN</entry>
+  <entry key="name">List hosts, disk groups and disks</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">d896510a-92eb-40a9-bfc2-f49f17068447</entry>
+  <entry key="description">List all hosts in a cluster, their disk groups and disks, used or eligible for use by the VSAN system
+</entry>
+</properties>

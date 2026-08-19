@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Configuration</entry>
+  <entry key="name">Add a vCenter Server instance</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">f246b7b5-fe89-4da5-a640-36ffc6874069</entry>
+  <entry key="description">Configures VCF Operations Orchestrator to connect to a new vCenter Server instance, so that you can run workflows over the objects in the vSphere infrastructure.</entry>
+</properties>

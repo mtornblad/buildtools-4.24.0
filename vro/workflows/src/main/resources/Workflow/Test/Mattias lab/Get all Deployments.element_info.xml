@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Test.Mattias lab</entry>
+  <entry key="name">Get all Deployments</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">78f626f1-a7a2-4fa9-a30e-45ca17b8220c</entry>
+  <entry key="description"/>
+</properties>

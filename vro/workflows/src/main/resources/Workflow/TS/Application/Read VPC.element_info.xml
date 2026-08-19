@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">TS.Application</entry>
+  <entry key="name">Read VPC</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">748453aa-c7f6-4017-b343-6880c2972930</entry>
+  <entry key="description"/>
+</properties>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.JDBC</entry>
+  <entry key="name">JDBC URL generator</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">81808080808080808080808080808080F8958080012114741006894c304f32e70</entry>
+  <entry key="description">Sollicits information to generate a connection URL for JDBC database connections. The workflow emits the connection string it generates as output via the system log, and confirms the string can create a connection to the specified database.</entry>
+</properties>

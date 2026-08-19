@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.VCFA.Configuration</entry>
+  <entry key="name">Add a VCF Automation Host</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">18425ea8-e7b4-4b64-9e2a-69f0a9081115</entry>
+  <entry key="description"/>
+</properties>

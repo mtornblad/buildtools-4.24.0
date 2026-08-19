@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vRealize Automation 8.x and Cloud Services.Infrastructure.Cloud Accounts.vSphere Cloud Accounts</entry>
+  <entry key="name">Create vSphere Cloud Account Async</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">971b9ac9-c00d-4f18-8888-199f0c6c549c</entry>
+  <entry key="description">Request to create a new vSphere Cloud Account in an asynchronous manner with the selected configuration. On request submission, it will return RequestTracker object. Using RequestService and RequestTracker object one can get the status of the requested cloud account.
+</entry>
+</properties>

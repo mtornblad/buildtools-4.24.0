@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Batch</entry>
+  <entry key="name">Fill batch configuration elements</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">36808080808080808080808080808080A1808080012233687034703cc9494706e</entry>
+  <entry key="description">Populates the configuration elements that the Run workflow on a selection of objects workflow uses. Performs the following tasks:
+- Resets the BatchObject and BatchAction configuration elements
+- Fills the BatchObject configuration element with all the workflows that have only one input parameter
+- Fills the BatchAction configuration element with all the actions that have only one parameter and have an array as the returnType</entry>
+</properties>

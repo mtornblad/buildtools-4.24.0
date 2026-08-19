@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Microsoft.Active Directory.Computer</entry>
+  <entry key="name">Destroy a computer and delete its subtree</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">c2afdc7d-55d7-4dec-9747-fefba83c164a</entry>
+  <entry key="description">Deletes a computer from an Active Directory instance and all objects within the computer subtree.</entry>
+</properties>

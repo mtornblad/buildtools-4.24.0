@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Tagging</entry>
+  <entry key="name">Find objects by tag</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">e8dbabb8-772f-4d9e-a88f-8f952ef61a04</entry>
+  <entry key="description">Finds objects by the tags assigned to them. You provide the names and values of the tags and the workflow returns a list of the objects to which these tags apply.
+
+In Advanced mode, a query can be provided in JSON format with the following syntax.
+
+Example :  [ {'tag':'tag_name', 'value':'tag_value'},{'tag':'another_tag_name'}]
+
+At least one tag must be provided. Value property is optional. 
+To search for global tags, the tag name must be prefixed with ":".</entry>
+</properties>

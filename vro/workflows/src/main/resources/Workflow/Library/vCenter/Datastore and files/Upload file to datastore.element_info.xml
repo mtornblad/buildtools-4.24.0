@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Datastore and files</entry>
+  <entry key="name">Upload file to datastore</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">ce43130e-79f1-4992-a169-e4e66a52f7ed</entry>
+  <entry key="description">Uploads a file to an existing folder on a specific datastore. The uploaded file will overwrite any existing file with the same name in the same destination folder.</entry>
+</properties>

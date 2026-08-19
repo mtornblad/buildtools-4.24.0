@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">TS.ADS.Kubernetes</entry>
+  <entry key="name">Create ADS Kubernetes Service Connection Resource</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">f72dd8a2-24f9-4736-b3ee-f125cdce4fdd</entry>
+  <entry key="description"/>
+</properties>

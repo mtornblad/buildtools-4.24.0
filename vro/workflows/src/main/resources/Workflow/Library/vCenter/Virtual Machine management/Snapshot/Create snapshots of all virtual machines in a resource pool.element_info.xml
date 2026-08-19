@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Snapshot</entry>
+  <entry key="name">Create snapshots of all virtual machines in a resource pool</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">90808080808080808080808080808080E38080800122278482540602b798bd57c</entry>
+  <entry key="description">Creates a snapshot of each virtual machine in a resource pool.</entry>
+</properties>

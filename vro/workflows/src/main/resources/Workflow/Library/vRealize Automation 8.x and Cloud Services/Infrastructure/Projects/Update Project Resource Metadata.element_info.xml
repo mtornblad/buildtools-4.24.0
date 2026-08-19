@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vRealize Automation 8.x and Cloud Services.Infrastructure.Projects</entry>
+  <entry key="name">Update Project Resource Metadata</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">acd39fd3-345c-4650-9a29-454e07ab86c1</entry>
+  <entry key="description">Updates /Adds the Resource Metadata i.e. tags to a Project</entry>
+</properties>

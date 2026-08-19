@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Guest operations.Processes</entry>
+  <entry key="name">Get processes from guest</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">C98080808080808080808080808080800180808001322751030482b80adf61e7c</entry>
+  <entry key="description">List the processes running in the guest operating system, plus those started by this API that have recently completed</entry>
+</properties>

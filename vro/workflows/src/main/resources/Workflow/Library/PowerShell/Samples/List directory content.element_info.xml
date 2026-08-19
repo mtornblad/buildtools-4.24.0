@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.PowerShell.Samples</entry>
+  <entry key="name">List directory content</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">24818080808080808080808080808080B280808001304933636362ce882292c2a</entry>
+  <entry key="description">Lists the contents of a directory.
+
+Demonstarates :
+	- How to check the status of an execution
+	- How to get errors reported by PowerShell
+	- How to work with the invocation result</entry>
+</properties>

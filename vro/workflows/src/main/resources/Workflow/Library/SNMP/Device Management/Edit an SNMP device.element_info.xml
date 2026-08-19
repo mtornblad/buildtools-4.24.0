@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.SNMP.Device Management</entry>
+  <entry key="name">Edit an SNMP device</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">7D808080808080808080808080808080A680808001297259131125b940b51f82d</entry>
+  <entry key="description">Edits a registered SNMP device.</entry>
+</properties>

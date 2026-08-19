@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.HTTP-REST.Configuration</entry>
+  <entry key="name">Reload plug-in configuration</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">098080808080808080808080808080808080808001299080088268176866967b3</entry>
+  <entry key="description">Refreshes the list of REST hosts in the plug-in's inventory. You should invoke it after importing a package that updates the REST plug-in configuration.</entry>
+</properties>

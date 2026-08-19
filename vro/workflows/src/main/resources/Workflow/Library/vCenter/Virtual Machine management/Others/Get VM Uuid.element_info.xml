@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Others</entry>
+  <entry key="name">Get VM Uuid</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">7fa57882-be77-406d-8fe2-1a93798fc97b</entry>
+  <entry key="description">Retrieves the BIOS universally unique identifier (UUID) of a given virtual machine.
+
+Note:
+This workflow is needed when DynamicOps calls VCF Operations Orchestrator workflows having output parameters of VC:VirtualMachine type in order to make the correspondence between a particular VCF Operations Orchestrator and DynamicOps virtual machine.</entry>
+</properties>

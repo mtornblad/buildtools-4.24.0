@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.SNMP.Query Management</entry>
+  <entry key="name">Remove a query from an SNMP device</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">E08080808080808080808080808080808080808001297259131125b940b51f82d</entry>
+  <entry key="description">Removes an SNMP query from a device.</entry>
+</properties>

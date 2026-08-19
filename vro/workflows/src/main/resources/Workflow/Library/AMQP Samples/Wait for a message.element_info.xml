@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.AMQP Samples</entry>
+  <entry key="name">Wait for a message</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">9F80808080808080808080808080808081808080013049260427240aee8dc5c71</entry>
+  <entry key="description">Constructs a trigger from specified broker and queue. Waits on the constructed trigger until message is received.</entry>
+</properties>

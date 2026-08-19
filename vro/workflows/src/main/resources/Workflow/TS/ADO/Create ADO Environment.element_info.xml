@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">TS.ADO</entry>
+  <entry key="name">Create ADO Environment</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">a9ff43c7-1311-4e65-a928-49e41c832a5b</entry>
+  <entry key="description"/>
+</properties>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.JDBC.JDBC Examples</entry>
+  <entry key="name">Full JDBC cycle example</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">838080808080808080808080808080809C8080800117924212373419438ed48b5</entry>
+  <entry key="description">Tests the full JDBC cycle, namely:
+- Tests the connection
+- Creates the table
+- Inserts and logs entries
+- Deletes and logs entries
+- Empties table
+- Drops table</entry>
+</properties>

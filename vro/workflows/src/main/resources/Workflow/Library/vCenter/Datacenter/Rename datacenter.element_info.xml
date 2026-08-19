@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Datacenter</entry>
+  <entry key="name">Rename datacenter</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">BD808080808080808080808080808080A3C380800122528313869552e41805bb1</entry>
+  <entry key="description">Renames a datacenter and waits for the task to complete.</entry>
+</properties>

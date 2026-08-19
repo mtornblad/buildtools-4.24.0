@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vRealize Automation 8.x and Cloud Services.Infrastructure.Projects</entry>
+  <entry key="name">Create Project</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">e77e5491-146a-4beb-af05-db3d7474aad2</entry>
+  <entry key="description">Creates a project.</entry>
+</properties>

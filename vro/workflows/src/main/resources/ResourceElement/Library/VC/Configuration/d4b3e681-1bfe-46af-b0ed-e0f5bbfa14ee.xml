@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<endpoint nativeId="c6bf6929-1c02-4d6f-b34e-c8aa8cca5642" pluginVersion="9.0.2.0">
+    <properties>
+        <property type="string" name="pbmUrl">https://vcenter.tsdc.local:443/pbm</property>
+        <property type="string" name="smsUrl">https://vcenter.tsdc.local:443/sms/sdk</property>
+        <property type="password" name="administratorPassword">vcoencrypted:{riv}Dr4FiWrkitzqjL2ARYIzOFDTssVmx80sPyP9qu+MqUU=</property>
+        <property type="bool" name="sharedLoginMode">true</property>
+        <property type="string" name="administratorUsername">admmato13@vsphere.local</property>
+        <property type="bool" name="enabled">true</property>
+        <property type="string" name="url">https://vcenter.tsdc.local:443/sdk</property>
+    </properties>
+</endpoint>

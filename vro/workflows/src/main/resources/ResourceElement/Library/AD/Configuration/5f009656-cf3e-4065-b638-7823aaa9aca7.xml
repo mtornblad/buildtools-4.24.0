@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<endpoint pluginVersion="3.1.0">
+    <properties>
+        <property type="bool" name="SUB_DOMAIN_AUTO_CONNECT">false</property>
+        <property type="integer" name="PORT">636</property>
+        <property type="password" name="SHARED_SESSION_PASSWORD">vcoencrypted:{riv}xfBUJCbrAyo8qGv0HtO8Zqww2m05dHKla9B3ZOYUKLg=</property>
+        <property type="string" name="HOST">10.0.37.42</property>
+        <property type="string" name="DEFAULT_DOMAIN"></property>
+        <property type="string" name="LDAP_BASE_NAME">dc=sdemo,dc=lan</property>
+        <property type="string" name="BIND_MODE">Simple</property>
+        <property type="string" name="NAME">sdemo</property>
+        <property type="string" name="SHARED_SESSION_USERNAME">adm0DeUs7@sdemo.lan</property>
+        <property type="string" name="ALTERNATIVE_HOST_MODE">Single Server</property>
+        <property type="bool" name="FOLLOW_REFERRALS">false</property>
+        <property type="bool" name="USE_SSL">true</property>
+        <property type="string" name="ALTERNATIVE_HOST_ADDRESS"></property>
+        <property type="bool" name="SHARED_SESSION">true</property>
+    </properties>
+</endpoint>

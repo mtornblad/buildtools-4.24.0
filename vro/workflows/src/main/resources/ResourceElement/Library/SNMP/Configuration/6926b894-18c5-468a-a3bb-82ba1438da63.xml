@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<endpoint pluginVersion="1.1.0">
+    <properties>
+        <property type="string" name="configurations">&lt;devices&gt;
+  &lt;trapPort&gt;0&lt;/trapPort&gt;
+&lt;/devices&gt;</property>
+    </properties>
+</endpoint>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<endpoint pluginVersion="9.0.2.0">
+    <properties>
+        <property type="password" name="apiToken"/>
+        <property type="string" name="name">sdemo-peruser</property>
+        <property type="string" name="host">https://vcf-automation.tsdc.local</property>
+        <property type="string" name="hostId">ekWpbcXDRv2jvcgyTf4JYg</property>
+        <property type="string" name="sessionMode">Per User Session</property>
+        <property type="string" name="tenant">sdemo</property>
+        <property type="string" name="k8sApiVersion"></property>
+    </properties>
+</endpoint>

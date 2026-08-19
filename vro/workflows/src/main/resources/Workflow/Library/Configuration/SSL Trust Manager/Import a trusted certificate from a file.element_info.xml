@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Configuration.SSL Trust Manager</entry>
+  <entry key="name">Import a trusted certificate from a file</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">93a7bb21-0255-4750-9293-2437abe9d2e5</entry>
+  <entry key="description">Imports an SSL certificate into the server trust store.</entry>
+</properties>

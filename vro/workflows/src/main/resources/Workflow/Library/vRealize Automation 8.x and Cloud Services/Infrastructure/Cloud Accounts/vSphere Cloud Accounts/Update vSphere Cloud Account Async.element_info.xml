@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vRealize Automation 8.x and Cloud Services.Infrastructure.Cloud Accounts.vSphere Cloud Accounts</entry>
+  <entry key="name">Update vSphere Cloud Account Async</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">7c7f7398-8ce9-4cb0-891e-6f467a2871a2</entry>
+  <entry key="description">Request to update a new vSphere Cloud Account in an asynchronous manner with the selected configuration. On request submission, it will return RequestTracker object. Using RequestService and RequestTracker object one can get the status of the requested cloud account.
+</entry>
+</properties>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Storage.VSAN</entry>
+  <entry key="name">Add disks to a disk group</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">bfe938fb-a430-4d4a-b3ad-fdad84a8b742</entry>
+  <entry key="description">Add non-SSD disks to a VSAN disk group
+</entry>
+</properties>

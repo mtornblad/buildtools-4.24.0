@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Networking.Distributed Virtual Port Group</entry>
+  <entry key="name">Update distributed virtual port group</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">83808080808080808080808080808080D48780800129170051116744e3e2f3214</entry>
+  <entry key="description">Updates the configuration of a specified distributed virtual port group.</entry>
+</properties>

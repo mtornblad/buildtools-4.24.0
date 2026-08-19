@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Orchestrator.Workflows</entry>
+  <entry key="name">Start workflows in parallel</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">998080808080808080808080808080808080808001180944837309b6bbd2e3eea</entry>
+  <entry key="description">Starts the provided workflow multiple times, with different parameters. You provide workflow parameters in an array, providing a property list (with one property per workflow input) for each instance of the workflow that starts.</entry>
+</properties>

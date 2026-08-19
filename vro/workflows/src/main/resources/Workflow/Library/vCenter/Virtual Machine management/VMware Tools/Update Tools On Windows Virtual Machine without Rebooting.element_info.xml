@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.VMware Tools</entry>
+  <entry key="name">Update Tools On Windows Virtual Machine without Rebooting</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">24d636e6-134e-4d0e-b5d4-4f687c0ad9c2</entry>
+  <entry key="description">Upgrades VMware Tools on a Windows virtual machine without performing an automatic reboot.</entry>
+</properties>

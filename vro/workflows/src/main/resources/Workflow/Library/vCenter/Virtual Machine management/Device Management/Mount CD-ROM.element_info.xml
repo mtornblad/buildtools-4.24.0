@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Device Management</entry>
+  <entry key="name">Mount CD-ROM</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">f146b992-71d3-431d-872e-2b22eb3b0f78</entry>
+  <entry key="description">Mounts the CD-ROM of a virtual machine. If the virtual machine has no IDE controller and/or CD-ROM drive, the workflow creates them.
+</entry>
+</properties>

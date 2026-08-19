@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Microsoft.Active Directory.Samples</entry>
+  <entry key="name">Non-persistent LDAP client</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">c7172bfa-531f-4bf1-b687-a6f5b901a91a</entry>
+  <entry key="description"/>
+</properties>

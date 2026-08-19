@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.Microsoft.Active Directory.Organizational Unit</entry>
+  <entry key="name">Destroy an organizational unit and delete its subtree</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">33c036d7-1573-48e2-92a1-3c97594ffa07</entry>
+  <entry key="description">Deletes an organizational unit from an Active Directory instance and all objects within the organizational unit subtree.</entry>
+</properties>

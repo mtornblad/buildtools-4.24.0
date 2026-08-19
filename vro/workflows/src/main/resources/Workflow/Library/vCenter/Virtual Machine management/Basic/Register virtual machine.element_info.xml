@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Virtual Machine management.Basic</entry>
+  <entry key="name">Register virtual machine</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">BD80808080808080808080808080808084C380800122528313869552e41805bb1</entry>
+  <entry key="description">Registers a virtual machine. The virtual machine files must be stored in an existing datastore and must not be already registered.</entry>
+</properties>

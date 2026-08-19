@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+  <comment><![CDATA[Created by VMware Professional Services Center of Excellence (PSCoE) Toolchain]]></comment>
+  <entry key="categoryPath">Library.vCenter.Storage</entry>
+  <entry key="name">Display all datastores and disks</entry>
+  <entry key="type">Workflow</entry>
+  <entry key="id">7E8180808080808080808080808080808180808001220976564066218f32d8ddf</entry>
+  <entry key="description">Displays the existing datastores and available disks on a specified host.</entry>
+</properties>
