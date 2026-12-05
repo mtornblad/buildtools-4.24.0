@@ -93,8 +93,8 @@ inputs:
     pattern: '^[^\r\n]*$'
   expose-ssh:
     type: boolean
-    title: Expose SSH to Primary VM
-    description: Publish TCP port 22 for the first VM only. Supply a public key to log in.
+    title: Expose SSH per VM
+    description: Assign a separate external SSH address on TCP port 22 to each VM. Supply a public key to log in.
     default: false
   install-webserver:
     type: boolean
@@ -238,18 +238,20 @@ resources:
     metadata:
       layoutPosition: [1, 1]
     properties:
-      count: "${input.expose-ssh ? 1 : 0}"
+      count: "${input.expose-ssh ? input.vm-count : 0}"
       context: ${resource.namespace.id}
       manifest:
         apiVersion: vmoperator.vmware.com/v1alpha3
         kind: VirtualMachineService
         metadata:
-          name: ssh-${variable.hostname}
+          name: "${count.index == 0 ? 'ssh-' + variable.hostname : 'ssh-' + env.deploymentId + '-' + (count.index + 1)}"
           namespace: ${input.namespace-name}
+          labels:
+            demo-hostname: "${count.index == 0 ? variable.hostname : variable.hostname + '-' + (count.index + 1)}"
         spec:
           selector:
             demo-deployment: ${env.deploymentId}
-            demo-replica: vm-0
+            demo-replica: "vm-${count.index}"
           type: LoadBalancer
           ports:
             - name: ssh
@@ -274,10 +276,18 @@ outputs:
       **Demo web page** [Open shared demo URL](http://${resource.loadbalancer[*].object.status.loadBalancer.ingress[0].ip[0]}/)
       %{endif}
 
-      %{if input.ssh-public-key != ""}
       %{if input.expose-ssh == true}
-      **Primary VM SSH** ${variable.user}@${resource.ssh_loadbalancer[*].object.status.loadBalancer.ingress[0].ip[0]}
+      ### External SSH
+
+      | VM | Address | TCP port |
+      | --- | --- | --- |
+      {{#each resource.ssh_loadbalancer}}
+      | {{object.metadata.labels.demo-hostname}} | {{#if object.status.loadBalancer.ingress}}{{#each object.status.loadBalancer.ingress}}{{#if ip}}{{ip}}{{else}}{{hostname}}{{/if}} {{/each}}{{else}}Pending{{/if}} | 22 |
+      {{/each}}
+
+      **SSH user** ${variable.user}
       %{else}
+      %{if input.ssh-public-key != ""}
       **Primary VM SSH** ${variable.user}@${resource.linux_vm[0].object.status.network.primaryIP4}
       %{endif}
       %{endif}

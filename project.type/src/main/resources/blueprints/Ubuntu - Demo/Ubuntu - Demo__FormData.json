@@ -329,9 +329,9 @@
       "constraints": {}
     },
     "expose-ssh": {
-      "label": "Expose SSH to Primary VM",
-      "description": "Publish TCP port 22 for the first VM only. Supply a public key to log in.",
-      "signpost": "Publish TCP port 22 for the first VM only. Supply a public key to log in.",
+      "label": "Expose SSH per VM",
+      "description": "Assign a separate external SSH address on TCP port 22 to each VM. Supply a public key to log in.",
+      "signpost": "Assign a separate external SSH address on TCP port 22 to each VM. Supply a public key to log in.",
       "type": {
         "dataType": "boolean",
         "isMultiple": false
