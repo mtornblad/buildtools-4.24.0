@@ -70,6 +70,18 @@ inputs:
       - title: Ubuntu 24.04 LTS (server-cloudimg)
         const: vmi-07d1c89adeef4cd77
     default: vmi-a217f582984480b37
+  security-role:
+    type: string
+    title: vDefend Demo Role
+    description: Set the standard vDefend demo-role label for every VM.
+    oneOf:
+      - title: Unclassified
+        const: unclassified
+      - title: Web Server
+        const: web
+      - title: Client
+        const: client
+    default: unclassified
   ssh-public-key:
     type: string
     title: SSH Public Key
@@ -99,7 +111,7 @@ inputs:
   install-webserver:
     type: boolean
     title: Install Demo Web Server
-    description: Install Nginx on every VM and expose one shared hostname demo URL on TCP port 80.
+    description: Install Nginx on every VM and publish one shared external web address on TCP port 80.
     default: false
   install-logs:
     type: boolean
@@ -152,6 +164,7 @@ resources:
           labels:
             demo-deployment: ${env.deploymentId}
             demo-replica: "vm-${count.index}"
+            vcf.vdefend.security/demo-role: "${input.security-role}"
         spec:
           className: ${input.vm-class}
           imageName: ${input.vm-image}
@@ -204,6 +217,22 @@ resources:
                       printf '<!doctype html>\n<html lang="en"><meta charset="utf-8"><title>Ubuntu Demo</title><h1>%s</h1></html>\n' \
                         "$(hostname --short)" > /var/www/html/index.html
                       systemctl enable --now nginx
+                      if [ "${input.security-role}" = "web" ]; then
+                        cat > /etc/nginx/conf.d/ubuntu-demo-health.conf <<'NGINX'
+                    server {
+                      listen 8081;
+                      location = /healthz {
+                        default_type text/plain;
+                        return 200 "ok\n";
+                      }
+                      location / {
+                        return 404;
+                      }
+                    }
+                    NGINX
+                        nginx -t
+                        systemctl reload nginx
+                      fi
                     fi
                     if [ "${input.install-logs}" = "true" ]; then
                       agent_package=$(mktemp /tmp/liagent.XXXXXX.deb)
@@ -267,6 +296,8 @@ outputs:
       **VM count** ${input.vm-count}
 
       **Primary hostname** ${variable.hostname}
+
+      **vDefend demo role** ${input.security-role}
 
       **Primary internal address** ${resource.linux_vm[0].object.status.network.primaryIP4}
 

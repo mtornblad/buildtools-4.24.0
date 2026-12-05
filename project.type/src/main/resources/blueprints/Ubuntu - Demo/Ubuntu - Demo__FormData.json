@@ -90,6 +90,20 @@
             ]
           },
           {
+            "id": "section_security-role",
+            "fields": [
+              {
+                "id": "security-role",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
             "id": "section_ssh-public-key",
             "fields": [
               {
@@ -298,6 +312,31 @@
         }
       ]
     },
+    "security-role": {
+      "label": "vDefend Demo Role",
+      "description": "Set the standard vDefend demo-role label for every VM.",
+      "signpost": "Set the standard vDefend demo-role label for every VM.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "unclassified",
+      "valueList": [
+        {
+          "value": "unclassified",
+          "label": "Unclassified"
+        },
+        {
+          "value": "web",
+          "label": "Web Server"
+        },
+        {
+          "value": "client",
+          "label": "Client"
+        }
+      ],
+      "constraints": {}
+    },
     "ssh-public-key": {
       "label": "SSH Public Key",
       "description": "Optional OpenSSH public key for the demo admin account on every VM.",
@@ -341,8 +380,8 @@
     },
     "install-webserver": {
       "label": "Install Demo Web Server",
-      "description": "Install Nginx on every VM and expose one shared hostname demo URL on TCP port 80.",
-      "signpost": "Install Nginx on every VM and expose one shared hostname demo URL on TCP port 80.",
+      "description": "Install Nginx on every VM and publish one shared external web address on TCP port 80.",
+      "signpost": "Install Nginx on every VM and publish one shared external web address on TCP port 80.",
       "type": {
         "dataType": "boolean",
         "isMultiple": false
