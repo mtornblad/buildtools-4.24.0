@@ -1,0 +1,292 @@
+{
+  "layout": {
+    "pages": [
+      {
+        "id": "page_general",
+        "title": "General",
+        "sections": [
+          {
+            "id": "section_namespace-name",
+            "fields": [
+              {
+                "id": "namespace-name",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_custom-hostname",
+            "fields": [
+              {
+                "id": "custom-hostname",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_vm-class",
+            "fields": [
+              {
+                "id": "vm-class",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_storage-class",
+            "fields": [
+              {
+                "id": "storage-class",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_vm-image",
+            "fields": [
+              {
+                "id": "vm-image",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_ssh-public-key",
+            "fields": [
+              {
+                "id": "ssh-public-key",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_expose-ssh",
+            "fields": [
+              {
+                "id": "expose-ssh",
+                "display": "checkbox",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_install-webserver",
+            "fields": [
+              {
+                "id": "install-webserver",
+                "display": "checkbox",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_install-logs",
+            "fields": [
+              {
+                "id": "install-logs",
+                "display": "checkbox",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schema": {
+    "namespace-name": {
+      "label": "Namespace",
+      "description": "<h4>Namespace</h4> <p>Provide existing namespace name which is used as deployment target</p>\n",
+      "signpost": "<h4>Namespace</h4> <p>Provide existing namespace name which is used as deployment target</p>\n",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "valueList": {
+        "id": "/data/namespaces",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "projectId": "project"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "custom-hostname": {
+      "label": "Custom Hostname",
+      "description": "Leave blank to generate a name. Use lowercase letters, digits and hyphens.",
+      "signpost": "Leave blank to generate a name. Use lowercase letters, digits and hyphens.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "constraints": {}
+    },
+    "vm-class": {
+      "label": "Virtual Machine Size",
+      "description": "Select the VM class available in the namespace.",
+      "signpost": "Select the VM class available in the namespace.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "best-effort-xsmall",
+      "valueList": {
+        "id": "/data/virtualmachineclasses",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "namespace": "namespace-name"
+          }
+        ],
+        "isPageable": false
+      }
+    },
+    "storage-class": {
+      "label": "Storage Class",
+      "description": "<h4>Storage Class</h4> <p>Select the storage class for the virtual machine disks</p>\n",
+      "signpost": "<h4>Storage Class</h4> <p>Select the storage class for the virtual machine disks</p>\n",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "valueList": {
+        "id": "/data/storageclasses",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "namespace": "namespace-name"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "vm-image": {
+      "label": "Virtual Machine Image",
+      "description": "Select a Virtual Machine Image",
+      "signpost": "Select a Virtual Machine Image",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "vmi-a217f582984480b37",
+      "valueList": [
+        {
+          "value": "vmi-a217f582984480b37",
+          "label": "Ubuntu 26.04 LTS (server-cloudimg)"
+        },
+        {
+          "value": "vmi-07d1c89adeef4cd77",
+          "label": "Ubuntu 24.04 LTS (server-cloudimg)"
+        }
+      ]
+    },
+    "ssh-public-key": {
+      "label": "SSH Public Key",
+      "description": "Paste an OpenSSH public key for the VM admin account. Leave blank for a web-only demo without SSH login.",
+      "signpost": "Paste an OpenSSH public key for the VM admin account. Leave blank for a web-only demo without SSH login.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "constraints": {}
+    },
+    "expose-ssh": {
+      "label": "Expose SSH",
+      "description": "Publish TCP port 22 through the load balancer. Supply a public key to log in.",
+      "signpost": "Publish TCP port 22 through the load balancer. Supply a public key to log in.",
+      "type": {
+        "dataType": "boolean",
+        "isMultiple": false
+      },
+      "default": false,
+      "constraints": {}
+    },
+    "install-webserver": {
+      "label": "Install Demo Web Server",
+      "description": "Install Nginx and expose a hostname page through the load balancer on TCP port 80.",
+      "signpost": "Install Nginx and expose a hostname page through the load balancer on TCP port 80.",
+      "type": {
+        "dataType": "boolean",
+        "isMultiple": false
+      },
+      "default": false,
+      "constraints": {}
+    },
+    "install-logs": {
+      "label": "Install Aria Operations for Logs Agent",
+      "description": "Install the agent from the configured Aria Operations for Logs server over HTTPS.",
+      "signpost": "Install the agent from the configured Aria Operations for Logs server over HTTPS.",
+      "type": {
+        "dataType": "boolean",
+        "isMultiple": false
+      },
+      "default": false,
+      "constraints": {}
+    }
+  },
+  "options": {
+    "externalValidations": []
+  }
+}

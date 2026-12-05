@@ -1,0 +1,181 @@
+# Local defaults from the osconfig export. Adjust these for the target Supervisor.
+formatVersion: 2
+
+variables:
+  hostname-prefix: "myvm"
+  user: "tsadmin"
+  domain: "sdemo.lan"
+  timezone: "Europe/Stockholm"
+  nameservers: ["10.0.37.42","10.0.229.110"]
+  searchdomains: ["ssdemo.lan","tsdc.local"]
+  operations-for-logs: "vcf-operations-logs.tsdc.local"
+  generated-hostname: ${to_lower(variable.hostname-prefix + '-' + env.shortDeploymentId)}
+  hostname: "${input.custom-hostname != '' ? input.custom-hostname : variable.generated-hostname}"
+  service-ports:
+    - name: ssh
+      port: 22
+      protocol: TCP
+      targetPort: 22
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 80
+
+inputs:
+  namespace-name:
+    type: string
+    title: Namespace
+    description: Select the existing Supervisor namespace for the VM.
+    $data: /data/namespaces?projectId={{project}}
+  custom-hostname:
+    type: string
+    title: Custom Hostname
+    description: Leave blank to generate a name. Use lowercase letters, digits and hyphens.
+    default: ''
+    pattern: '^(|[a-z0-9]([a-z0-9-]{0,55}[a-z0-9])?)$'
+  vm-class:
+    type: string
+    title: Virtual Machine Size
+    description: Select the VM class available in the namespace.
+    $data: /data/virtualmachineclasses?namespace={{namespace-name}}
+    default: best-effort-xsmall
+  storage-class:
+    type: string
+    title: Storage Class
+    description: Select the storage class for the VM disk.
+    $data: /data/storageclasses?namespace={{namespace-name}}
+  vm-image:
+    type: string
+    title: Virtual Machine Image
+    description: Select an Ubuntu LTS cloud image from the content library.
+    oneOf:
+      - title: Ubuntu 26.04 LTS (server-cloudimg)
+        const: vmi-a217f582984480b37
+      - title: Ubuntu 24.04 LTS (server-cloudimg)
+        const: vmi-07d1c89adeef4cd77
+    default: vmi-a217f582984480b37
+  ssh-public-key:
+    type: string
+    title: SSH Public Key
+    description: Paste an OpenSSH public key for the VM admin account. Leave blank for a web-only demo without SSH login.
+    default: ''
+  expose-ssh:
+    type: boolean
+    title: Expose SSH
+    description: Publish TCP port 22 through the load balancer. Supply a public key to log in.
+    default: false
+  install-webserver:
+    type: boolean
+    title: Install Demo Web Server
+    description: Install Nginx and expose a hostname page through the load balancer on TCP port 80.
+    default: false
+  install-logs:
+    type: boolean
+    title: Install Aria Operations for Logs Agent
+    description: Install the agent from the configured Aria Operations for Logs server over HTTPS.
+    default: false
+
+resources:
+  namespace:
+    type: CCI.Supervisor.Namespace
+    metadata:
+      layoutPosition: [-1, 0]
+    properties:
+      name: ${input.namespace-name}
+      existing: true
+  linux_vm:
+    type: CCI.Supervisor.Resource
+    metadata:
+      layoutPosition: [0, 0]
+    properties:
+      context: ${resource.namespace.id}
+      wait:
+        conditions:
+          - type: VirtualMachineCreated
+            status: 'True'
+      manifest:
+        apiVersion: vmoperator.vmware.com/v1alpha4
+        kind: VirtualMachine
+        metadata:
+          name: vm-${variable.hostname}
+          labels:
+            vm-lb-selector: vm-${variable.hostname}
+        spec:
+          className: ${input.vm-class}
+          imageName: ${input.vm-image}
+          powerState: PoweredOn
+          storageClass: ${input.storage-class}
+          network:
+            hostName: ${variable.hostname}
+            domainName: ${variable.domain}
+            nameservers: ${variable.nameservers}
+            searchDomains: ${variable.searchdomains}
+          bootstrap:
+            cloudInit:
+              cloudConfig:
+                timezone: ${variable.timezone}
+                ssh_pwauth: false
+                users:
+                  - name: ${variable.user}
+                    shell: /bin/bash
+                    lock_passwd: true
+                    sudo: 'ALL=(ALL) NOPASSWD:ALL'
+                    ssh_authorized_keys: "${input.ssh-public-key != '' ? [input.ssh-public-key] : []}"
+                runcmd:
+                  - |
+                    set -eu
+                    if [ "${input.install-webserver}" = "true" ]; then
+                      export DEBIAN_FRONTEND=noninteractive
+                      apt-get update
+                      apt-get install -y --no-install-recommends nginx
+                      printf '<!doctype html>\n<html lang="en"><meta charset="utf-8"><title>Ubuntu Demo</title><h1>%s</h1></html>\n' \
+                        "$(hostname --short)" > /var/www/html/index.html
+                      systemctl enable --now nginx
+                    fi
+                    if [ "${input.install-logs}" = "true" ]; then
+                      agent_package=$(mktemp /tmp/liagent.XXXXXX.deb)
+                      trap 'rm -f "$agent_package"' EXIT
+                      wget -O "$agent_package" "https://${variable.operations-for-logs}/api/v1/agent/packages/types/deb"
+                      SERVERHOST="${variable.operations-for-logs}" SERVERPROTO=cfapi SERVERPORT=9543 LIAGENT_AUTOUPDATE=yes LIAGENT_SSL=yes dpkg -i "$agent_package"
+                    fi
+  loadbalancer:
+    type: CCI.Supervisor.Resource
+    metadata:
+      layoutPosition: [1, 0]
+    properties:
+      count: "${(input.expose-ssh || input.install-webserver) ? 1 : 0}"
+      context: ${resource.namespace.id}
+      manifest:
+        apiVersion: vmoperator.vmware.com/v1alpha3
+        kind: VirtualMachineService
+        metadata:
+          name: vm-lb-${variable.hostname}
+          namespace: ${input.namespace-name}
+        spec:
+          selector:
+            vm-lb-selector: vm-${variable.hostname}
+          type: LoadBalancer
+          ports: "${filter_by(variable.service-ports, port => port.name == 'ssh' ? input.expose-ssh : input.install-webserver)}"
+
+outputs:
+  __deploymentOverview:
+    value: |-
+      ## Ubuntu - Demo
+
+      **Hostname** ${variable.hostname}
+
+      **Internal address** {{resource.linux_vm.object.status.network.primaryIP4}}
+
+      [Open VM console](#/machines/remote-console/${env.projectName}/${input.namespace-name}/vm-${variable.hostname})
+
+      %{if input.install-webserver == true}
+      **Demo web page** [Open in browser](http://${resource.loadbalancer[*].object.status.loadBalancer.ingress[0].ip[0]}/)
+      %{endif}
+
+      %{if input.ssh-public-key != ""}
+      %{if input.expose-ssh == true}
+      **SSH** ${variable.user}@${resource.loadbalancer[*].object.status.loadBalancer.ingress[0].ip[0]}
+      %{else}
+      **SSH** ${variable.user}${{resource.linux_vm.object.status.network.primaryIP4}}
+      %{endif}
+      %{endif}

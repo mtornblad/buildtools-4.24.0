@@ -1,0 +1,6 @@
+{
+  "id": "458d3a39-5b1f-4890-863c-90241b96b294",
+  "name": "Ubuntu - Demo",
+  "description": "Ubuntu LTS virtual machine with public-key SSH and an optional hostname web page.",
+  "requestScopeOrg": true
+}
