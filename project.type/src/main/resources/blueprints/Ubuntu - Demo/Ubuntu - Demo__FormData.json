@@ -34,6 +34,20 @@
             ]
           },
           {
+            "id": "section_vm-count",
+            "fields": [
+              {
+                "id": "vm-count",
+                "display": "decimalField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
             "id": "section_vm-class",
             "fields": [
               {
@@ -81,6 +95,34 @@
               {
                 "id": "ssh-public-key",
                 "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_root-password",
+            "fields": [
+              {
+                "id": "root-password",
+                "display": "passwordField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_demo-password",
+            "fields": [
+              {
+                "id": "demo-password",
+                "display": "passwordField",
                 "state": {
                   "visible": true,
                   "read-only": false
@@ -163,14 +205,28 @@
       }
     },
     "custom-hostname": {
-      "label": "Custom Hostname",
-      "description": "Leave blank to generate a name. Use lowercase letters, digits and hyphens.",
-      "signpost": "Leave blank to generate a name. Use lowercase letters, digits and hyphens.",
+      "label": "Base Hostname",
+      "description": "Leave blank to generate a name. Additional VMs get a numbered suffix.",
+      "signpost": "Leave blank to generate a name. Additional VMs get a numbered suffix.",
       "type": {
         "dataType": "string",
         "isMultiple": false
       },
       "constraints": {}
+    },
+    "vm-count": {
+      "label": "VM Count",
+      "description": "Number of identical Ubuntu VMs to deploy. Each VM gets its own hostname.",
+      "signpost": "Number of identical Ubuntu VMs to deploy. Each VM gets its own hostname.",
+      "type": {
+        "dataType": "decimal",
+        "isMultiple": false
+      },
+      "default": 1,
+      "constraints": {
+        "min-value": 1,
+        "max-value": 99
+      }
     },
     "vm-class": {
       "label": "Virtual Machine Size",
@@ -244,18 +300,38 @@
     },
     "ssh-public-key": {
       "label": "SSH Public Key",
-      "description": "Paste an OpenSSH public key for the VM admin account. Leave blank for a web-only demo without SSH login.",
-      "signpost": "Paste an OpenSSH public key for the VM admin account. Leave blank for a web-only demo without SSH login.",
+      "description": "Optional OpenSSH public key for the demo admin account on every VM.",
+      "signpost": "Optional OpenSSH public key for the demo admin account on every VM.",
       "type": {
         "dataType": "string",
         "isMultiple": false
       },
       "constraints": {}
     },
+    "root-password": {
+      "label": "Root Password",
+      "description": "Optional password for root on every VM, for console login or su.",
+      "signpost": "Optional password for root on every VM, for console login or su.",
+      "type": {
+        "dataType": "secureString",
+        "isMultiple": false
+      },
+      "constraints": {}
+    },
+    "demo-password": {
+      "label": "Demo Account Password",
+      "description": "Optional console password for the demo admin account on every VM.",
+      "signpost": "Optional console password for the demo admin account on every VM.",
+      "type": {
+        "dataType": "secureString",
+        "isMultiple": false
+      },
+      "constraints": {}
+    },
     "expose-ssh": {
-      "label": "Expose SSH",
-      "description": "Publish TCP port 22 through the load balancer. Supply a public key to log in.",
-      "signpost": "Publish TCP port 22 through the load balancer. Supply a public key to log in.",
+      "label": "Expose SSH to Primary VM",
+      "description": "Publish TCP port 22 for the first VM only. Supply a public key to log in.",
+      "signpost": "Publish TCP port 22 for the first VM only. Supply a public key to log in.",
       "type": {
         "dataType": "boolean",
         "isMultiple": false
@@ -265,8 +341,8 @@
     },
     "install-webserver": {
       "label": "Install Demo Web Server",
-      "description": "Install Nginx and expose a hostname page through the load balancer on TCP port 80.",
-      "signpost": "Install Nginx and expose a hostname page through the load balancer on TCP port 80.",
+      "description": "Install Nginx on every VM and expose one shared hostname demo URL on TCP port 80.",
+      "signpost": "Install Nginx on every VM and expose one shared hostname demo URL on TCP port 80.",
       "type": {
         "dataType": "boolean",
         "isMultiple": false
