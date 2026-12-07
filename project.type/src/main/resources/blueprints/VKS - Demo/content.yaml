@@ -67,9 +67,11 @@ inputs:
     description: Enter a CIDR that does not overlap the Pod CIDR or reachable networks.
     default: 10.96.0.0/12
   node-password-hash:
+    # Demo only. Paste this SHA-512 crypt hash into the field when needed.
+    # $6$W3CZDc/9aZ32O2jI$MHEql.p0mLoPtF3IPxqW2S9Rdj0YVeJKryXtQJtXesDFVZbDFg0pBB7JaCkFQ0TuxZLTqfNgPWvq3Ep7WhsSb.
     type: string
     title: Node Admin Password Hash
-    description: Optional SHA-512 crypt hash for vksadmin. The catalog form calculates it from Node Admin Password.
+    description: Optional SHA-512 crypt hash for vksadmin. Leave blank to use the standard VKS node account.
     default: ''
     encrypted: true
     writeOnly: true

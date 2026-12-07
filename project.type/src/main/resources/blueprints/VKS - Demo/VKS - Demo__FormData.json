@@ -166,26 +166,15 @@
             ]
           },
           {
-            "id": "section_node-password",
+            "id": "section_node-password-hash",
             "fields": [
               {
-                "id": "node-password",
+                "id": "node-password-hash",
                 "display": "passwordField",
                 "state": {
                   "visible": true,
                   "read-only": false
                 },
-                "submit": false,
-                "signpostPosition": "right-middle"
-              },
-              {
-                "id": "node-password-hash",
-                "display": "passwordField",
-                "state": {
-                  "visible": false,
-                  "read-only": true
-                },
-                "submit": true,
                 "signpostPosition": "right-middle"
               }
             ]
@@ -386,38 +375,15 @@
       "default": "10.96.0.0/12",
       "constraints": {}
     },
-    "node-password": {
-      "label": "Node Admin Password",
-      "description": "Optional password for vksadmin. Leave blank to use the standard VKS node account.",
-      "signpost": "Optional password for vksadmin. Leave blank to use the standard VKS node account.",
+    "node-password-hash": {
+      "label": "Node Admin Password Hash",
+      "description": "Optional SHA-512 crypt hash for vksadmin. Leave blank to use the standard VKS node account.",
+      "signpost": "Optional SHA-512 crypt hash for vksadmin. Leave blank to use the standard VKS node account.",
       "type": {
         "dataType": "secureString",
         "isMultiple": false
       },
       "default": "",
-      "constraints": {
-        "required": false
-      }
-    },
-    "node-password-hash": {
-      "label": "Node Admin Password Hash",
-      "type": {
-        "dataType": "secureString",
-        "isMultiple": false
-      },
-      "default": {
-        "id": "se.advania.vks/hashNodeAdminPassword",
-        "type": "scriptAction",
-        "parameters": [
-          {
-            "$type": {
-              "dataType": "secureString",
-              "isMultiple": false
-            },
-            "password": "node-password"
-          }
-        ]
-      },
       "constraints": {
         "required": false
       }
