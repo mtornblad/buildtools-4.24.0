@@ -1,6 +1,6 @@
 {
   "id": "5fb1b4eb-359a-4a85-a223-7be084e81caf",
   "name": "VKS - Demo",
-  "description": "VKS cluster with an optional Nginx workload and a shared external web address.",
+  "description": "Provisions a VKS cluster in a new Supervisor namespace within the selected VPC.",
   "requestScopeOrg": true
 }

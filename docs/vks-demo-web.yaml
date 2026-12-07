@@ -1,0 +1,124 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: vks-demo
+  labels:
+    app.kubernetes.io/part-of: vks-demo
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vks-demo-web
+  namespace: vks-demo
+data:
+  default.conf: |
+    server {
+      listen 8080;
+      add_header Cache-Control "no-store";
+      add_header X-Demo-Pod $hostname;
+      location = /healthz {
+        default_type text/plain;
+        return 200 "ok\n";
+      }
+      location = / {
+        default_type text/html;
+        return 200 "<!doctype html><title>VKS Demo</title><h1>$hostname</h1>\n";
+      }
+      location / {
+        return 404;
+      }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vks-demo-web
+  namespace: vks-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vks-demo-web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: vks-demo-web
+        app.kubernetes.io/part-of: vks-demo
+        demo-role: web
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        fsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: vks-demo-web
+      containers:
+      - name: nginx
+        image: ghcr.io/nginx/nginx-unprivileged:1.30.8-alpine-slim@sha256:b0e2380aaf8e6e64528e8e3bd2ca580c358b510388395d65aead739a0eb56b7b
+        command:
+        - nginx
+        args:
+        - -g
+        - daemon off;
+        ports:
+        - name: http
+          containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+        resources:
+          requests:
+            cpu: 25m
+            memory: 32Mi
+          limits:
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: config
+          mountPath: /etc/nginx/conf.d
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: config
+        configMap:
+          name: vks-demo-web
+      - name: tmp
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vks-demo-web
+  namespace: vks-demo
+spec:
+  type: LoadBalancer
+  externalTrafficPolicy: Local
+  selector:
+    app.kubernetes.io/name: vks-demo-web
+  ports:
+  - name: http
+    port: 80
+    protocol: TCP
+    targetPort: http

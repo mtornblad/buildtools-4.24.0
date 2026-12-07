@@ -6,11 +6,53 @@
         "title": "General",
         "sections": [
           {
-            "id": "section_namespace-name",
+            "id": "section_region-name",
             "fields": [
               {
-                "id": "namespace-name",
+                "id": "region-name",
                 "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_vpc-name",
+            "fields": [
+              {
+                "id": "vpc-name",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_namespace-class",
+            "fields": [
+              {
+                "id": "namespace-class",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_namespace-prefix",
+            "fields": [
+              {
+                "id": "namespace-prefix",
+                "display": "textField",
                 "state": {
                   "visible": true,
                   "read-only": false
@@ -38,7 +80,7 @@
             "fields": [
               {
                 "id": "control-plane-vm-class",
-                "display": "dropDown",
+                "display": "textField",
                 "state": {
                   "visible": true,
                   "read-only": false
@@ -52,7 +94,7 @@
             "fields": [
               {
                 "id": "worker-vm-class",
-                "display": "dropDown",
+                "display": "textField",
                 "state": {
                   "visible": true,
                   "read-only": false
@@ -66,7 +108,7 @@
             "fields": [
               {
                 "id": "storage-class",
-                "display": "dropDown",
+                "display": "textField",
                 "state": {
                   "visible": true,
                   "read-only": false
@@ -180,97 +222,74 @@
             ]
           }
         ]
-      },
-      {
-        "id": "page_web",
-        "title": "Demo Web",
-        "sections": [
-          {
-            "id": "section_install-webserver",
-            "fields": [
-              {
-                "id": "install-webserver",
-                "display": "checkbox",
-                "state": {
-                  "visible": true,
-                  "read-only": false
-                },
-                "signpostPosition": "right-middle"
-              }
-            ]
-          },
-          {
-            "id": "section_web-replicas",
-            "fields": [
-              {
-                "id": "web-replicas",
-                "display": "decimalField",
-                "state": {
-                  "visible": true,
-                  "read-only": false
-                },
-                "signpostPosition": "right-middle"
-              }
-            ]
-          },
-          {
-            "id": "section_web-image",
-            "fields": [
-              {
-                "id": "web-image",
-                "display": "textField",
-                "state": {
-                  "visible": true,
-                  "read-only": false
-                },
-                "signpostPosition": "right-middle"
-              }
-            ]
-          },
-          {
-            "id": "section_web-traffic-policy",
-            "fields": [
-              {
-                "id": "web-traffic-policy",
-                "display": "dropDown",
-                "state": {
-                  "visible": true,
-                  "read-only": false
-                },
-                "signpostPosition": "right-middle"
-              }
-            ]
-          }
-        ]
       }
     ]
   },
   "schema": {
-    "namespace-name": {
-      "label": "Supervisor Namespace",
-      "description": "Select the existing Supervisor namespace for the VKS workload cluster.",
-      "signpost": "Select the existing Supervisor namespace for the VKS workload cluster.",
+    "region-name": {
+      "label": "Region",
+      "description": "Select the region that contains the VPC.",
+      "signpost": "Select the region that contains the VPC.",
       "type": {
         "dataType": "string",
         "isMultiple": false
       },
       "valueList": {
-        "id": "/data/namespaces",
+        "id": "/data/regions",
         "type": "dynamic",
-        "parameters": [
-          {
-            "$type": {
-              "dataType": "string",
-              "isMultiple": false
-            },
-            "projectId": "project"
-          }
-        ],
+        "parameters": [],
         "isPageable": false
       },
       "constraints": {
         "required": true
       }
+    },
+    "vpc-name": {
+      "label": "VPC",
+      "description": "Select an existing VPC in the chosen region.",
+      "signpost": "Select an existing VPC in the chosen region.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "valueList": {
+        "id": "/data/vpcs",
+        "type": "dynamic",
+        "parameters": [],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "namespace-class": {
+      "label": "Supervisor Namespace Class",
+      "description": "Select the class that grants compute and storage for the new namespace.",
+      "signpost": "Select the class that grants compute and storage for the new namespace.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "valueList": {
+        "id": "/data/namespaceclasses",
+        "type": "dynamic",
+        "parameters": [],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "namespace-prefix": {
+      "label": "Supervisor Namespace Prefix",
+      "description": "Enter the namespace prefix. VCF appends a generated suffix.",
+      "signpost": "Enter the namespace prefix. VCF appends a generated suffix.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "vks-demo",
+      "constraints": {}
     },
     "cluster-name": {
       "label": "Cluster Name",
@@ -284,75 +303,33 @@
     },
     "control-plane-vm-class": {
       "label": "Control Plane VM Class",
-      "description": "Select the VM class available in the Supervisor namespace.",
-      "signpost": "Select the VM class available in the Supervisor namespace.",
+      "description": "Enter a VM class allowed by the selected namespace class and region.",
+      "signpost": "Enter a VM class allowed by the selected namespace class and region.",
       "type": {
         "dataType": "string",
         "isMultiple": false
       },
       "default": "best-effort-small",
-      "valueList": {
-        "id": "/data/virtualmachineclasses",
-        "type": "dynamic",
-        "parameters": [
-          {
-            "$type": {
-              "dataType": "string",
-              "isMultiple": false
-            },
-            "namespace": "namespace-name"
-          }
-        ],
-        "isPageable": false
-      },
       "constraints": {}
     },
     "worker-vm-class": {
       "label": "Worker VM Class",
-      "description": "Select the VM class available in the Supervisor namespace.",
-      "signpost": "Select the VM class available in the Supervisor namespace.",
+      "description": "Enter a VM class allowed by the selected namespace class and region.",
+      "signpost": "Enter a VM class allowed by the selected namespace class and region.",
       "type": {
         "dataType": "string",
         "isMultiple": false
       },
       "default": "best-effort-small",
-      "valueList": {
-        "id": "/data/virtualmachineclasses",
-        "type": "dynamic",
-        "parameters": [
-          {
-            "$type": {
-              "dataType": "string",
-              "isMultiple": false
-            },
-            "namespace": "namespace-name"
-          }
-        ],
-        "isPageable": false
-      },
       "constraints": {}
     },
     "storage-class": {
       "label": "Storage Class",
-      "description": "Select the storage class for the node disks.",
-      "signpost": "Select the storage class for the node disks.",
+      "description": "Enter a storage class available in the selected namespace class and region.",
+      "signpost": "Enter a storage class available in the selected namespace class and region.",
       "type": {
         "dataType": "string",
         "isMultiple": false
-      },
-      "valueList": {
-        "id": "/data/storageclasses",
-        "type": "dynamic",
-        "parameters": [
-          {
-            "$type": {
-              "dataType": "string",
-              "isMultiple": false
-            },
-            "namespace": "namespace-name"
-          }
-        ],
-        "isPageable": false
       },
       "constraints": {
         "required": true
@@ -445,62 +422,6 @@
         "dataType": "secureString",
         "isMultiple": false
       },
-      "constraints": {}
-    },
-    "install-webserver": {
-      "label": "Install Demo Web Server",
-      "description": "Install Nginx in the VKS cluster and request a shared external address on TCP port 80.",
-      "signpost": "Install Nginx in the VKS cluster and request a shared external address on TCP port 80.",
-      "type": {
-        "dataType": "boolean",
-        "isMultiple": false
-      },
-      "default": false,
-      "constraints": {}
-    },
-    "web-replicas": {
-      "label": "Web Replicas",
-      "description": "Number of Nginx pods when the demo web server is enabled.",
-      "signpost": "Number of Nginx pods when the demo web server is enabled.",
-      "type": {
-        "dataType": "decimal",
-        "isMultiple": false
-      },
-      "default": 2,
-      "constraints": {
-        "min-value": 1
-      }
-    },
-    "web-image": {
-      "label": "Web Container Image",
-      "description": "Use the pinned image or an accessible mirror of Nginx Unprivileged.",
-      "signpost": "Use the pinned image or an accessible mirror of Nginx Unprivileged.",
-      "type": {
-        "dataType": "string",
-        "isMultiple": false
-      },
-      "default": "ghcr.io/nginx/nginx-unprivileged:1.30.8-alpine-slim@sha256:b0e2380aaf8e6e64528e8e3bd2ca580c358b510388395d65aead739a0eb56b7b",
-      "constraints": {}
-    },
-    "web-traffic-policy": {
-      "label": "External Traffic Policy",
-      "description": "Local avoids a Kubernetes hop to another worker and possible source NAT at that hop.",
-      "signpost": "Local avoids a Kubernetes hop to another worker and possible source NAT at that hop.",
-      "type": {
-        "dataType": "string",
-        "isMultiple": false
-      },
-      "default": "Local",
-      "valueList": [
-        {
-          "label": "Local",
-          "value": "Local"
-        },
-        {
-          "label": "Cluster",
-          "value": "Cluster"
-        }
-      ],
       "constraints": {}
     }
   },
