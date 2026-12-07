@@ -284,37 +284,46 @@ outputs:
       **vDefend demo role** ${input.security-role}
 
 
-      **Primary internal address** ${resource.linux_vm[0].object.status.network.primaryIP4}
+      ${not_null(map_by(filter_by(not_null([resource.linux_vm[*].object, []]), vm =>
+      vm != null && vm.metadata != null && vm.metadata.name == 'vm-' + variable.hostname), vm =>
+      vm.status != null && vm.status.network != null && vm.status.network.primaryIP4 != null && vm.status.network.primaryIP4 != ''
+      ? '**Primary internal address** ' + vm.status.network.primaryIP4 +
+      (variable.has-demo-password-hash && !input.expose-ssh
+      ? format('%n%n**Connect to the primary VM** `ssh %s@%s`', variable.user, vm.status.network.primaryIP4)
+      : '') : null) + ['**Primary internal address** Pending'])}
 
 
       [Open primary VM console](#/machines/remote-console/${env.projectName}/${input.namespace-name}/vm-${variable.hostname})
 
 
       ${input.install-webserver
-      ? (resource.loadbalancer[0].object.status != null &&
-      resource.loadbalancer[0].object.status.loadBalancer != null &&
-      resource.loadbalancer[0].object.status.loadBalancer.ingress != null &&
-      length(resource.loadbalancer[0].object.status.loadBalancer.ingress) > 0
-      ? '**Demo web page** [Open shared demo URL](http://' +
-      not_null([resource.loadbalancer[0].object.status.loadBalancer.ingress[0].ip,
-      resource.loadbalancer[0].object.status.loadBalancer.ingress[0].hostname]) + '/)'
-      : '**Demo web address** Pending')
+      ? not_null(map_by(filter_by(not_null([resource.loadbalancer[*].object, []]), service =>
+      service != null && service.status != null && service.status.loadBalancer != null &&
+      service.status.loadBalancer.ingress != null), service =>
+      not_null(map_by(service.status.loadBalancer.ingress, address =>
+      address.ip != null && address.ip != ''
+      ? format('**Demo web page** [Open shared demo URL](http://%s/)', address.ip)
+      : (address.hostname != null && address.hostname != ''
+      ? format('**Demo web page** [Open shared demo URL](http://%s/)', address.hostname) : null))
+      + ['**Demo web address** Pending'])) + ['**Demo web address** Pending'])
       : ''}
 
 
       ${input.expose-ssh
       ? format('### External SSH%n%n| VM | Address | TCP port |%n| --- | --- | --- |%n%s',
-      join(map_by(resource.ssh_loadbalancer[*].object, service =>
+      join(map_by(filter_by(not_null([resource.ssh_loadbalancer[*].object, []]), service =>
+      service != null && service.metadata != null && service.metadata.labels != null), service =>
       format('| %s | %s | 22 |', service.metadata.labels['demo-hostname'],
-      service.status != null && service.status.loadBalancer != null &&
-      service.status.loadBalancer.ingress != null && length(service.status.loadBalancer.ingress) > 0
-      ? not_null([service.status.loadBalancer.ingress[0].ip, service.status.loadBalancer.ingress[0].hostname, 'Pending'])
+      service.status != null && service.status.loadBalancer != null && service.status.loadBalancer.ingress != null
+      ? not_null(map_by(service.status.loadBalancer.ingress, address =>
+      address.ip != null && address.ip != '' ? address.ip
+      : (address.hostname != null && address.hostname != '' ? address.hostname : null)) + ['Pending'])
       : 'Pending')), format('%n')))
       : ''}
 
 
-      ${variable.has-demo-password-hash
-      ? (input.expose-ssh
+      ${input.expose-ssh
+      ? (variable.has-demo-password-hash
       ? '**Connect to a VM** `ssh ' + variable.user + '@VM_ADDRESS`'
-      : '**Connect to the primary VM** `ssh ' + variable.user + '@' + resource.linux_vm[0].object.status.network.primaryIP4 + '`')
-      : (input.expose-ssh ? 'Set Demo Account Password Hash when requesting a VM to use password SSH.' : '')}
+      : 'Set Demo Account Password Hash when requesting a VM to use password SSH.')
+      : ''}
