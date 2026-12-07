@@ -17,7 +17,7 @@ inputs:
     title: Control Plane VM Class
     description: Select a VM class for the control plane from the chosen namespace.
     $data: /data/virtualmachineclasses?namespace={{namespace-name}}
-    default: best-effort-small
+    default: best-effort-medium
   worker-vm-class:
     type: string
     title: Worker VM Class
