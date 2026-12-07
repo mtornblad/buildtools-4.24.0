@@ -69,7 +69,7 @@ inputs:
   node-password-hash:
     type: string
     title: Node Admin Password Hash
-    description: Optional SHA-512 crypt hash for vksadmin. If blank, VKS manages the node password.
+    description: Optional SHA-512 crypt hash for vksadmin. The catalog form calculates it from Node Admin Password.
     default: ''
     encrypted: true
     writeOnly: true
@@ -136,11 +136,10 @@ resources:
               - name: storageClass
                 value: ${input.storage-class}
               - name: osConfiguration
-                value:
-                  user: >-
-                    ${input.node-password-hash != null && input.node-password-hash != ''
-                    ? {"user": "vksadmin", "passwordSecret": {"name": "vks-node-password-" + env.deploymentId, "key": "password"}}
-                    : {"user": "vksadmin"}}
+                value: >-
+                  ${input.node-password-hash != null && input.node-password-hash != ''
+                  ? {"user": {"user": "vksadmin", "passwordSecret": {"name": "vks-node-password-" + env.deploymentId, "key": "password"}}}
+                  : {}}
             controlPlane:
               replicas: "${input.control-plane-replicas == '3' ? 3 : 1}"
             workers:
