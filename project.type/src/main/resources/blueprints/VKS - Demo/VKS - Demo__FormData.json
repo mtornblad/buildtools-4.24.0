@@ -1,0 +1,510 @@
+{
+  "layout": {
+    "pages": [
+      {
+        "id": "page_general",
+        "title": "General",
+        "sections": [
+          {
+            "id": "section_namespace-name",
+            "fields": [
+              {
+                "id": "namespace-name",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_cluster-name",
+            "fields": [
+              {
+                "id": "cluster-name",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_control-plane-vm-class",
+            "fields": [
+              {
+                "id": "control-plane-vm-class",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_worker-vm-class",
+            "fields": [
+              {
+                "id": "worker-vm-class",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_storage-class",
+            "fields": [
+              {
+                "id": "storage-class",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_control-plane-replicas",
+            "fields": [
+              {
+                "id": "control-plane-replicas",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_worker-replicas",
+            "fields": [
+              {
+                "id": "worker-replicas",
+                "display": "decimalField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "page_runtime",
+        "title": "Runtime and Networking",
+        "sections": [
+          {
+            "id": "section_cluster-class",
+            "fields": [
+              {
+                "id": "cluster-class",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_kubernetes-release",
+            "fields": [
+              {
+                "id": "kubernetes-release",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_pod-cidr",
+            "fields": [
+              {
+                "id": "pod-cidr",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_service-cidr",
+            "fields": [
+              {
+                "id": "service-cidr",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_node-password-hash",
+            "fields": [
+              {
+                "id": "node-password-hash",
+                "display": "passwordField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "page_web",
+        "title": "Demo Web",
+        "sections": [
+          {
+            "id": "section_install-webserver",
+            "fields": [
+              {
+                "id": "install-webserver",
+                "display": "checkbox",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_web-replicas",
+            "fields": [
+              {
+                "id": "web-replicas",
+                "display": "decimalField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_web-image",
+            "fields": [
+              {
+                "id": "web-image",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_web-traffic-policy",
+            "fields": [
+              {
+                "id": "web-traffic-policy",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schema": {
+    "namespace-name": {
+      "label": "Supervisor Namespace",
+      "description": "Select the existing Supervisor namespace for the VKS workload cluster.",
+      "signpost": "Select the existing Supervisor namespace for the VKS workload cluster.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "valueList": {
+        "id": "/data/namespaces",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "projectId": "project"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "cluster-name": {
+      "label": "Cluster Name",
+      "description": "Leave blank to generate a name. Use lowercase letters, digits and hyphens.",
+      "signpost": "Leave blank to generate a name. Use lowercase letters, digits and hyphens.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "constraints": {}
+    },
+    "control-plane-vm-class": {
+      "label": "Control Plane VM Class",
+      "description": "Select the VM class available in the Supervisor namespace.",
+      "signpost": "Select the VM class available in the Supervisor namespace.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "best-effort-small",
+      "valueList": {
+        "id": "/data/virtualmachineclasses",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "namespace": "namespace-name"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {}
+    },
+    "worker-vm-class": {
+      "label": "Worker VM Class",
+      "description": "Select the VM class available in the Supervisor namespace.",
+      "signpost": "Select the VM class available in the Supervisor namespace.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "best-effort-small",
+      "valueList": {
+        "id": "/data/virtualmachineclasses",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "namespace": "namespace-name"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {}
+    },
+    "storage-class": {
+      "label": "Storage Class",
+      "description": "Select the storage class for the node disks.",
+      "signpost": "Select the storage class for the node disks.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "valueList": {
+        "id": "/data/storageclasses",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "namespace": "namespace-name"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "control-plane-replicas": {
+      "label": "Control Plane Replicas",
+      "description": "Choose one control plane for the lab or three for HA.",
+      "signpost": "Choose one control plane for the lab or three for HA.",
+      "type": {
+        "dataType": "decimal",
+        "isMultiple": false
+      },
+      "default": 1,
+      "valueList": [
+        {
+          "label": "1 node (lab)",
+          "value": 1
+        },
+        {
+          "label": "3 nodes (HA)",
+          "value": 3
+        }
+      ],
+      "constraints": {}
+    },
+    "worker-replicas": {
+      "label": "Worker Replicas",
+      "description": "Number of worker nodes in the default pool.",
+      "signpost": "Number of worker nodes in the default pool.",
+      "type": {
+        "dataType": "decimal",
+        "isMultiple": false
+      },
+      "default": 1,
+      "constraints": {
+        "min-value": 1,
+        "max-value": 10
+      }
+    },
+    "cluster-class": {
+      "label": "ClusterClass",
+      "description": "Select a compatible ClusterClass from vmware-system-vks-public.",
+      "signpost": "Select a compatible ClusterClass from vmware-system-vks-public.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "builtin-generic-v3.7.0",
+      "constraints": {}
+    },
+    "kubernetes-release": {
+      "label": "VKS Kubernetes Release",
+      "description": "Enter the exact release name available on the Supervisor.",
+      "signpost": "Enter the exact release name available on the Supervisor.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "v1.36.6---vmware.2-vkr.3",
+      "constraints": {}
+    },
+    "pod-cidr": {
+      "label": "Pod CIDR",
+      "description": "Enter a CIDR that does not overlap the Service CIDR or reachable networks.",
+      "signpost": "Enter a CIDR that does not overlap the Service CIDR or reachable networks.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "192.168.144.0/20",
+      "constraints": {}
+    },
+    "service-cidr": {
+      "label": "Service CIDR",
+      "description": "Enter a CIDR that does not overlap the Pod CIDR or reachable networks.",
+      "signpost": "Enter a CIDR that does not overlap the Pod CIDR or reachable networks.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "10.96.0.0/12",
+      "constraints": {}
+    },
+    "node-password-hash": {
+      "label": "Node Admin Password Hash",
+      "description": "Optional SHA-512 crypt hash for vksadmin. If blank, VKS manages the node password.",
+      "signpost": "Optional SHA-512 crypt hash for vksadmin. If blank, VKS manages the node password.",
+      "type": {
+        "dataType": "secureString",
+        "isMultiple": false
+      },
+      "constraints": {}
+    },
+    "install-webserver": {
+      "label": "Install Demo Web Server",
+      "description": "Install Nginx in the VKS cluster and request a shared external address on TCP port 80.",
+      "signpost": "Install Nginx in the VKS cluster and request a shared external address on TCP port 80.",
+      "type": {
+        "dataType": "boolean",
+        "isMultiple": false
+      },
+      "default": false,
+      "constraints": {}
+    },
+    "web-replicas": {
+      "label": "Web Replicas",
+      "description": "Number of Nginx pods when the demo web server is enabled.",
+      "signpost": "Number of Nginx pods when the demo web server is enabled.",
+      "type": {
+        "dataType": "decimal",
+        "isMultiple": false
+      },
+      "default": 2,
+      "constraints": {
+        "min-value": 1
+      }
+    },
+    "web-image": {
+      "label": "Web Container Image",
+      "description": "Use the pinned image or an accessible mirror of Nginx Unprivileged.",
+      "signpost": "Use the pinned image or an accessible mirror of Nginx Unprivileged.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "ghcr.io/nginx/nginx-unprivileged:1.30.8-alpine-slim@sha256:b0e2380aaf8e6e64528e8e3bd2ca580c358b510388395d65aead739a0eb56b7b",
+      "constraints": {}
+    },
+    "web-traffic-policy": {
+      "label": "External Traffic Policy",
+      "description": "Local avoids a Kubernetes hop to another worker and possible source NAT at that hop.",
+      "signpost": "Local avoids a Kubernetes hop to another worker and possible source NAT at that hop.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "Local",
+      "valueList": [
+        {
+          "label": "Local",
+          "value": "Local"
+        },
+        {
+          "label": "Cluster",
+          "value": "Cluster"
+        }
+      ],
+      "constraints": {}
+    }
+  },
+  "options": {
+    "externalValidations": []
+  }
+}

@@ -1,0 +1,384 @@
+formatVersion: 2
+
+variables:
+  cluster-name: "${input.cluster-name != '' ? input.cluster-name : 'vks-demo-' + env.shortDeploymentId}"
+  node-admin: vksadmin
+  node-secret-name: vks-node-password-${env.deploymentId}
+  has-node-password: "${input.node-password-hash != null && input.node-password-hash != ''}"
+  default-node-user:
+    user: ${variable.node-admin}
+  custom-node-user:
+    user: ${variable.node-admin}
+    passwordSecret:
+      name: ${variable.node-secret-name}
+      key: password
+  web-resource-count: "${input.install-webserver ? 1 : 0}"
+  web-namespace: vks-demo
+  web-name: vks-demo-web
+
+inputs:
+  namespace-name:
+    type: string
+    title: Supervisor Namespace
+    description: Select the existing Supervisor namespace for the VKS workload cluster.
+    $data: /data/namespaces?projectId={{project}}
+  cluster-name:
+    type: string
+    title: Cluster Name
+    description: Leave blank to generate a name. Use lowercase letters, digits and hyphens.
+    default: ''
+    pattern: '^(|[a-z]([a-z0-9-]{0,61}[a-z0-9])?)$'
+  control-plane-vm-class:
+    type: string
+    title: Control Plane VM Class
+    description: Select the VM class available in the Supervisor namespace.
+    $data: /data/virtualmachineclasses?namespace={{namespace-name}}
+    default: best-effort-small
+  worker-vm-class:
+    type: string
+    title: Worker VM Class
+    description: Select the VM class available in the Supervisor namespace.
+    $data: /data/virtualmachineclasses?namespace={{namespace-name}}
+    default: best-effort-small
+  storage-class:
+    type: string
+    title: Storage Class
+    description: Select the storage class for the node disks.
+    $data: /data/storageclasses?namespace={{namespace-name}}
+  control-plane-replicas:
+    type: integer
+    title: Control Plane Replicas
+    description: Choose one control plane for the lab or three for HA.
+    default: 1
+    oneOf:
+      - title: 1 node (lab)
+        const: 1
+      - title: 3 nodes (HA)
+        const: 3
+  worker-replicas:
+    type: integer
+    title: Worker Replicas
+    description: Number of worker nodes in the default pool.
+    default: 1
+    minimum: 1
+    maximum: 10
+  cluster-class:
+    type: string
+    title: ClusterClass
+    description: Select a compatible ClusterClass from vmware-system-vks-public.
+    default: builtin-generic-v3.7.0
+  kubernetes-release:
+    type: string
+    title: VKS Kubernetes Release
+    description: Enter the exact release name available on the Supervisor.
+    default: v1.36.6---vmware.2-vkr.3
+  pod-cidr:
+    type: string
+    title: Pod CIDR
+    description: Enter a CIDR that does not overlap the Service CIDR or reachable networks.
+    default: 192.168.144.0/20
+  service-cidr:
+    type: string
+    title: Service CIDR
+    description: Enter a CIDR that does not overlap the Pod CIDR or reachable networks.
+    default: 10.96.0.0/12
+  node-password-hash:
+    type: string
+    title: Node Admin Password Hash
+    description: Optional SHA-512 crypt hash for vksadmin. If blank, VKS manages the node password.
+    default: ''
+    encrypted: true
+    writeOnly: true
+    pattern: '^(|\$6\$(rounds=[1-9][0-9]*\$)?[./0-9A-Za-z]{1,16}\$[./0-9A-Za-z]{86})$'
+  install-webserver:
+    type: boolean
+    title: Install Demo Web Server
+    description: Install Nginx in the VKS cluster and request a shared external address on TCP port 80.
+    default: false
+  web-replicas:
+    type: integer
+    title: Web Replicas
+    description: Number of Nginx pods when the demo web server is enabled.
+    default: 2
+    minimum: 1
+  web-image:
+    type: string
+    title: Web Container Image
+    description: Use the pinned image or an accessible mirror of Nginx Unprivileged.
+    default: ghcr.io/nginx/nginx-unprivileged:1.30.8-alpine-slim@sha256:b0e2380aaf8e6e64528e8e3bd2ca580c358b510388395d65aead739a0eb56b7b
+  web-traffic-policy:
+    type: string
+    title: External Traffic Policy
+    description: Local avoids a Kubernetes hop to another worker and possible source NAT at that hop.
+    default: Local
+    oneOf:
+      - title: Local
+        const: Local
+      - title: Cluster
+        const: Cluster
+
+resources:
+  namespace:
+    type: CCI.Supervisor.Namespace
+    metadata:
+      layoutPosition: [-1, 0]
+    properties:
+      name: ${input.namespace-name}
+      existing: true
+  node_password:
+    type: CCI.Supervisor.Resource
+    metadata:
+      layoutPosition: [0, -1]
+    properties:
+      count: "${variable.has-node-password ? 1 : 0}"
+      context: ${resource.namespace.id}
+      manifest:
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: ${variable.node-secret-name}
+        type: Opaque
+        stringData:
+          password: ${input.node-password-hash}
+  vks_cluster:
+    type: CCI.Supervisor.Resource
+    dependsOn:
+      - node_password
+    metadata:
+      layoutPosition: [0, 0]
+    properties:
+      context: ${resource.namespace.id}
+      wait:
+        conditions:
+          - type: ControlPlaneReady
+            status: 'True'
+      manifest:
+        apiVersion: cluster.x-k8s.io/v1beta1
+        kind: Cluster
+        metadata:
+          name: ${variable.cluster-name}
+          labels:
+            app.kubernetes.io/part-of: vks-demo
+        spec:
+          clusterNetwork:
+            pods:
+              cidrBlocks:
+                - ${input.pod-cidr}
+            services:
+              cidrBlocks:
+                - ${input.service-cidr}
+            serviceDomain: cluster.local
+          topology:
+            class: ${input.cluster-class}
+            classNamespace: vmware-system-vks-public
+            version: ${input.kubernetes-release}
+            variables:
+              - name: vmClass
+                value: ${input.control-plane-vm-class}
+              - name: storageClass
+                value: ${input.storage-class}
+              - name: osConfiguration
+                value:
+                  user: "${variable.has-node-password ? variable.custom-node-user : variable.default-node-user}"
+            controlPlane:
+              replicas: ${input.control-plane-replicas}
+            workers:
+              machineDeployments:
+                - class: node-pool
+                  name: workers
+                  replicas: ${input.worker-replicas}
+                  variables:
+                    overrides:
+                      - name: vmClass
+                        value: ${input.worker-vm-class}
+
+  web_namespace:
+    type: CCI.TKG.Resource
+    metadata:
+      layoutPosition: [1, 0]
+    properties:
+      count: ${variable.web-resource-count}
+      context: ${resource.vks_cluster.id}
+      manifest:
+        apiVersion: v1
+        kind: Namespace
+        metadata:
+          name: ${variable.web-namespace}
+          labels:
+            app.kubernetes.io/part-of: vks-demo
+            pod-security.kubernetes.io/enforce: restricted
+  web_config:
+    type: CCI.TKG.Resource
+    dependsOn:
+      - web_namespace
+    metadata:
+      layoutPosition: [2, -1]
+    properties:
+      count: ${variable.web-resource-count}
+      context: ${resource.vks_cluster.id}
+      manifest:
+        apiVersion: v1
+        kind: ConfigMap
+        metadata:
+          name: ${variable.web-name}
+          namespace: ${variable.web-namespace}
+        data:
+          default.conf: |
+            server {
+              listen 8080;
+              add_header Cache-Control "no-store";
+              add_header X-Demo-Pod $hostname;
+              location = /healthz {
+                default_type text/plain;
+                return 200 "ok\n";
+              }
+              location = / {
+                default_type text/html;
+                return 200 "<!doctype html><title>VKS Demo</title><h1>$hostname</h1>\n";
+              }
+              location / {
+                return 404;
+              }
+            }
+  web_workload:
+    type: CCI.TKG.Resource
+    dependsOn:
+      - web_config
+    metadata:
+      layoutPosition: [2, 0]
+    properties:
+      count: ${variable.web-resource-count}
+      context: ${resource.vks_cluster.id}
+      manifest:
+        apiVersion: apps/v1
+        kind: Deployment
+        metadata:
+          name: ${variable.web-name}
+          namespace: ${variable.web-namespace}
+        spec:
+          replicas: ${input.web-replicas}
+          selector:
+            matchLabels:
+              app.kubernetes.io/name: ${variable.web-name}
+          template:
+            metadata:
+              labels:
+                app.kubernetes.io/name: ${variable.web-name}
+                app.kubernetes.io/part-of: vks-demo
+                demo-role: web
+            spec:
+              automountServiceAccountToken: false
+              securityContext:
+                runAsNonRoot: true
+                runAsUser: 101
+                runAsGroup: 101
+                fsGroup: 101
+                seccompProfile:
+                  type: RuntimeDefault
+              topologySpreadConstraints:
+                - maxSkew: 1
+                  topologyKey: kubernetes.io/hostname
+                  whenUnsatisfiable: ScheduleAnyway
+                  labelSelector:
+                    matchLabels:
+                      app.kubernetes.io/name: ${variable.web-name}
+              containers:
+                - name: nginx
+                  image: ${input.web-image}
+                  command: [nginx]
+                  args: [-g, 'daemon off;']
+                  ports:
+                    - name: http
+                      containerPort: 8080
+                  readinessProbe:
+                    httpGet:
+                      path: /healthz
+                      port: http
+                  livenessProbe:
+                    httpGet:
+                      path: /healthz
+                      port: http
+                  resources:
+                    requests:
+                      cpu: 25m
+                      memory: 32Mi
+                    limits:
+                      memory: 128Mi
+                  securityContext:
+                    allowPrivilegeEscalation: false
+                    readOnlyRootFilesystem: true
+                    capabilities:
+                      drop: [ALL]
+                  volumeMounts:
+                    - name: config
+                      mountPath: /etc/nginx/conf.d
+                      readOnly: true
+                    - name: tmp
+                      mountPath: /tmp
+              volumes:
+                - name: config
+                  configMap:
+                    name: ${variable.web-name}
+                - name: tmp
+                  emptyDir: {}
+  web_service:
+    type: CCI.TKG.Resource
+    dependsOn:
+      - web_workload
+    metadata:
+      layoutPosition: [3, 0]
+    properties:
+      count: ${variable.web-resource-count}
+      context: ${resource.vks_cluster.id}
+      manifest:
+        apiVersion: v1
+        kind: Service
+        metadata:
+          name: ${variable.web-name}
+          namespace: ${variable.web-namespace}
+        spec:
+          type: LoadBalancer
+          externalTrafficPolicy: ${input.web-traffic-policy}
+          selector:
+            app.kubernetes.io/name: ${variable.web-name}
+          ports:
+            - name: http
+              port: 80
+              protocol: TCP
+              targetPort: http
+
+outputs:
+  __deploymentOverview:
+    value: |-
+      ## VKS - Demo
+
+      | Cluster | Supervisor namespace | VKr | Control planes | Workers |
+      | --- | --- | --- | --- | --- |
+      | ${variable.cluster-name} | ${input.namespace-name} | ${input.kubernetes-release} | ${input.control-plane-replicas} | ${input.worker-replicas} |
+
+      {{#if resource.vks_cluster.object.spec.controlPlaneEndpoint.host}}
+      **Kubernetes API** {{resource.vks_cluster.object.spec.controlPlaneEndpoint.host}}:{{resource.vks_cluster.object.spec.controlPlaneEndpoint.port}}
+      {{/if}}
+
+      Obtain the workload-cluster kubeconfig from VCF Automation and use the cluster's Kubernetes context.
+
+      %{if input.install-webserver == true}
+      ### Demo web
+
+      **Namespace and Service** ${variable.web-namespace}/${variable.web-name}
+
+      **Web replicas** ${input.web-replicas}
+
+      {{#each resource.web_service}}
+      {{#if object.status.loadBalancer.ingress}}
+      {{#each object.status.loadBalancer.ingress}}
+      **Web address** {{#if ip}}{{ip}}{{else}}{{hostname}}{{/if}} on TCP 80
+      {{/each}}
+      {{else}}
+      **Web address** Pending
+      {{/if}}
+      {{/each}}
+
+      If the address is pending, check the guest Service with:
+          kubectl -n ${variable.web-namespace} get svc ${variable.web-name}
+      %{endif}
