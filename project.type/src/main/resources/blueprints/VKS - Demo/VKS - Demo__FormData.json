@@ -301,18 +301,18 @@
       "description": "Choose one control plane for the lab or three for HA.",
       "signpost": "Choose one control plane for the lab or three for HA.",
       "type": {
-        "dataType": "decimal",
+        "dataType": "string",
         "isMultiple": false
       },
-      "default": 1,
+      "default": "1",
       "valueList": [
         {
           "label": "1 node (lab)",
-          "value": 1
+          "value": "1"
         },
         {
           "label": "3 nodes (HA)",
-          "value": 3
+          "value": "3"
         }
       ],
       "constraints": {}

@@ -30,15 +30,15 @@ inputs:
     description: Select the storage class for the node disks from the chosen namespace.
     $data: /data/storageclasses?namespace={{namespace-name}}
   control-plane-replicas:
-    type: integer
+    type: string
     title: Control Plane Replicas
     description: Choose one control plane for the lab or three for HA.
-    default: 1
+    default: '1'
     oneOf:
       - title: 1 node (lab)
-        const: 1
+        const: '1'
       - title: 3 nodes (HA)
-        const: 3
+        const: '3'
   worker-replicas:
     type: integer
     title: Worker Replicas
@@ -142,7 +142,7 @@ resources:
                     ? {"user": "vksadmin", "passwordSecret": {"name": "vks-node-password-" + env.deploymentId, "key": "password"}}
                     : {"user": "vksadmin"}}
             controlPlane:
-              replicas: ${input.control-plane-replicas}
+              replicas: "${input.control-plane-replicas == '3' ? 3 : 1}"
             workers:
               machineDeployments:
                 - class: node-pool
