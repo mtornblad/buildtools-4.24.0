@@ -104,10 +104,10 @@
             ]
           },
           {
-            "id": "section_root-password-hash",
+            "id": "section_root-password",
             "fields": [
               {
-                "id": "root-password-hash",
+                "id": "root-password",
                 "display": "passwordField",
                 "state": {
                   "visible": true,
@@ -118,10 +118,10 @@
             ]
           },
           {
-            "id": "section_demo-password-hash",
+            "id": "section_demo-password",
             "fields": [
               {
-                "id": "demo-password-hash",
+                "id": "demo-password",
                 "display": "passwordField",
                 "state": {
                   "visible": true,
@@ -327,10 +327,10 @@
       ],
       "constraints": {}
     },
-    "root-password-hash": {
-      "label": "Root Password Hash",
-      "description": "Optional SHA-512 crypt hash for root console login or su. Generate it with openssl passwd -6.",
-      "signpost": "Optional SHA-512 crypt hash for root console login or su. Generate it with openssl passwd -6.",
+    "root-password": {
+      "label": "Root Password",
+      "description": "Optional password for root console login or su.",
+      "signpost": "Optional password for root console login or su.",
       "type": {
         "dataType": "secureString",
         "isMultiple": false
@@ -340,10 +340,10 @@
       },
       "default": ""
     },
-    "demo-password-hash": {
-      "label": "Demo Account Password Hash",
-      "description": "Optional SHA-512 crypt hash for the demo admin account. Generate it with openssl passwd -6. Leave blank to keep password SSH disabled.",
-      "signpost": "Optional SHA-512 crypt hash for the demo admin account. Generate it with openssl passwd -6. Leave blank to keep password SSH disabled.",
+    "demo-password": {
+      "label": "Demo Account Password",
+      "description": "Optional SSH and console password for the demo admin account. Leave blank to keep password SSH disabled.",
+      "signpost": "Optional SSH and console password for the demo admin account. Leave blank to keep password SSH disabled.",
       "type": {
         "dataType": "secureString",
         "isMultiple": false
@@ -355,8 +355,8 @@
     },
     "expose-ssh": {
       "label": "Expose SSH per VM",
-      "description": "Assign a separate external SSH address on TCP port 22 to each VM. Set Demo Account Password Hash to sign in.",
-      "signpost": "Assign a separate external SSH address on TCP port 22 to each VM. Set Demo Account Password Hash to sign in.",
+      "description": "Assign a separate external SSH address on TCP port 22 to each VM. Set Demo Account Password to sign in.",
+      "signpost": "Assign a separate external SSH address on TCP port 22 to each VM. Set Demo Account Password to sign in.",
       "type": {
         "dataType": "boolean",
         "isMultiple": false

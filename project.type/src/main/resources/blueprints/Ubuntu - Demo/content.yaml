@@ -11,25 +11,60 @@ variables:
   operations-for-logs: "vcf-operations-logs.tsdc.local"
   generated-hostname: ${to_lower(variable.hostname-prefix + '-' + env.shortDeploymentId)}
   hostname: "${input.custom-hostname != '' ? input.custom-hostname : variable.generated-hostname}"
-  # VM Operator resolves only SHA-512 crypt hashes from this deployment's Secret.
-  has-root-password-hash: "${input.root-password-hash != null && input.root-password-hash != ''}"
-  has-demo-password-hash: "${input.demo-password-hash != null && input.demo-password-hash != ''}"
-  password-secret-name: demo-auth-${env.deploymentId}
+  has-root-password: "${input.root-password != null && input.root-password != ''}"
+  has-demo-password: "${input.demo-password != null && input.demo-password != ''}"
+  bootstrap-secret-name: demo-bootstrap-${env.deploymentId}
   demo-user:
     name: ${variable.user}
     shell: /bin/bash
-    lock_passwd: "${!variable.has-demo-password-hash}"
+    lock_passwd: "${!variable.has-demo-password}"
     sudo: 'ALL=(ALL) NOPASSWD:ALL'
-  demo-user-hashed-password:
-    hashed_passwd:
-      name: ${variable.password-secret-name}
-      key: demo-password-hash
   root-user:
     name: root
     lock_passwd: false
-    hashed_passwd:
-      name: ${variable.password-secret-name}
-      key: root-password-hash
+  cloud-config:
+    timezone: ${variable.timezone}
+    ssh_pwauth: "${variable.has-demo-password}"
+    write_files:
+      - path: /etc/ssh/sshd_config.d/00-ubuntu-demo.conf
+        owner: root:root
+        permissions: '0644'
+        content: |
+          PermitRootLogin no
+          PubkeyAuthentication no
+    runcmd:
+      - |
+        set -eu
+        if [ "${input.install-webserver}" = "true" ]; then
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update
+          apt-get install -y --no-install-recommends nginx
+          printf '<!doctype html>\n<html lang="en"><meta charset="utf-8"><title>Ubuntu Demo</title><h1>%s</h1></html>\n' \
+            "$(hostname --short)" > /var/www/html/index.html
+          systemctl enable --now nginx
+          if [ "${input.security-role}" = "web" ]; then
+            cat > /etc/nginx/conf.d/ubuntu-demo-health.conf <<'NGINX'
+        server {
+          listen 8081;
+          location = /healthz {
+            default_type text/plain;
+            return 200 "ok\n";
+          }
+          location / {
+            return 404;
+          }
+        }
+        NGINX
+            nginx -t
+            systemctl reload nginx
+          fi
+        fi
+        if [ "${input.install-logs}" = "true" ]; then
+          agent_package=$(mktemp /tmp/liagent.XXXXXX.deb)
+          trap 'rm -f "$agent_package"' EXIT
+          wget -O "$agent_package" "https://${variable.operations-for-logs}/api/v1/agent/packages/types/deb"
+          SERVERHOST="${variable.operations-for-logs}" SERVERPROTO=cfapi SERVERPORT=9543 LIAGENT_AUTOUPDATE=yes LIAGENT_SSL=yes dpkg -i "$agent_package"
+        fi
 
 inputs:
   namespace-name:
@@ -85,26 +120,26 @@ inputs:
       - title: Client
         const: client
     default: unclassified
-  root-password-hash:
+  root-password:
     type: string
-    title: Root Password Hash
-    description: Optional SHA-512 crypt hash for root console login or su. Generate it with openssl passwd -6.
+    title: Root Password
+    description: Optional password for root console login or su.
     default: ''
     encrypted: true
     writeOnly: true
-    pattern: '^(|\$6\$(rounds=[1-9][0-9]*\$)?[./0-9A-Za-z]{1,16}\$[./0-9A-Za-z]{86})$'
-  demo-password-hash:
+    pattern: '^[^\x00\r\n]*$'
+  demo-password:
     type: string
-    title: Demo Account Password Hash
-    description: Optional SHA-512 crypt hash for the demo admin account. Generate it with openssl passwd -6. Leave blank to keep password SSH disabled.
+    title: Demo Account Password
+    description: Optional SSH and console password for the demo admin account. Leave blank to keep password SSH disabled.
     default: ''
     encrypted: true
     writeOnly: true
-    pattern: '^(|\$6\$(rounds=[1-9][0-9]*\$)?[./0-9A-Za-z]{1,16}\$[./0-9A-Za-z]{86})$'
+    pattern: '^[^\x00\r\n]*$'
   expose-ssh:
     type: boolean
     title: Expose SSH per VM
-    description: Assign a separate external SSH address on TCP port 22 to each VM. Set Demo Account Password Hash to sign in.
+    description: Assign a separate external SSH address on TCP port 22 to each VM. Set Demo Account Password to sign in.
     default: false
   install-webserver:
     type: boolean
@@ -125,26 +160,32 @@ resources:
     properties:
       name: ${input.namespace-name}
       existing: true
-  password_secret:
+  cloud_config_secret:
     type: CCI.Supervisor.Resource
     metadata:
       layoutPosition: [0, -1]
     properties:
-      count: "${(variable.has-root-password-hash || variable.has-demo-password-hash) ? 1 : 0}"
       context: ${resource.namespace.id}
       manifest:
         apiVersion: v1
         kind: Secret
         metadata:
-          name: "${variable.password-secret-name}"
+          name: ${variable.bootstrap-secret-name}
         type: Opaque
         stringData:
-          root-password-hash: "${variable.has-root-password-hash ? input.root-password-hash : ''}"
-          demo-password-hash: "${variable.has-demo-password-hash ? input.demo-password-hash : ''}"
+          # JSON is valid cloud-config YAML and safely quotes the password inputs.
+          user-data: >-
+            #cloud-config
+
+            ${to_json(merge(variable.cloud-config,
+            {'users': [merge(variable.demo-user,
+            variable.has-demo-password ? {'plain_text_passwd': input.demo-password} : {})]
+            + (variable.has-root-password
+            ? [merge(variable.root-user, {'plain_text_passwd': input.root-password})] : [])}))}
   linux_vm:
     type: CCI.Supervisor.Resource
     dependsOn:
-      - password_secret
+      - cloud_config_secret
     metadata:
       layoutPosition: [0, 0]
     properties:
@@ -175,52 +216,9 @@ resources:
             searchDomains: ${variable.searchdomains}
           bootstrap:
             cloudInit:
-              cloudConfig:
-                timezone: ${variable.timezone}
-                ssh_pwauth: "${variable.has-demo-password-hash}"
-                users: >-
-                  ${[merge(variable.demo-user, variable.has-demo-password-hash ? variable.demo-user-hashed-password : {})]
-                  + (variable.has-root-password-hash ? [variable.root-user] : [])}
-                write_files:
-                  - path: /etc/ssh/sshd_config.d/00-ubuntu-demo.conf
-                    owner: root:root
-                    permissions: '0644'
-                    content: |
-                      PermitRootLogin no
-                      PubkeyAuthentication no
-                runcmd:
-                  - |
-                    set -eu
-                    if [ "${input.install-webserver}" = "true" ]; then
-                      export DEBIAN_FRONTEND=noninteractive
-                      apt-get update
-                      apt-get install -y --no-install-recommends nginx
-                      printf '<!doctype html>\n<html lang="en"><meta charset="utf-8"><title>Ubuntu Demo</title><h1>%s</h1></html>\n' \
-                        "$(hostname --short)" > /var/www/html/index.html
-                      systemctl enable --now nginx
-                      if [ "${input.security-role}" = "web" ]; then
-                        cat > /etc/nginx/conf.d/ubuntu-demo-health.conf <<'NGINX'
-                    server {
-                      listen 8081;
-                      location = /healthz {
-                        default_type text/plain;
-                        return 200 "ok\n";
-                      }
-                      location / {
-                        return 404;
-                      }
-                    }
-                    NGINX
-                        nginx -t
-                        systemctl reload nginx
-                      fi
-                    fi
-                    if [ "${input.install-logs}" = "true" ]; then
-                      agent_package=$(mktemp /tmp/liagent.XXXXXX.deb)
-                      trap 'rm -f "$agent_package"' EXIT
-                      wget -O "$agent_package" "https://${variable.operations-for-logs}/api/v1/agent/packages/types/deb"
-                      SERVERHOST="${variable.operations-for-logs}" SERVERPROTO=cfapi SERVERPORT=9543 LIAGENT_AUTOUPDATE=yes LIAGENT_SSL=yes dpkg -i "$agent_package"
-                    fi
+              rawCloudConfig:
+                name: ${variable.bootstrap-secret-name}
+                key: user-data
   loadbalancer:
     type: CCI.Supervisor.Resource
     metadata:
@@ -288,7 +286,7 @@ outputs:
       vm != null && vm.metadata != null && vm.metadata.name == 'vm-' + variable.hostname), vm =>
       vm.status != null && vm.status.network != null && vm.status.network.primaryIP4 != null && vm.status.network.primaryIP4 != ''
       ? '**Primary internal address** ' + vm.status.network.primaryIP4 +
-      (variable.has-demo-password-hash && !input.expose-ssh
+      (variable.has-demo-password && !input.expose-ssh
       ? format('%n%n**Connect to the primary VM** `ssh %s@%s`', variable.user, vm.status.network.primaryIP4)
       : '') : null) + ['**Primary internal address** Pending'])}
 
@@ -323,7 +321,7 @@ outputs:
 
 
       ${input.expose-ssh
-      ? (variable.has-demo-password-hash
+      ? (variable.has-demo-password
       ? '**Connect to a VM** `ssh ' + variable.user + '@VM_ADDRESS`'
-      : 'Set Demo Account Password Hash when requesting a VM to use password SSH.')
+      : 'Set Demo Account Password when requesting a VM to use password SSH.')
       : ''}
