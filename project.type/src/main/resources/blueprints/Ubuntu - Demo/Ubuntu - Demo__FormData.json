@@ -286,15 +286,19 @@
         "dataType": "string",
         "isMultiple": false
       },
-      "default": "vmi-a217f582984480b37",
+      "default": "vmi-09f38ab31fefe3443",
       "valueList": [
         {
-          "value": "vmi-a217f582984480b37",
+          "value": "vmi-09f38ab31fefe3443",
           "label": "Ubuntu 26.04 LTS (server-cloudimg)"
         },
         {
-          "value": "vmi-07d1c89adeef4cd77",
+          "value": "vmi-6d368a9f00fc7ec0b",
           "label": "Ubuntu 24.04 LTS (server-cloudimg)"
+        },
+        {
+          "value": "vmi-35f5183a23568223f",
+          "label": "Ubuntu 22.04 LTS (server-cloudimg)"
         }
       ]
     },

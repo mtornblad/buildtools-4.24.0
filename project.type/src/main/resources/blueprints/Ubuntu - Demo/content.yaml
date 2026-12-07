@@ -64,13 +64,15 @@ inputs:
   vm-image:
     type: string
     title: Virtual Machine Image
-    description: Select an Ubuntu LTS cloud image from the content library.
+    description: Select a Virtual Machine Image
     oneOf:
       - title: Ubuntu 26.04 LTS (server-cloudimg)
-        const: vmi-a217f582984480b37
+        const: vmi-09f38ab31fefe3443
       - title: Ubuntu 24.04 LTS (server-cloudimg)
-        const: vmi-07d1c89adeef4cd77
-    default: vmi-a217f582984480b37
+        const: vmi-6d368a9f00fc7ec0b
+      - title: Ubuntu 22.04 LTS (server-cloudimg)
+        const: vmi-35f5183a23568223f
+    default: vmi-09f38ab31fefe3443
   security-role:
     type: string
     title: vDefend Demo Role
