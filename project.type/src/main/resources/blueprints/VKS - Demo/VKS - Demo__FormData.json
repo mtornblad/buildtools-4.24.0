@@ -6,53 +6,11 @@
         "title": "General",
         "sections": [
           {
-            "id": "section_region-name",
+            "id": "section_namespace-name",
             "fields": [
               {
-                "id": "region-name",
+                "id": "namespace-name",
                 "display": "dropDown",
-                "state": {
-                  "visible": true,
-                  "read-only": false
-                },
-                "signpostPosition": "right-middle"
-              }
-            ]
-          },
-          {
-            "id": "section_vpc-name",
-            "fields": [
-              {
-                "id": "vpc-name",
-                "display": "dropDown",
-                "state": {
-                  "visible": true,
-                  "read-only": false
-                },
-                "signpostPosition": "right-middle"
-              }
-            ]
-          },
-          {
-            "id": "section_namespace-class",
-            "fields": [
-              {
-                "id": "namespace-class",
-                "display": "dropDown",
-                "state": {
-                  "visible": true,
-                  "read-only": false
-                },
-                "signpostPosition": "right-middle"
-              }
-            ]
-          },
-          {
-            "id": "section_namespace-prefix",
-            "fields": [
-              {
-                "id": "namespace-prefix",
-                "display": "textField",
                 "state": {
                   "visible": true,
                   "read-only": false
@@ -80,7 +38,7 @@
             "fields": [
               {
                 "id": "control-plane-vm-class",
-                "display": "textField",
+                "display": "dropDown",
                 "state": {
                   "visible": true,
                   "read-only": false
@@ -94,7 +52,7 @@
             "fields": [
               {
                 "id": "worker-vm-class",
-                "display": "textField",
+                "display": "dropDown",
                 "state": {
                   "visible": true,
                   "read-only": false
@@ -108,7 +66,7 @@
             "fields": [
               {
                 "id": "storage-class",
-                "display": "textField",
+                "display": "dropDown",
                 "state": {
                   "visible": true,
                   "read-only": false
@@ -226,70 +184,31 @@
     ]
   },
   "schema": {
-    "region-name": {
-      "label": "Region",
-      "description": "Select the region that contains the VPC.",
-      "signpost": "Select the region that contains the VPC.",
+    "namespace-name": {
+      "label": "Supervisor Namespace",
+      "description": "Select the existing Supervisor namespace for the VKS workload cluster.",
+      "signpost": "Select the existing Supervisor namespace for the VKS workload cluster.",
       "type": {
         "dataType": "string",
         "isMultiple": false
       },
       "valueList": {
-        "id": "/data/regions",
+        "id": "/data/namespaces",
         "type": "dynamic",
-        "parameters": [],
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "projectId": "project"
+          }
+        ],
         "isPageable": false
       },
       "constraints": {
         "required": true
       }
-    },
-    "vpc-name": {
-      "label": "VPC",
-      "description": "Select an existing VPC in the chosen region.",
-      "signpost": "Select an existing VPC in the chosen region.",
-      "type": {
-        "dataType": "string",
-        "isMultiple": false
-      },
-      "valueList": {
-        "id": "/data/vpcs",
-        "type": "dynamic",
-        "parameters": [],
-        "isPageable": false
-      },
-      "constraints": {
-        "required": true
-      }
-    },
-    "namespace-class": {
-      "label": "Supervisor Namespace Class",
-      "description": "Select the class that grants compute and storage for the new namespace.",
-      "signpost": "Select the class that grants compute and storage for the new namespace.",
-      "type": {
-        "dataType": "string",
-        "isMultiple": false
-      },
-      "valueList": {
-        "id": "/data/namespaceclasses",
-        "type": "dynamic",
-        "parameters": [],
-        "isPageable": false
-      },
-      "constraints": {
-        "required": true
-      }
-    },
-    "namespace-prefix": {
-      "label": "Supervisor Namespace Prefix",
-      "description": "Enter the namespace prefix. VCF appends a generated suffix.",
-      "signpost": "Enter the namespace prefix. VCF appends a generated suffix.",
-      "type": {
-        "dataType": "string",
-        "isMultiple": false
-      },
-      "default": "vks-demo",
-      "constraints": {}
     },
     "cluster-name": {
       "label": "Cluster Name",
@@ -303,36 +222,78 @@
     },
     "control-plane-vm-class": {
       "label": "Control Plane VM Class",
-      "description": "Enter a VM class allowed by the selected namespace class and region.",
-      "signpost": "Enter a VM class allowed by the selected namespace class and region.",
+      "description": "Select a VM class for the control plane from the chosen namespace.",
+      "signpost": "Select a VM class for the control plane from the chosen namespace.",
       "type": {
         "dataType": "string",
         "isMultiple": false
       },
       "default": "best-effort-small",
-      "constraints": {}
+      "constraints": {},
+      "valueList": {
+        "id": "/data/virtualmachineclasses",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "namespace": "namespace-name"
+          }
+        ],
+        "isPageable": false
+      }
     },
     "worker-vm-class": {
       "label": "Worker VM Class",
-      "description": "Enter a VM class allowed by the selected namespace class and region.",
-      "signpost": "Enter a VM class allowed by the selected namespace class and region.",
+      "description": "Select a VM class for the workers from the chosen namespace.",
+      "signpost": "Select a VM class for the workers from the chosen namespace.",
       "type": {
         "dataType": "string",
         "isMultiple": false
       },
       "default": "best-effort-small",
-      "constraints": {}
+      "constraints": {},
+      "valueList": {
+        "id": "/data/virtualmachineclasses",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "namespace": "namespace-name"
+          }
+        ],
+        "isPageable": false
+      }
     },
     "storage-class": {
       "label": "Storage Class",
-      "description": "Enter a storage class available in the selected namespace class and region.",
-      "signpost": "Enter a storage class available in the selected namespace class and region.",
+      "description": "Select the storage class for the node disks from the chosen namespace.",
+      "signpost": "Select the storage class for the node disks from the chosen namespace.",
       "type": {
         "dataType": "string",
         "isMultiple": false
       },
       "constraints": {
         "required": true
+      },
+      "valueList": {
+        "id": "/data/storageclasses",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "namespace": "namespace-name"
+          }
+        ],
+        "isPageable": false
       }
     },
     "control-plane-replicas": {

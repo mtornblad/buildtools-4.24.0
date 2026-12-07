@@ -1,27 +1,11 @@
 formatVersion: 1
 
 inputs:
-  region-name:
+  namespace-name:
     type: string
-    title: Region
-    description: Select the region that contains the VPC.
-    $data: /data/regions
-  vpc-name:
-    type: string
-    title: VPC
-    description: Select an existing VPC in the chosen region.
-    $data: /data/vpcs
-  namespace-class:
-    type: string
-    title: Supervisor Namespace Class
-    description: Select the class that grants compute and storage for the new namespace.
-    $data: /data/namespaceclasses
-  namespace-prefix:
-    type: string
-    title: Supervisor Namespace Prefix
-    description: Enter the namespace prefix. VCF appends a generated suffix.
-    default: vks-demo
-    pattern: '^[a-z]([a-z0-9-]{0,55}[a-z0-9])?$'
+    title: Supervisor Namespace
+    description: Select the existing Supervisor namespace for the VKS workload cluster.
+    $data: /data/namespaces?projectId={{project}}
   cluster-name:
     type: string
     title: Cluster Name
@@ -31,17 +15,20 @@ inputs:
   control-plane-vm-class:
     type: string
     title: Control Plane VM Class
-    description: Enter a VM class allowed by the selected namespace class and region.
+    description: Select a VM class for the control plane from the chosen namespace.
+    $data: /data/virtualmachineclasses?namespace={{namespace-name}}
     default: best-effort-small
   worker-vm-class:
     type: string
     title: Worker VM Class
-    description: Enter a VM class allowed by the selected namespace class and region.
+    description: Select a VM class for the workers from the chosen namespace.
+    $data: /data/virtualmachineclasses?namespace={{namespace-name}}
     default: best-effort-small
   storage-class:
     type: string
     title: Storage Class
-    description: Enter a storage class available in the selected namespace class and region.
+    description: Select the storage class for the node disks from the chosen namespace.
+    $data: /data/storageclasses?namespace={{namespace-name}}
   control-plane-replicas:
     type: integer
     title: Control Plane Replicas
@@ -94,11 +81,8 @@ resources:
     metadata:
       layoutPosition: [-1, 0]
     properties:
-      vpcName: ${input.vpc-name}
-      className: ${input.namespace-class}
-      regionName: ${input.region-name}
-      generateName: ${input.namespace-prefix + '-'}
-      existing: false
+      name: ${input.namespace-name}
+      existing: true
   node_password:
     type: CCI.Supervisor.Resource
     metadata:

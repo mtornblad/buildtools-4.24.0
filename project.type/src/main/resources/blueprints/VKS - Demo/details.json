@@ -1,6 +1,6 @@
 {
   "id": "5fb1b4eb-359a-4a85-a223-7be084e81caf",
   "name": "VKS - Demo",
-  "description": "Provisions a VKS cluster in a new Supervisor namespace within the selected VPC.",
+  "description": "Provisions a VKS cluster in the selected Supervisor namespace.",
   "requestScopeOrg": true
 }

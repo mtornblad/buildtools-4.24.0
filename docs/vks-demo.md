@@ -1,6 +1,6 @@
 # VKS - Demo
 
-Beställ ett VKS-kluster i ett nytt Supervisor-namespace i vald VPC. För att köra webbscenen lägger du sedan på [VKS-webbappen](vks-demo-web.yaml) i workload-klustret och använder klienterna från [Ubuntu-demon](ubuntu-vdefend-demo.md).
+Beställ ett VKS-kluster i ett befintligt Supervisor-namespace i den VPC du vill använda. För webbscenen lägger du sedan på [VKS-webbappen](vks-demo-web.yaml) i workload-klustret och använder klienterna från [Ubuntu-demon](ubuntu-vdefend-demo.md).
 
 ## Val av grundmall
 
@@ -13,9 +13,9 @@ Beställ ett VKS-kluster i ett nytt Supervisor-namespace i vald VPC. För att k�
 
 ## Beställ klustret
 
-1. Importera **VKS - Demo** med katalogformuläret. Mallen följer skalet från designern med `formatVersion: 1`. Projektet behöver Namespace Self-Service för att skapa ett namespace från blueprinten. [VCF Automation HOL om Namespace Self-Service](https://labs.hol.vmware.com/content/api/storage/file/HOL/labResources/9382104d-d4de-401e-bb03-0eecbe6b49c5---HOL-2701-01-VCF-L%20%285%29.pdf#page=120)
-2. Välj region, en befintlig VPC i regionen och namespace-klass. `CCI_Supervisor_Namespace_1` skapar namespacet med `existing: false` och `generateName`. Standardprefixet är `vks-demo`. `Kubernetes_Cluster_1` placerar sitt Cluster API-objekt i det skapade namespacet via `resource.CCI_Supervisor_Namespace_1.id`. [Blueprintens datakällor](https://knowledge.broadcom.com/external/article/459490/vmware-cloud-foundation-automation-vcfa.html)
-3. Ange namnen på de VM- och lagringsklasser som det nya namespacet får via vald namespace-klass och regionkvot. Standard är en control plane och en worker. Välj tre control planes för HA eller två workers för webbscenen. Kontrollera att Pod- och Service-CIDR är fria i VPC:n och övriga nät som behöver nås.
+1. Importera **VKS - Demo** med katalogformuläret. Välj projekt och ett befintligt **Supervisor Namespace** i katalogbeställningen. Listan använder samma projektfilter som `Ubuntu - Demo`. [Blueprintens datakällor](https://knowledge.broadcom.com/external/article/459490/vmware-cloud-foundation-automation-vcfa.html)
+2. Välj namespacet i den VPC du vill visa. `CCI_Supervisor_Namespace_1` använder `existing: true` och det valda namnet. `Kubernetes_Cluster_1` använder namespacets ID som `context`.
+3. Välj VM-klasser för control plane och workers samt en lagringsklass i respektive rullista för det valda namespacet. Standard är en control plane och en worker. Välj tre control planes för HA eller två workers för webbscenen. Kontrollera att Pod- och Service-CIDR är fria i VPC:n och övriga nät som behöver nås.
 4. Det frivilliga, maskerade fältet **Node Admin Password Hash** gäller OS-kontot `vksadmin`. Du kan generera en SHA-512 crypt-hash med `openssl passwd -6`. Med tomt fält sköter VKS lösenordet. Klusteråtkomst via Kubernetes använder kubeconfig från VCF Automation. [VKS ClusterClass-variabler](https://developer.broadcom.com/xapis/vmware-vsphere-kubernetes-service/latest/variable-docs.html#passwordsecret) · [Kubeconfig och RBAC](https://knowledge.broadcom.com/external/article/443208)
 
 Standardvärdena är **`builtin-generic-v3.7.0`** och **`v1.36.6---vmware.2-vkr.3`**. I Supervisor-kontexten ska VKr visa **READY=True** och **COMPATIBLE=True** och ClusterClass ska kunna läsas. [VKr 1.36.6 i Broadcoms content library](https://wp-content.broadcom.com/v2/latest/ob-25943420-ubuntu-2404-amd64-v1.36.6---vmware.2-vkr.3/)
