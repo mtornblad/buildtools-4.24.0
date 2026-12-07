@@ -104,24 +104,10 @@
             ]
           },
           {
-            "id": "section_ssh-public-key",
+            "id": "section_root-password-hash",
             "fields": [
               {
-                "id": "ssh-public-key",
-                "display": "textField",
-                "state": {
-                  "visible": true,
-                  "read-only": false
-                },
-                "signpostPosition": "right-middle"
-              }
-            ]
-          },
-          {
-            "id": "section_root-password",
-            "fields": [
-              {
-                "id": "root-password",
+                "id": "root-password-hash",
                 "display": "passwordField",
                 "state": {
                   "visible": true,
@@ -132,10 +118,10 @@
             ]
           },
           {
-            "id": "section_demo-password",
+            "id": "section_demo-password-hash",
             "fields": [
               {
-                "id": "demo-password",
+                "id": "demo-password-hash",
                 "display": "passwordField",
                 "state": {
                   "visible": true,
@@ -337,40 +323,36 @@
       ],
       "constraints": {}
     },
-    "ssh-public-key": {
-      "label": "SSH Public Key",
-      "description": "Optional OpenSSH public key for the demo admin account on every VM.",
-      "signpost": "Optional OpenSSH public key for the demo admin account on every VM.",
-      "type": {
-        "dataType": "string",
-        "isMultiple": false
-      },
-      "constraints": {}
-    },
-    "root-password": {
-      "label": "Root Password",
-      "description": "Optional password for root on every VM, for console login or su.",
-      "signpost": "Optional password for root on every VM, for console login or su.",
+    "root-password-hash": {
+      "label": "Root Password Hash",
+      "description": "Optional SHA-512 crypt hash for root console login or su. Generate it with openssl passwd -6.",
+      "signpost": "Optional SHA-512 crypt hash for root console login or su. Generate it with openssl passwd -6.",
       "type": {
         "dataType": "secureString",
         "isMultiple": false
       },
-      "constraints": {}
+      "constraints": {
+        "required": false
+      },
+      "default": ""
     },
-    "demo-password": {
-      "label": "Demo Account Password",
-      "description": "Optional console password for the demo admin account on every VM.",
-      "signpost": "Optional console password for the demo admin account on every VM.",
+    "demo-password-hash": {
+      "label": "Demo Account Password Hash",
+      "description": "Optional SHA-512 crypt hash for the demo admin account. Generate it with openssl passwd -6. Leave blank to keep password SSH disabled.",
+      "signpost": "Optional SHA-512 crypt hash for the demo admin account. Generate it with openssl passwd -6. Leave blank to keep password SSH disabled.",
       "type": {
         "dataType": "secureString",
         "isMultiple": false
       },
-      "constraints": {}
+      "constraints": {
+        "required": false
+      },
+      "default": ""
     },
     "expose-ssh": {
       "label": "Expose SSH per VM",
-      "description": "Assign a separate external SSH address on TCP port 22 to each VM. Supply a public key to log in.",
-      "signpost": "Assign a separate external SSH address on TCP port 22 to each VM. Supply a public key to log in.",
+      "description": "Assign a separate external SSH address on TCP port 22 to each VM. Set Demo Account Password Hash to sign in.",
+      "signpost": "Assign a separate external SSH address on TCP port 22 to each VM. Set Demo Account Password Hash to sign in.",
       "type": {
         "dataType": "boolean",
         "isMultiple": false

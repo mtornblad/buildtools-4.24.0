@@ -11,24 +11,25 @@ variables:
   operations-for-logs: "vcf-operations-logs.tsdc.local"
   generated-hostname: ${to_lower(variable.hostname-prefix + '-' + env.shortDeploymentId)}
   hostname: "${input.custom-hostname != '' ? input.custom-hostname : variable.generated-hostname}"
-  # Write only the password files needed for this deployment. VM Operator resolves
-  # their content from the generated Secret, and cloud-init removes the files.
-  has-root-password: "${input.root-password != null && input.root-password != ''}"
-  has-demo-password: "${input.demo-password != null && input.demo-password != ''}"
+  # VM Operator resolves only SHA-512 crypt hashes from this deployment's Secret.
+  has-root-password-hash: "${input.root-password-hash != null && input.root-password-hash != ''}"
+  has-demo-password-hash: "${input.demo-password-hash != null && input.demo-password-hash != ''}"
   password-secret-name: demo-auth-${env.deploymentId}
-  password-files:
-    - path: /run/ubuntu-demo-root-password
-      owner: root:root
-      permissions: '0600'
-      content:
-        name: "${variable.password-secret-name}"
-        key: root-password
-    - path: /run/ubuntu-demo-admin-password
-      owner: root:root
-      permissions: '0600'
-      content:
-        name: "${variable.password-secret-name}"
-        key: demo-password
+  demo-user:
+    name: ${variable.user}
+    shell: /bin/bash
+    lock_passwd: "${!variable.has-demo-password-hash}"
+    sudo: 'ALL=(ALL) NOPASSWD:ALL'
+  demo-user-hashed-password:
+    hashed_passwd:
+      name: ${variable.password-secret-name}
+      key: demo-password-hash
+  root-user:
+    name: root
+    lock_passwd: false
+    hashed_passwd:
+      name: ${variable.password-secret-name}
+      key: root-password-hash
 
 inputs:
   namespace-name:
@@ -82,31 +83,26 @@ inputs:
       - title: Client
         const: client
     default: unclassified
-  ssh-public-key:
+  root-password-hash:
     type: string
-    title: SSH Public Key
-    description: Optional OpenSSH public key for the demo admin account on every VM.
-    default: ''
-  root-password:
-    type: string
-    title: Root Password
-    description: Optional password for root on every VM, for console login or su.
+    title: Root Password Hash
+    description: Optional SHA-512 crypt hash for root console login or su. Generate it with openssl passwd -6.
     default: ''
     encrypted: true
     writeOnly: true
-    pattern: '^[^\r\n]*$'
-  demo-password:
+    pattern: '^(|\$6\$(rounds=[1-9][0-9]*\$)?[./0-9A-Za-z]{1,16}\$[./0-9A-Za-z]{86})$'
+  demo-password-hash:
     type: string
-    title: Demo Account Password
-    description: Optional console password for the demo admin account on every VM.
+    title: Demo Account Password Hash
+    description: Optional SHA-512 crypt hash for the demo admin account. Generate it with openssl passwd -6. Leave blank to keep password SSH disabled.
     default: ''
     encrypted: true
     writeOnly: true
-    pattern: '^[^\r\n]*$'
+    pattern: '^(|\$6\$(rounds=[1-9][0-9]*\$)?[./0-9A-Za-z]{1,16}\$[./0-9A-Za-z]{86})$'
   expose-ssh:
     type: boolean
     title: Expose SSH per VM
-    description: Assign a separate external SSH address on TCP port 22 to each VM. Supply a public key to log in.
+    description: Assign a separate external SSH address on TCP port 22 to each VM. Set Demo Account Password Hash to sign in.
     default: false
   install-webserver:
     type: boolean
@@ -132,7 +128,7 @@ resources:
     metadata:
       layoutPosition: [0, -1]
     properties:
-      count: "${(variable.has-root-password || variable.has-demo-password) ? 1 : 0}"
+      count: "${(variable.has-root-password-hash || variable.has-demo-password-hash) ? 1 : 0}"
       context: ${resource.namespace.id}
       manifest:
         apiVersion: v1
@@ -141,8 +137,8 @@ resources:
           name: "${variable.password-secret-name}"
         type: Opaque
         stringData:
-          root-password: "${variable.has-root-password ? input.root-password : ''}"
-          demo-password: "${variable.has-demo-password ? input.demo-password : ''}"
+          root-password-hash: "${variable.has-root-password-hash ? input.root-password-hash : ''}"
+          demo-password-hash: "${variable.has-demo-password-hash ? input.demo-password-hash : ''}"
   linux_vm:
     type: CCI.Supervisor.Resource
     dependsOn:
@@ -179,37 +175,20 @@ resources:
             cloudInit:
               cloudConfig:
                 timezone: ${variable.timezone}
-                ssh_pwauth: false
-                users:
-                  - name: ${variable.user}
-                    shell: /bin/bash
-                    lock_passwd: true
-                    sudo: 'ALL=(ALL) NOPASSWD:ALL'
-                    ssh_authorized_keys: "${input.ssh-public-key != '' ? [input.ssh-public-key] : []}"
-                write_files: "${filter_by(variable.password-files, file => file.content.key == 'root-password' ? variable.has-root-password : variable.has-demo-password)}"
+                ssh_pwauth: "${variable.has-demo-password-hash}"
+                users: >-
+                  ${[merge(variable.demo-user, variable.has-demo-password-hash ? variable.demo-user-hashed-password : {})]
+                  + (variable.has-root-password-hash ? [variable.root-user] : [])}
+                write_files:
+                  - path: /etc/ssh/sshd_config.d/00-ubuntu-demo.conf
+                    owner: root:root
+                    permissions: '0644'
+                    content: |
+                      PermitRootLogin no
+                      PubkeyAuthentication no
                 runcmd:
                   - |
                     set -eu
-                    if [ -f /run/ubuntu-demo-root-password ] || [ -f /run/ubuntu-demo-admin-password ]; then
-                      (
-                        trap 'rm -f /run/ubuntu-demo-root-password /run/ubuntu-demo-admin-password' EXIT
-                        set_password() {
-                          account=$1
-                          password_file=$2
-                          if [ ! -f "$password_file" ]; then
-                            return 0
-                          fi
-                          if [ ! -s "$password_file" ] || [ "$(wc -l < "$password_file")" -ne 0 ]; then
-                            printf 'Invalid bootstrap password for %s\n' "$account" >&2
-                            return 1
-                          fi
-                          password=$(cat "$password_file")
-                          printf '%s:%s\n' "$account" "$password" | chpasswd
-                        }
-                        set_password root /run/ubuntu-demo-root-password
-                        set_password "${variable.user}" /run/ubuntu-demo-admin-password
-                      )
-                    fi
                     if [ "${input.install-webserver}" = "true" ]; then
                       export DEBIAN_FRONTEND=noninteractive
                       apt-get update
@@ -290,35 +269,50 @@ resources:
 
 outputs:
   __deploymentOverview:
-    value: |-
+    value: >-
       ## Ubuntu - Demo
+
 
       **VM count** ${input.vm-count}
 
+
       **Primary hostname** ${variable.hostname}
+
 
       **vDefend demo role** ${input.security-role}
 
+
       **Primary internal address** ${resource.linux_vm[0].object.status.network.primaryIP4}
+
 
       [Open primary VM console](#/machines/remote-console/${env.projectName}/${input.namespace-name}/vm-${variable.hostname})
 
-      %{if input.install-webserver == true}
-      **Demo web page** [Open shared demo URL](http://${resource.loadbalancer[*].object.status.loadBalancer.ingress[0].ip[0]}/)
-      %{endif}
 
-      %{if input.expose-ssh == true}
-      ### External SSH
+      ${input.install-webserver
+      ? (resource.loadbalancer[0].object.status != null &&
+      resource.loadbalancer[0].object.status.loadBalancer != null &&
+      resource.loadbalancer[0].object.status.loadBalancer.ingress != null &&
+      length(resource.loadbalancer[0].object.status.loadBalancer.ingress) > 0
+      ? '**Demo web page** [Open shared demo URL](http://' +
+      not_null([resource.loadbalancer[0].object.status.loadBalancer.ingress[0].ip,
+      resource.loadbalancer[0].object.status.loadBalancer.ingress[0].hostname]) + '/)'
+      : '**Demo web address** Pending')
+      : ''}
 
-      | VM | Address | TCP port |
-      | --- | --- | --- |
-      {{#each resource.ssh_loadbalancer}}
-      | {{object.metadata.labels.demo-hostname}} | {{#if object.status.loadBalancer.ingress}}{{#each object.status.loadBalancer.ingress}}{{#if ip}}{{ip}}{{else}}{{hostname}}{{/if}} {{/each}}{{else}}Pending{{/if}} | 22 |
-      {{/each}}
 
-      **SSH user** ${variable.user}
-      %{else}
-      %{if input.ssh-public-key != ""}
-      **Primary VM SSH** ${variable.user}@${resource.linux_vm[0].object.status.network.primaryIP4}
-      %{endif}
-      %{endif}
+      ${input.expose-ssh
+      ? format('### External SSH%n%n| VM | Address | TCP port |%n| --- | --- | --- |%n%s',
+      join(map_by(resource.ssh_loadbalancer[*].object, service =>
+      format('| %s | %s | 22 |', service.metadata.labels['demo-hostname'],
+      service.status != null && service.status.loadBalancer != null &&
+      service.status.loadBalancer.ingress != null && length(service.status.loadBalancer.ingress) > 0
+      ? not_null([service.status.loadBalancer.ingress[0].ip, service.status.loadBalancer.ingress[0].hostname, 'Pending'])
+      : 'Pending')), format('%n')))
+      : ''}
+
+
+      ${variable.has-demo-password-hash
+      ? (input.expose-ssh
+      ? '**Connect to a VM** `ssh ' + variable.user + '@VM_ADDRESS`'
+      : '**Connect to the primary VM** `ssh ' + variable.user + '@' + resource.linux_vm[0].object.status.network.primaryIP4 + '`')
+      : (input.expose-ssh ? 'Set Demo Account Password Hash when requesting a VM to use password SSH.' : '')}
