@@ -1,5 +1,4 @@
 formatVersion: 1
-
 inputs:
   namespace-name:
     type: string
@@ -10,14 +9,12 @@ inputs:
     type: string
     title: Cluster Name
     description: Leave blank to generate a name. Use lowercase letters, digits and hyphens.
-    default: ''
-    pattern: '^(|[a-z]([a-z0-9-]{0,61}[a-z0-9])?)$'
   control-plane-vm-class:
     type: string
     title: Control Plane VM Class
     description: Select a VM class for the control plane from the chosen namespace.
     $data: /data/virtualmachineclasses?namespace={{namespace-name}}
-    default: best-effort-medium
+    default: best-effort-small
   worker-vm-class:
     type: string
     title: Worker VM Class
@@ -40,7 +37,7 @@ inputs:
       - title: 3 nodes (HA)
         const: '3'
   worker-replicas:
-    type: integer
+    type: number
     title: Worker Replicas
     description: Number of worker nodes in the default pool.
     default: 1
@@ -72,25 +69,18 @@ inputs:
     type: string
     title: Node Admin Password Hash
     description: Optional SHA-512 crypt hash for vksadmin. Leave blank to use the standard VKS node account.
-    default: ''
     encrypted: true
     writeOnly: true
-    pattern: '^(|\$6\$(rounds=[1-9][0-9]*\$)?[./0-9A-Za-z]{1,16}\$[./0-9A-Za-z]{86})$'
-
 resources:
   CCI_Supervisor_Namespace_1:
     type: CCI.Supervisor.Namespace
-    metadata:
-      layoutPosition: [-1, 0]
     properties:
       name: ${input.namespace-name}
       existing: true
   node_password:
     type: CCI.Supervisor.Resource
-    metadata:
-      layoutPosition: [0, -1]
     properties:
-      count: "${input.node-password-hash != null && input.node-password-hash != '' ? 1 : 0}"
+      count: '${input.node-password-hash != null && input.node-password-hash != '''' ? 1 : 0}'
       context: ${resource.CCI_Supervisor_Namespace_1.id}
       manifest:
         apiVersion: v1
@@ -104,19 +94,17 @@ resources:
     type: CCI.Supervisor.Resource
     dependsOn:
       - node_password
-    metadata:
-      layoutPosition: [0, 0]
     properties:
       context: ${resource.CCI_Supervisor_Namespace_1.id}
-      wait:
-        conditions:
-          - type: ControlPlaneReady
-            status: 'True'
+#      wait:
+#        conditions:
+#          - type: ControlPlaneReady
+#            status: 'True'
       manifest:
-        apiVersion: cluster.x-k8s.io/v1beta1
+        apiVersion: cluster.x-k8s.io/v1beta2
         kind: Cluster
         metadata:
-          name: "${input.cluster-name != null && input.cluster-name != '' ? input.cluster-name : 'vks-demo-' + env.shortDeploymentId}"
+          name: '${input.cluster-name != null && input.cluster-name != '''' ? input.cluster-name : ''vks-demo-'' + env.shortDeploymentId}'
           labels:
             app.kubernetes.io/part-of: vks-demo
         spec:
@@ -129,8 +117,9 @@ resources:
                 - ${input.service-cidr}
             serviceDomain: cluster.local
           topology:
-            class: ${input.cluster-class}
-            classNamespace: vmware-system-vks-public
+            classRef:
+              name: ${input.cluster-class}
+              namespace: vmware-system-vks-public
             version: ${input.kubernetes-release}
             variables:
               - name: vmClass
@@ -138,12 +127,9 @@ resources:
               - name: storageClass
                 value: ${input.storage-class}
               - name: osConfiguration
-                value: >-
-                  ${input.node-password-hash != null && input.node-password-hash != ''
-                  ? {"user": {"user": "vksadmin", "passwordSecret": {"name": "vks-node-password-" + env.deploymentId, "key": "password"}}}
-                  : {}}
+                value: '${input.node-password-hash != null && input.node-password-hash != '''' ? {"user": {"user": "vksadmin", "passwordSecret": {"name": "vks-node-password-" + env.deploymentId, "key": "password"}}} : {}}'
             controlPlane:
-              replicas: "${input.control-plane-replicas == '3' ? 3 : 1}"
+              replicas: '${input.control-plane-replicas == ''3'' ? 3 : 1}'
             workers:
               machineDeployments:
                 - class: node-pool
