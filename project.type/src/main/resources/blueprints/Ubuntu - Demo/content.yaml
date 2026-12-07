@@ -184,6 +184,7 @@ resources:
             ? [merge(variable.root-user, {'plain_text_passwd': input.root-password})] : [])}))}
   linux_vm:
     type: CCI.Supervisor.Resource
+    allocatePerInstance: true
     dependsOn:
       - cloud_config_secret
     metadata:
@@ -243,6 +244,7 @@ resources:
               targetPort: 80
   ssh_loadbalancer:
     type: CCI.Supervisor.Resource
+    allocatePerInstance: true
     metadata:
       layoutPosition: [1, 1]
     properties:
