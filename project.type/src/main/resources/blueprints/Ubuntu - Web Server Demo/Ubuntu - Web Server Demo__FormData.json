@@ -118,11 +118,25 @@
             ]
           },
           {
-            "id": "section_security-role",
+            "id": "section_client-label",
             "fields": [
               {
-                "id": "security-role",
-                "display": "dropDown",
+                "id": "client-label",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_private-web",
+            "fields": [
+              {
+                "id": "private-web",
+                "display": "checkbox",
                 "state": {
                   "visible": true,
                   "read-only": false
@@ -164,20 +178,6 @@
             "fields": [
               {
                 "id": "expose-ssh",
-                "display": "checkbox",
-                "state": {
-                  "visible": true,
-                  "read-only": false
-                },
-                "signpostPosition": "right-middle"
-              }
-            ]
-          },
-          {
-            "id": "section_install-webserver",
-            "fields": [
-              {
-                "id": "install-webserver",
                 "display": "checkbox",
                 "state": {
                   "visible": true,
@@ -389,31 +389,6 @@
         }
       ]
     },
-    "security-role": {
-      "label": "vDefend Demo Role",
-      "description": "Set the standard vDefend demo-role label for every VM.",
-      "signpost": "Set the standard vDefend demo-role label for every VM.",
-      "type": {
-        "dataType": "string",
-        "isMultiple": false
-      },
-      "default": "unclassified",
-      "valueList": [
-        {
-          "value": "unclassified",
-          "label": "Unclassified"
-        },
-        {
-          "value": "web",
-          "label": "Web Server"
-        },
-        {
-          "value": "client",
-          "label": "Client"
-        }
-      ],
-      "constraints": {}
-    },
     "root-password": {
       "label": "Root Password",
       "description": "Optional password for root console login or su.",
@@ -451,17 +426,6 @@
       "default": false,
       "constraints": {}
     },
-    "install-webserver": {
-      "label": "Install Demo Web Server",
-      "description": "Install Nginx on every VM and publish one shared external web address on TCP port 80.",
-      "signpost": "Install Nginx on every VM and publish one shared external web address on TCP port 80.",
-      "type": {
-        "dataType": "boolean",
-        "isMultiple": false
-      },
-      "default": false,
-      "constraints": {}
-    },
     "install-logs": {
       "label": "Install Aria Operations for Logs Agent",
       "description": "Install the agent from the configured Aria Operations for Logs server over HTTPS.",
@@ -472,6 +436,26 @@
       },
       "default": false,
       "constraints": {}
+    },
+    "client-label": {
+      "label": "Client Label",
+      "description": "Protected demo-access label value. A value is required for private web access.",
+      "signpost": "Protected demo-access label value. A value is required for private web access.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "demo-client"
+    },
+    "private-web": {
+      "label": "Private Web Access",
+      "description": "Restrict the public web VIP to clients with the matching protected label.",
+      "signpost": "Restrict the public web VIP to clients with the matching protected label.",
+      "type": {
+        "dataType": "boolean",
+        "isMultiple": false
+      },
+      "default": false
     }
   },
   "options": {

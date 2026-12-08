@@ -1,0 +1,210 @@
+# Local defaults from the osconfig export. Adjust these for the target Supervisor.
+formatVersion: 2
+
+variables:
+  hostname-prefix: "client"
+  user: "tsadmin"
+  domain: "sdemo.lan"
+  timezone: "Europe/Stockholm"
+  nameservers: ["10.0.37.42","10.0.229.110"]
+  searchdomains: ["ssdemo.lan","tsdc.local"]
+  generated-hostname: ${to_lower(variable.hostname-prefix + '-' + env.shortDeploymentId)}
+  hostname: "${input.custom-hostname != '' ? input.custom-hostname : variable.generated-hostname}"
+  has-root-password: "${input.root-password != null && input.root-password != ''}"
+  has-demo-password: "${input.demo-password != null && input.demo-password != ''}"
+  bootstrap-secret-name: demo-bootstrap-${env.deploymentId}
+  demo-user:
+    name: ${variable.user}
+    shell: /bin/bash
+    lock_passwd: "${!variable.has-demo-password}"
+    sudo: 'ALL=(ALL) NOPASSWD:ALL'
+  root-user:
+    name: root
+    lock_passwd: false
+  cloud-config:
+    timezone: ${variable.timezone}
+    ssh_pwauth: "${variable.has-demo-password}"
+    write_files:
+      - path: /etc/ssh/sshd_config.d/00-ubuntu-demo.conf
+        owner: root:root
+        permissions: '0644'
+        content: |
+          PermitRootLogin no
+          PubkeyAuthentication no
+
+inputs:
+  namespace-name:
+    type: string
+    title: Namespace
+    description: Select the existing Supervisor namespace for the VM.
+    $data: /data/namespaces?projectId={{project}}
+  custom-hostname:
+    type: string
+    title: Base Hostname
+    description: Leave blank to generate a name. Additional VMs get a numbered suffix.
+    default: ''
+    pattern: '^(|[a-z0-9]([a-z0-9-]{0,55}[a-z0-9])?)$'
+  vm-count:
+    type: integer
+    title: VM Count
+    description: Number of identical Ubuntu VMs to deploy. Each VM gets its own hostname.
+    default: 1
+    minimum: 1
+    maximum: 99
+  vm-class:
+    type: string
+    title: Virtual Machine Size
+    description: Select the VM class available in the namespace.
+    $data: /data/virtualmachineclasses?namespace={{namespace-name}}
+    default: best-effort-xsmall
+  storage-class:
+    type: string
+    title: Storage Class
+    description: Select the storage class for the VM disk.
+    $data: /data/storageclasses?namespace={{namespace-name}}
+  network-access-mode:
+    type: string
+    title: Network Access Mode
+    description: Filter the networks available in the selected namespace.
+    oneOf:
+      - title: All
+        const: All
+      - title: Private (within the VPC)
+        const: Private
+      - title: Private (Transit Gateway)
+        const: PrivateTGW
+      - title: Public
+        const: Public
+    default: All
+  vm-network:
+    type: string
+    title: Virtual Machine Network
+    description: Select an available subnet or subnet set, or use the namespace default network.
+    $dynamicEnum: /data/vro-actions/se.ts.supervisor/getVpcNetworkOptions?namespaceName={{namespace-name}}&accessMode={{network-access-mode}}
+    default: default
+  vm-image:
+    type: string
+    title: Virtual Machine Image
+    description: Select a Virtual Machine Image
+    oneOf:
+      - title: Ubuntu 26.04 LTS (server-cloudimg)
+        const: vmi-09f38ab31fefe3443
+      - title: Ubuntu 24.04 LTS (server-cloudimg)
+        const: vmi-6d368a9f00fc7ec0b
+      - title: Ubuntu 22.04 LTS (server-cloudimg)
+        const: vmi-35f5183a23568223f
+    default: vmi-09f38ab31fefe3443
+  client-label:
+    type: string
+    title: Client Label
+    description: Optional protected demo-access label value. Leave blank for a client without web access.
+    default: ''
+    pattern: '^(|[A-Za-z0-9]([A-Za-z0-9_.-]{0,61}[A-Za-z0-9])?)$'
+  root-password:
+    type: string
+    title: Root Password
+    description: Optional password for root console login or su.
+    default: ''
+    encrypted: true
+    writeOnly: true
+    pattern: '^[^\x00\r\n]*$'
+  demo-password:
+    type: string
+    title: Demo Account Password
+    description: Optional password for the demo account. Set it to sign in through the VM console.
+    default: ''
+    encrypted: true
+    writeOnly: true
+    pattern: '^[^\x00\r\n]*$'
+
+resources:
+  namespace:
+    type: CCI.Supervisor.Namespace
+    metadata:
+      layoutPosition: [-1, 0]
+    properties:
+      name: ${input.namespace-name}
+      existing: true
+  cloud_config_secret:
+    type: CCI.Supervisor.Resource
+    metadata:
+      layoutPosition: [0, -1]
+    properties:
+      context: ${resource.namespace.id}
+      manifest:
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: ${variable.bootstrap-secret-name}
+        type: Opaque
+        stringData:
+          # JSON is valid cloud-config YAML and safely quotes the password inputs.
+          user-data: >-
+            #cloud-config
+
+            ${to_json(merge(variable.cloud-config,
+            {'users': [merge(variable.demo-user,
+            variable.has-demo-password ? {'plain_text_passwd': input.demo-password} : {})]
+            + (variable.has-root-password
+            ? [merge(variable.root-user, {'plain_text_passwd': input.root-password})] : [])}))}
+  linux_vm:
+    type: CCI.Supervisor.Resource
+    allocatePerInstance: true
+    dependsOn:
+      - cloud_config_secret
+    metadata:
+      layoutPosition: [0, 0]
+    properties:
+      count: ${input.vm-count}
+      context: ${resource.namespace.id}
+      wait:
+        conditions:
+          - type: VirtualMachineCreated
+            status: 'True'
+      manifest:
+        apiVersion: vmoperator.vmware.com/v1alpha4
+        kind: VirtualMachine
+        metadata:
+          name: "vm-${count.index == 0 ? variable.hostname : variable.hostname + '-' + (count.index + 1)}"
+          labels: >-
+            ${input.client-label == null || input.client-label == '' ? {} :
+            {'vcf.vdefend.security.protected/demo-access': input.client-label}}
+        spec:
+          className: ${input.vm-class}
+          imageName: ${input.vm-image}
+          powerState: PoweredOn
+          storageClass: ${input.storage-class}
+          network: >-
+            ${merge({'hostName': count.index == 0 ? variable.hostname : variable.hostname + '-' + (count.index + 1),
+            'domainName': variable.domain, 'nameservers': variable.nameservers, 'searchDomains': variable.searchdomains},
+            (input.vm-network == null || input.vm-network == '' || input.vm-network == 'default') ? {} :
+            {'interfaces': [{'name': 'eth0', 'network': {'apiVersion': 'crd.nsx.vmware.com/v1alpha1',
+            'kind': split(input.vm-network, '/')[0], 'name': split(input.vm-network, '/')[1]}}]})}
+          bootstrap:
+            cloudInit:
+              rawCloudConfig:
+                name: ${variable.bootstrap-secret-name}
+                key: user-data
+
+outputs:
+  __deploymentOverview:
+    value: >-
+      ## Ubuntu - Client Demo
+
+
+      **VM count** ${input.vm-count} · **Primary hostname** `${variable.hostname}`
+
+
+      **Client label** ${input.client-label == null || input.client-label == '' ? 'Unlabelled' : input.client-label}
+
+      [Open primary VM console](#/machines/remote-console/${env.projectName}/${input.namespace-name}/vm-${variable.hostname})
+
+
+      ${join(map_by(filter_by(resource.linux_vm[*].object == null ? [] : resource.linux_vm[*].object, vm =>
+      vm != null && vm.metadata != null && vm.metadata.name == 'vm-' + variable.hostname), vm =>
+      vm.status != null && vm.status.network != null && vm.status.network.primaryIP4 != null && vm.status.network.primaryIP4 != ''
+      ? '**Primary internal address** `' + vm.status.network.primaryIP4 + '`' +
+      (variable.has-demo-password
+      ? format('%n**Internal SSH** `ssh %s@%s`', variable.user, vm.status.network.primaryIP4)
+      : '')
+      : '**Primary internal address** Pending'), format('%n'))}

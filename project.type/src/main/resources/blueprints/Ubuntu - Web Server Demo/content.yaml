@@ -2,7 +2,7 @@
 formatVersion: 2
 
 variables:
-  hostname-prefix: "myvm"
+  hostname-prefix: "web"
   user: "tsadmin"
   domain: "sdemo.lan"
   timezone: "Europe/Stockholm"
@@ -11,6 +11,7 @@ variables:
   operations-for-logs: "vcf-operations-logs.tsdc.local"
   generated-hostname: ${to_lower(variable.hostname-prefix + '-' + env.shortDeploymentId)}
   hostname: "${input.custom-hostname != '' ? input.custom-hostname : variable.generated-hostname}"
+  web-service-name: vm-lb-${variable.hostname}
   has-root-password: "${input.root-password != null && input.root-password != ''}"
   has-demo-password: "${input.demo-password != null && input.demo-password != ''}"
   bootstrap-secret-name: demo-bootstrap-${env.deploymentId}
@@ -35,30 +36,12 @@ variables:
     runcmd:
       - |
         set -eu
-        if [ "${input.install-webserver}" = "true" ]; then
-          export DEBIAN_FRONTEND=noninteractive
-          apt-get update
-          apt-get install -y --no-install-recommends nginx
-          printf '<!doctype html>\n<html lang="en"><meta charset="utf-8"><title>Ubuntu Demo</title><h1>%s</h1></html>\n' \
-            "$(hostname --short)" > /var/www/html/index.html
-          systemctl enable --now nginx
-          if [ "${input.security-role}" = "web" ]; then
-            cat > /etc/nginx/conf.d/ubuntu-demo-health.conf <<'NGINX'
-        server {
-          listen 8081;
-          location = /healthz {
-            default_type text/plain;
-            return 200 "ok\n";
-          }
-          location / {
-            return 404;
-          }
-        }
-        NGINX
-            nginx -t
-            systemctl reload nginx
-          fi
-        fi
+        export DEBIAN_FRONTEND=noninteractive
+        apt-get update
+        apt-get install -y --no-install-recommends nginx
+        printf '<!doctype html>\n<html lang="en"><meta charset="utf-8"><title>Ubuntu Demo</title><h1>%s</h1></html>\n' \
+          "$(hostname --short)" > /var/www/html/index.html
+        systemctl enable --now nginx
         if [ "${input.install-logs}" = "true" ]; then
           agent_package=$(mktemp /tmp/liagent.XXXXXX.deb)
           trap 'rm -f "$agent_package"' EXIT
@@ -128,18 +111,17 @@ inputs:
       - title: Ubuntu 22.04 LTS (server-cloudimg)
         const: vmi-35f5183a23568223f
     default: vmi-09f38ab31fefe3443
-  security-role:
+  client-label:
     type: string
-    title: vDefend Demo Role
-    description: Set the standard vDefend demo-role label for every VM.
-    oneOf:
-      - title: Unclassified
-        const: unclassified
-      - title: Web Server
-        const: web
-      - title: Client
-        const: client
-    default: unclassified
+    title: Client Label
+    description: Protected demo-access label value. A value is required for private web access.
+    default: demo-client
+    pattern: '^(|[A-Za-z0-9]([A-Za-z0-9_.-]{0,61}[A-Za-z0-9])?)$'
+  private-web:
+    type: boolean
+    title: Private Web Access
+    description: Restrict the public web VIP to clients with the matching protected label.
+    default: false
   root-password:
     type: string
     title: Root Password
@@ -160,11 +142,6 @@ inputs:
     type: boolean
     title: Expose SSH per VM
     description: Assign a separate external SSH address on TCP port 22 to each VM. Set Demo Account Password to sign in.
-    default: false
-  install-webserver:
-    type: boolean
-    title: Install Demo Web Server
-    description: Install Nginx on every VM and publish one shared external web address on TCP port 80.
     default: false
   install-logs:
     type: boolean
@@ -207,6 +184,7 @@ resources:
     allocatePerInstance: true
     dependsOn:
       - cloud_config_secret
+      - web_access_policy
     metadata:
       layoutPosition: [0, 0]
     properties:
@@ -224,7 +202,6 @@ resources:
           labels:
             demo-deployment: ${env.deploymentId}
             demo-replica: "vm-${count.index}"
-            vcf.vdefend.security/demo-role: "${input.security-role}"
         spec:
           className: ${input.vm-class}
           imageName: ${input.vm-image}
@@ -246,14 +223,16 @@ resources:
     metadata:
       layoutPosition: [1, 0]
     properties:
-      count: "${input.install-webserver ? 1 : 0}"
+      count: 1
       context: ${resource.namespace.id}
       manifest:
         apiVersion: vmoperator.vmware.com/v1alpha3
         kind: VirtualMachineService
         metadata:
-          name: vm-lb-${variable.hostname}
+          name: ${variable.web-service-name}
           namespace: ${input.namespace-name}
+          labels:
+            demo-deployment: ${env.deploymentId}
         spec:
           selector:
             demo-deployment: ${env.deploymentId}
@@ -263,9 +242,24 @@ resources:
               port: 80
               protocol: TCP
               targetPort: 80
+  web_access_policy:
+    type: Custom.UbuntuDemoWebAccess
+    dependsOn:
+      - loadbalancer
+    metadata:
+      layoutPosition: [0, 1]
+    properties:
+      count: "${input.private-web ? 1 : 0}"
+      deploymentId: ${env.deploymentId}
+      projectName: ${env.projectName}
+      namespaceName: ${input.namespace-name}
+      serviceName: ${variable.web-service-name}
+      clientLabel: ${input.client-label}
   ssh_loadbalancer:
     type: CCI.Supervisor.Resource
     allocatePerInstance: true
+    dependsOn:
+      - linux_vm
     metadata:
       layoutPosition: [1, 1]
     properties:
@@ -293,10 +287,10 @@ resources:
 outputs:
   __deploymentOverview:
     value: >-
-      ## Ubuntu - Demo
+      ## Ubuntu - Web Server Demo
 
 
-      **VM count** ${input.vm-count} · **Primary hostname** `${variable.hostname}` · **vDefend role** `${input.security-role}`
+      **VM count** ${input.vm-count} · **Primary hostname** `${variable.hostname}`
 
 
       [Open primary VM console](#/machines/remote-console/${env.projectName}/${input.namespace-name}/vm-${variable.hostname})
@@ -312,8 +306,9 @@ outputs:
       : '**Primary internal address** Pending'), format('%n'))}
 
 
-      ${input.install-webserver
-      ? '**Web** ' + (resource.loadbalancer[*].object != null && length(resource.loadbalancer[*].object) > 0
+      **Web access** ${input.private-web ? 'Private · ' + input.client-label : 'Public'}
+
+      ${'**Web** ' + (resource.loadbalancer[*].object != null && length(resource.loadbalancer[*].object) > 0
       ? join(map_by(resource.loadbalancer[*].object, service =>
       service != null && service.status != null && service.status.loadBalancer != null &&
       service.status.loadBalancer.ingress != null && length(service.status.loadBalancer.ingress) > 0
@@ -322,8 +317,7 @@ outputs:
       ? format('[http://%s/](http://%s/)', address.ip, address.ip)
       : (address != null && address.hostname != null && address.hostname != ''
       ? format('[http://%s/](http://%s/)', address.hostname, address.hostname) : 'Pending')), ', ')
-      : 'Pending'), ', ') : 'Pending')
-      : ''}
+      : 'Pending'), ', ') : 'Pending')}
 
 
       ${input.expose-ssh

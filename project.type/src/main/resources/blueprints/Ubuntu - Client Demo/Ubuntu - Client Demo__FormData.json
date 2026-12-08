@@ -1,0 +1,390 @@
+{
+  "layout": {
+    "pages": [
+      {
+        "id": "page_general",
+        "title": "General",
+        "sections": [
+          {
+            "id": "section_namespace-name",
+            "fields": [
+              {
+                "id": "namespace-name",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_custom-hostname",
+            "fields": [
+              {
+                "id": "custom-hostname",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_vm-count",
+            "fields": [
+              {
+                "id": "vm-count",
+                "display": "decimalField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_vm-class",
+            "fields": [
+              {
+                "id": "vm-class",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_storage-class",
+            "fields": [
+              {
+                "id": "storage-class",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_network-access-mode",
+            "fields": [
+              {
+                "id": "network-access-mode",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_vm-network",
+            "fields": [
+              {
+                "id": "vm-network",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_vm-image",
+            "fields": [
+              {
+                "id": "vm-image",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_client-label",
+            "fields": [
+              {
+                "id": "client-label",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_root-password",
+            "fields": [
+              {
+                "id": "root-password",
+                "display": "passwordField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_demo-password",
+            "fields": [
+              {
+                "id": "demo-password",
+                "display": "passwordField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schema": {
+    "namespace-name": {
+      "label": "Namespace",
+      "description": "<h4>Namespace</h4> <p>Provide existing namespace name which is used as deployment target</p>\n",
+      "signpost": "<h4>Namespace</h4> <p>Provide existing namespace name which is used as deployment target</p>\n",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "valueList": {
+        "id": "/data/namespaces",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "projectId": "project"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "custom-hostname": {
+      "label": "Base Hostname",
+      "description": "Leave blank to generate a name. Additional VMs get a numbered suffix.",
+      "signpost": "Leave blank to generate a name. Additional VMs get a numbered suffix.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "constraints": {}
+    },
+    "vm-count": {
+      "label": "VM Count",
+      "description": "Number of identical Ubuntu VMs to deploy. Each VM gets its own hostname.",
+      "signpost": "Number of identical Ubuntu VMs to deploy. Each VM gets its own hostname.",
+      "type": {
+        "dataType": "decimal",
+        "isMultiple": false
+      },
+      "default": 1,
+      "constraints": {
+        "min-value": 1,
+        "max-value": 99
+      }
+    },
+    "vm-class": {
+      "label": "Virtual Machine Size",
+      "description": "Select the VM class available in the namespace.",
+      "signpost": "Select the VM class available in the namespace.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "best-effort-xsmall",
+      "valueList": {
+        "id": "/data/virtualmachineclasses",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "namespace": "namespace-name"
+          }
+        ],
+        "isPageable": false
+      }
+    },
+    "storage-class": {
+      "label": "Storage Class",
+      "description": "<h4>Storage Class</h4> <p>Select the storage class for the virtual machine disks</p>\n",
+      "signpost": "<h4>Storage Class</h4> <p>Select the storage class for the virtual machine disks</p>\n",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "valueList": {
+        "id": "/data/storageclasses",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "namespace": "namespace-name"
+          }
+        ],
+        "isPageable": false
+      },
+      "constraints": {
+        "required": true
+      }
+    },
+    "network-access-mode": {
+      "label": "Network Access Mode",
+      "description": "Filter the networks available in the selected namespace.",
+      "signpost": "Filter the networks available in the selected namespace.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "All",
+      "valueList": [
+        {
+          "value": "All",
+          "label": "All"
+        },
+        {
+          "value": "Private",
+          "label": "Private (within the VPC)"
+        },
+        {
+          "value": "PrivateTGW",
+          "label": "Private (Transit Gateway)"
+        },
+        {
+          "value": "Public",
+          "label": "Public"
+        }
+      ]
+    },
+    "vm-network": {
+      "label": "Virtual Machine Network",
+      "description": "Select an available subnet or subnet set, or use the namespace default network.",
+      "signpost": "Select an available subnet or subnet set, or use the namespace default network.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "default",
+      "valueList": {
+        "id": "/data/vro-actions/se.ts.supervisor/getVpcNetworkOptions",
+        "type": "dynamic",
+        "parameters": [
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "namespaceName": "namespace-name"
+          },
+          {
+            "$type": {
+              "dataType": "string",
+              "isMultiple": false
+            },
+            "accessMode": "network-access-mode"
+          }
+        ],
+        "isPageable": false
+      }
+    },
+    "vm-image": {
+      "label": "Virtual Machine Image",
+      "description": "Select a Virtual Machine Image",
+      "signpost": "Select a Virtual Machine Image",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "vmi-09f38ab31fefe3443",
+      "valueList": [
+        {
+          "value": "vmi-09f38ab31fefe3443",
+          "label": "Ubuntu 26.04 LTS (server-cloudimg)"
+        },
+        {
+          "value": "vmi-6d368a9f00fc7ec0b",
+          "label": "Ubuntu 24.04 LTS (server-cloudimg)"
+        },
+        {
+          "value": "vmi-35f5183a23568223f",
+          "label": "Ubuntu 22.04 LTS (server-cloudimg)"
+        }
+      ]
+    },
+    "root-password": {
+      "label": "Root Password",
+      "description": "Optional password for root console login or su.",
+      "signpost": "Optional password for root console login or su.",
+      "type": {
+        "dataType": "secureString",
+        "isMultiple": false
+      },
+      "constraints": {
+        "required": false
+      },
+      "default": ""
+    },
+    "demo-password": {
+      "label": "Demo Account Password",
+      "description": "Optional password for the demo account. Set it to sign in through the VM console.",
+      "signpost": "Optional password for the demo account. Set it to sign in through the VM console.",
+      "type": {
+        "dataType": "secureString",
+        "isMultiple": false
+      },
+      "constraints": {
+        "required": false
+      },
+      "default": ""
+    },
+    "client-label": {
+      "label": "Client Label",
+      "description": "Optional protected demo-access label value. Leave blank for a client without web access.",
+      "signpost": "Optional protected demo-access label value. Leave blank for a client without web access.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": ""
+    }
+  },
+  "options": {
+    "externalValidations": []
+  }
+}

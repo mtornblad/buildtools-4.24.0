@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow xmlns="http://vmware.com/vco/workflow" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://vmware.com/vco/workflow http://vmware.com/vco/workflow/Workflow-v4.xsd" root-name="item1" object-name="workflow:name=generic" id="aca0f8d3-9b86-40ed-928f-a0c89d9919d9" version="0.0.1" api-version="6.0.0" allowed-operations="vef" editor-version="2.0" restartMode="1" resumeFromFailedMode="0">
+  <display-name>Delete Ubuntu Demo Web Access</display-name>
+  <position y="50.0" x="100.0"/>
+  <input>
+    <param name="deploymentId" type="string"/>
+  </input>
+  <workflow-item name="item0" type="end" end-mode="0">
+    <in-binding/>
+    <position y="50.0" x="340.0"/>
+  </workflow-item>
+  <workflow-item name="item1" out-name="item0" type="task">
+    <display-name>Delete web access</display-name>
+    <script encoded="false"><![CDATA[System.getModule("se.ts.nsx").manageWebAccess("delete", deploymentId, null, null, null, null);]]></script>
+    <in-binding>
+      <bind name="deploymentId" type="string" export-name="deploymentId"/>
+    </in-binding>
+    <out-binding/>
+    <position y="50.0" x="180.0"/>
+  </workflow-item>
+  <presentation/>
+</workflow>

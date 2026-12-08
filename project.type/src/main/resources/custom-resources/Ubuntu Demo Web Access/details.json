@@ -1,0 +1,120 @@
+{
+  "id": "28898545-8acc-4cf1-a527-c29fc1d752e6",
+  "displayName": "Ubuntu Demo Web Access",
+  "description": "Per-deployment NSX policy and dynamic approved-client group for the public Ubuntu demo VIP.",
+  "resourceType": "Custom.UbuntuDemoWebAccess",
+  "status": "RELEASED",
+  "orgId": "5597b5bb-8391-4764-8273-d4db365d26fd",
+  "schemaType": "VRO_USER_DEFINED",
+  "mainActions": {
+    "create": {
+      "id": "b4f1b605-bf5f-4868-a5f5-9daa06b1ee43",
+      "name": "Create Ubuntu Demo Web Access",
+      "type": "vro.workflow",
+      "inputParameters": [
+        {
+          "type": "string",
+          "name": "deploymentId",
+          "description": "Deployment ID"
+        },
+        {
+          "type": "string",
+          "name": "projectName",
+          "description": "VCFA project name"
+        },
+        {
+          "type": "string",
+          "name": "namespaceName",
+          "description": "Supervisor namespace"
+        },
+        {
+          "type": "string",
+          "name": "serviceName",
+          "description": "Web VirtualMachineService name"
+        },
+        {
+          "type": "string",
+          "name": "clientLabel",
+          "description": "Protected demo-access label value"
+        }
+      ],
+      "endpointLink": "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c",
+      "outputParameters": [
+        {
+          "type": "string",
+          "name": "webVip"
+        }
+      ]
+    },
+    "read": {
+      "id": "c2ac4c16-fad7-4942-ad70-14f8a21cfe8d",
+      "name": "Read Ubuntu Demo Web Access",
+      "type": "vro.workflow",
+      "inputParameters": [
+        {
+          "type": "string",
+          "name": "deploymentId",
+          "description": "Deployment ID"
+        }
+      ],
+      "endpointLink": "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c",
+      "outputParameters": [
+        {
+          "type": "string",
+          "name": "webVip"
+        }
+      ]
+    },
+    "delete": {
+      "id": "aca0f8d3-9b86-40ed-928f-a0c89d9919d9",
+      "name": "Delete Ubuntu Demo Web Access",
+      "type": "vro.workflow",
+      "inputParameters": [
+        {
+          "type": "string",
+          "name": "deploymentId",
+          "description": "Deployment ID"
+        }
+      ],
+      "endpointLink": "/resources/endpoints/46489ceb-1ccf-435e-8d3b-a675f20f5a8c"
+    }
+  },
+  "properties": {
+    "type": "object",
+    "properties": {
+      "deploymentId": {
+        "type": "string",
+        "title": "Deployment ID"
+      },
+      "projectName": {
+        "type": "string",
+        "title": "VCFA project name"
+      },
+      "namespaceName": {
+        "type": "string",
+        "title": "Supervisor namespace"
+      },
+      "serviceName": {
+        "type": "string",
+        "title": "Web VirtualMachineService name"
+      },
+      "clientLabel": {
+        "type": "string",
+        "title": "Protected demo-access label value"
+      },
+      "webVip": {
+        "type": "string",
+        "title": "Web VIP",
+        "computed": true
+      }
+    },
+    "required": [
+      "deploymentId",
+      "projectName",
+      "namespaceName",
+      "serviceName",
+      "clientLabel"
+    ]
+  },
+  "name": "Custom.UbuntuDemoWebAccess"
+}

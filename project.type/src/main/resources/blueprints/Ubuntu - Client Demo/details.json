@@ -1,0 +1,6 @@
+{
+  "id": "839dd5c9-2f6b-4152-981a-f2a1074094f4",
+  "name": "Ubuntu - Client Demo",
+  "description": "Ubuntu LTS test clients on the selected Supervisor network with an optional protected demo access label.",
+  "requestScopeOrg": true
+}
