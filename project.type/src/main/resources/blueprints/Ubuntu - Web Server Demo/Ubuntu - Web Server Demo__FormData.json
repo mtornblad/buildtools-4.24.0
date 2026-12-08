@@ -3,7 +3,7 @@
     "pages": [
       {
         "id": "page_general",
-        "title": "General",
+        "title": "Server och resurser",
         "sections": [
           {
             "id": "section_namespace-name",
@@ -88,12 +88,18 @@
                 "signpostPosition": "right-middle"
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "page_access",
+        "title": "Inloggning och loggar",
+        "sections": [
           {
-            "id": "section_root-password",
+            "id": "section_demo-password",
             "fields": [
               {
-                "id": "root-password",
+                "id": "demo-password",
                 "display": "passwordField",
                 "state": {
                   "visible": true,
@@ -104,10 +110,10 @@
             ]
           },
           {
-            "id": "section_demo-password",
+            "id": "section_root-password",
             "fields": [
               {
-                "id": "demo-password",
+                "id": "root-password",
                 "display": "passwordField",
                 "state": {
                   "visible": true,
@@ -151,9 +157,9 @@
   },
   "schema": {
     "namespace-name": {
-      "label": "Namespace",
-      "description": "<h4>Namespace</h4> <p>Provide existing namespace name which is used as deployment target</p>\n",
-      "signpost": "<h4>Namespace</h4> <p>Provide existing namespace name which is used as deployment target</p>\n",
+      "label": "Supervisor-namespace",
+      "description": "Välj var maskinerna ska köras. Valet styr vilka VM-klasser och lagringsklasser som visas. Webbservrarna ansluts till namespacets standardnät.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Välj var maskinerna ska köras. Valet styr vilka VM-klasser och lagringsklasser som visas. Webbservrarna ansluts till namespacets standardnät.</p>",
       "type": {
         "dataType": "string",
         "isMultiple": false
@@ -177,9 +183,9 @@
       }
     },
     "custom-hostname": {
-      "label": "Base Hostname",
-      "description": "Leave blank to generate a name. Additional VMs get a numbered suffix.",
-      "signpost": "Leave blank to generate a name. Additional VMs get a numbered suffix.",
+      "label": "Värdnamn",
+      "description": "Ange till exempel webbdemo. Använd små bokstäver, siffror och bindestreck. Lämna tomt för ett automatiskt namn. Flera servrar får namn som webbdemo, webbdemo-2 och webbdemo-3.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Ange till exempel webbdemo. Använd små bokstäver, siffror och bindestreck. Lämna tomt för ett automatiskt namn. Flera servrar får namn som webbdemo, webbdemo-2 och webbdemo-3.</p>",
       "type": {
         "dataType": "string",
         "isMultiple": false
@@ -187,9 +193,9 @@
       "constraints": {}
     },
     "vm-count": {
-      "label": "VM Count",
-      "description": "Number of identical Ubuntu VMs to deploy. Each VM gets its own hostname.",
-      "signpost": "Number of identical Ubuntu VMs to deploy. Each VM gets its own hostname.",
+      "label": "Antal webbservrar",
+      "description": "Välj mellan 1 och 99 servrar. Alla installeras med Nginx och nås via en gemensam Avi-adress. Sidan visar vilken server som svarade.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Välj mellan 1 och 99 servrar. Alla installeras med Nginx och nås via en gemensam Avi-adress. Sidan visar vilken server som svarade.</p>",
       "type": {
         "dataType": "decimal",
         "isMultiple": false
@@ -201,9 +207,9 @@
       }
     },
     "vm-class": {
-      "label": "Virtual Machine Size",
-      "description": "Select the VM class available in the namespace.",
-      "signpost": "Select the VM class available in the namespace.",
+      "label": "Maskinstorlek",
+      "description": "Välj en VM-klass i namespacet. Klassen styr hur mycket processor och minne varje maskin får.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Välj en VM-klass i namespacet. Klassen styr hur mycket processor och minne varje maskin får.</p>",
       "type": {
         "dataType": "string",
         "isMultiple": false
@@ -225,9 +231,9 @@
       }
     },
     "storage-class": {
-      "label": "Storage Class",
-      "description": "<h4>Storage Class</h4> <p>Select the storage class for the virtual machine disks</p>\n",
-      "signpost": "<h4>Storage Class</h4> <p>Select the storage class for the virtual machine disks</p>\n",
+      "label": "Lagringsklass",
+      "description": "Välj vilken lagringsklass som ska användas för maskinernas systemdiskar. Listan visar de klasser som är tillgängliga i namespacet.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Välj vilken lagringsklass som ska användas för maskinernas systemdiskar. Listan visar de klasser som är tillgängliga i namespacet.</p>",
       "type": {
         "dataType": "string",
         "isMultiple": false
@@ -251,9 +257,9 @@
       }
     },
     "vm-image": {
-      "label": "Virtual Machine Image",
-      "description": "Select a Virtual Machine Image",
-      "signpost": "Select a Virtual Machine Image",
+      "label": "Ubuntu-version",
+      "description": "Välj vilken Ubuntu LTS-version som ska installeras. Alla maskiner i beställningen använder samma version.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Välj vilken Ubuntu LTS-version som ska installeras. Alla maskiner i beställningen använder samma version.</p>",
       "type": {
         "dataType": "string",
         "isMultiple": false
@@ -262,22 +268,22 @@
       "valueList": [
         {
           "value": "vmi-09f38ab31fefe3443",
-          "label": "Ubuntu 26.04 LTS (server-cloudimg)"
+          "label": "Ubuntu 26.04 LTS"
         },
         {
           "value": "vmi-6d368a9f00fc7ec0b",
-          "label": "Ubuntu 24.04 LTS (server-cloudimg)"
+          "label": "Ubuntu 24.04 LTS"
         },
         {
           "value": "vmi-35f5183a23568223f",
-          "label": "Ubuntu 22.04 LTS (server-cloudimg)"
+          "label": "Ubuntu 22.04 LTS"
         }
       ]
     },
     "root-password": {
-      "label": "Root Password",
-      "description": "Optional password for root console login or su.",
-      "signpost": "Optional password for root console login or su.",
+      "label": "Lösenord för root",
+      "description": "Valfritt. Ange ett lösenord om du behöver använda root i VM-konsolen eller byta till root med su.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Valfritt. Ange ett lösenord om du behöver använda root i VM-konsolen eller byta till root med su.</p>",
       "type": {
         "dataType": "secureString",
         "isMultiple": false
@@ -288,9 +294,9 @@
       "default": ""
     },
     "demo-password": {
-      "label": "Demo Account Password",
-      "description": "Optional SSH and console password for the demo admin account. Leave blank to keep password SSH disabled.",
-      "signpost": "Optional SSH and console password for the demo admin account. Leave blank to keep password SSH disabled.",
+      "label": "Lösenord för tsadmin",
+      "description": "Ange ett lösenord för att logga in som tsadmin via VM-konsolen eller SSH. Lämna tomt för att behålla kontot låst och lösenordsinloggning via SSH avstängd.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Ange ett lösenord för att logga in som tsadmin via VM-konsolen eller SSH. Lämna tomt för att behålla kontot låst och lösenordsinloggning via SSH avstängd.</p>",
       "type": {
         "dataType": "secureString",
         "isMultiple": false
@@ -301,9 +307,9 @@
       "default": ""
     },
     "expose-ssh": {
-      "label": "Expose SSH per VM",
-      "description": "Assign a separate external SSH address on TCP port 22 to each VM. Set Demo Account Password to sign in.",
-      "signpost": "Assign a separate external SSH address on TCP port 22 to each VM. Set Demo Account Password to sign in.",
+      "label": "Extern SSH per server",
+      "description": "Aktivera om du behöver nå varje server via en egen extern adress på TCP 22. Ange också ett lösenord för tsadmin. Adresser och anslutningskommandon visas i deploymentöversikten. Befintliga brandväggsregler styr åtkomsten.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Aktivera om du behöver nå varje server via en egen extern adress på TCP 22. Ange också ett lösenord för tsadmin. Adresser och anslutningskommandon visas i deploymentöversikten. Befintliga brandväggsregler styr åtkomsten.</p>",
       "type": {
         "dataType": "boolean",
         "isMultiple": false
@@ -312,9 +318,9 @@
       "constraints": {}
     },
     "install-logs": {
-      "label": "Install Aria Operations for Logs Agent",
-      "description": "Install the agent from the configured Aria Operations for Logs server over HTTPS.",
-      "signpost": "Install the agent from the configured Aria Operations for Logs server over HTTPS.",
+      "label": "Skicka loggar till Operations for Logs",
+      "description": "Aktivera för att installera agenten på varje webbserver. Maskinerna behöver kunna nå den förkonfigurerade loggservern.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Aktivera för att installera agenten på varje webbserver. Maskinerna behöver kunna nå den förkonfigurerade loggservern.</p>",
       "type": {
         "dataType": "boolean",
         "isMultiple": false

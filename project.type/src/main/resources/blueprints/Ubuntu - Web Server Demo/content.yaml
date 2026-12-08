@@ -39,8 +39,67 @@ variables:
         export DEBIAN_FRONTEND=noninteractive
         apt-get update
         apt-get install -y --no-install-recommends nginx
-        printf '<!doctype html>\n<html lang="en"><meta charset="utf-8"><title>Ubuntu Demo</title><h1>%s</h1></html>\n' \
-          "$(hostname --short)" > /var/www/html/index.html
+        cat > /var/www/html/index.html <<EOF
+        <!doctype html>
+        <html lang="sv">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Ubuntu-webbserver</title>
+            <style>
+              :root {
+                color-scheme: light dark;
+                --background: #eef4f3;
+                --surface: #ffffff;
+                --text: #142a33;
+                --muted: #435c66;
+                --accent: #006b63;
+              }
+              @media (prefers-color-scheme: dark) {
+                :root {
+                  --background: #10191d;
+                  --surface: #19272c;
+                  --text: #edf7f6;
+                  --muted: #a9c1c5;
+                  --accent: #78dfd0;
+                }
+              }
+              * { box-sizing: border-box; }
+              body {
+                min-height: 100vh;
+                margin: 0;
+                padding: 1.25rem;
+                display: grid;
+                place-items: center;
+                background: var(--background);
+                color: var(--text);
+                font: 1rem/1.6 system-ui, sans-serif;
+              }
+              main {
+                width: min(100%, 40rem);
+                padding: clamp(1.5rem, 5vw, 3rem);
+                background: var(--surface);
+                border-block-start: 0.3rem solid var(--accent);
+                border-radius: 0.5rem;
+              }
+              p { max-width: 46ch; margin: 0; color: var(--muted); }
+              .hostname-label { color: var(--accent); font-weight: 650; }
+              h1 {
+                margin: 0.4rem 0 1rem;
+                font: 700 clamp(1.65rem, 5vw, 2.8rem)/1.15 system-ui, sans-serif;
+                overflow-wrap: anywhere;
+              }
+            </style>
+          </head>
+          <body>
+            <main>
+              <p class="hostname-label">Webbservern som svarade</p>
+              <h1>$(hostname --short)</h1>
+              <p>Om du har beställt flera webbservrar delar de samma webbadress. Värdnamnet visar vilken server som hanterade just det här anropet.</p>
+            </main>
+          </body>
+        </html>
+        EOF
         systemctl enable --now nginx
         if [ "${input.install-logs}" = "true" ]; then
           agent_package=$(mktemp /tmp/liagent.XXXXXX.deb)
@@ -52,70 +111,70 @@ variables:
 inputs:
   namespace-name:
     type: string
-    title: Namespace
-    description: Select the existing Supervisor namespace for the VM.
+    title: Supervisor-namespace
+    description: Välj var maskinerna ska köras. Valet styr vilka VM-klasser och lagringsklasser som visas. Webbservrarna ansluts till namespacets standardnät.
     $data: /data/namespaces?projectId={{project}}
   custom-hostname:
     type: string
-    title: Base Hostname
-    description: Leave blank to generate a name. Additional VMs get a numbered suffix.
+    title: Värdnamn
+    description: Ange till exempel webbdemo. Använd små bokstäver, siffror och bindestreck. Lämna tomt för ett automatiskt namn. Flera servrar får namn som webbdemo, webbdemo-2 och webbdemo-3.
     default: ''
     pattern: '^(|[a-z0-9]([a-z0-9-]{0,55}[a-z0-9])?)$'
   vm-count:
     type: integer
-    title: VM Count
-    description: Number of identical Ubuntu VMs to deploy. Each VM gets its own hostname.
+    title: Antal webbservrar
+    description: Välj mellan 1 och 99 servrar. Alla installeras med Nginx och nås via en gemensam Avi-adress. Sidan visar vilken server som svarade.
     default: 1
     minimum: 1
     maximum: 99
   vm-class:
     type: string
-    title: Virtual Machine Size
-    description: Select the VM class available in the namespace.
+    title: Maskinstorlek
+    description: Välj en VM-klass i namespacet. Klassen styr hur mycket processor och minne varje maskin får.
     $data: /data/virtualmachineclasses?namespace={{namespace-name}}
     default: best-effort-xsmall
   storage-class:
     type: string
-    title: Storage Class
-    description: Select the storage class for the VM disk.
+    title: Lagringsklass
+    description: Välj vilken lagringsklass som ska användas för maskinernas systemdiskar. Listan visar de klasser som är tillgängliga i namespacet.
     $data: /data/storageclasses?namespace={{namespace-name}}
   vm-image:
     type: string
-    title: Virtual Machine Image
-    description: Select a Virtual Machine Image
+    title: Ubuntu-version
+    description: Välj vilken Ubuntu LTS-version som ska installeras. Alla maskiner i beställningen använder samma version.
     oneOf:
-      - title: Ubuntu 26.04 LTS (server-cloudimg)
+      - title: Ubuntu 26.04 LTS
         const: vmi-09f38ab31fefe3443
-      - title: Ubuntu 24.04 LTS (server-cloudimg)
+      - title: Ubuntu 24.04 LTS
         const: vmi-6d368a9f00fc7ec0b
-      - title: Ubuntu 22.04 LTS (server-cloudimg)
+      - title: Ubuntu 22.04 LTS
         const: vmi-35f5183a23568223f
     default: vmi-09f38ab31fefe3443
   root-password:
     type: string
-    title: Root Password
-    description: Optional password for root console login or su.
+    title: Lösenord för root
+    description: Valfritt. Ange ett lösenord om du behöver använda root i VM-konsolen eller byta till root med su.
     default: ''
     encrypted: true
     writeOnly: true
     pattern: '^[^\x00\r\n]*$'
   demo-password:
     type: string
-    title: Demo Account Password
-    description: Optional SSH and console password for the demo admin account. Leave blank to keep password SSH disabled.
+    title: Lösenord för tsadmin
+    description: Ange ett lösenord för att logga in som tsadmin via VM-konsolen eller SSH. Lämna tomt för att behålla kontot låst och lösenordsinloggning via SSH avstängd.
     default: ''
     encrypted: true
     writeOnly: true
     pattern: '^[^\x00\r\n]*$'
   expose-ssh:
     type: boolean
-    title: Expose SSH per VM
-    description: Assign a separate external SSH address on TCP port 22 to each VM. Set Demo Account Password to sign in.
+    title: Extern SSH per server
+    description: Aktivera om du behöver nå varje server via en egen extern adress på TCP 22. Ange också ett lösenord för tsadmin. Adresser och anslutningskommandon visas i deploymentöversikten. Befintliga brandväggsregler styr åtkomsten.
     default: false
   install-logs:
     type: boolean
-    title: Install Aria Operations for Logs Agent
-    description: Install the agent from the configured Aria Operations for Logs server over HTTPS.
+    title: Skicka loggar till Operations for Logs
+    description: Aktivera för att installera agenten på varje webbserver. Maskinerna behöver kunna nå den förkonfigurerade loggservern.
     default: false
 
 resources:
@@ -241,26 +300,28 @@ resources:
 outputs:
   __deploymentOverview:
     value: >-
-      ## Ubuntu - Web Server Demo
+      ## Ubuntu-webbservrar
+
+      Öppna den gemensamma webbadressen nedan. Sidan visar värdnamnet på den server som svarar. Åtkomsten styrs av befintliga NSX-regler.
 
 
-      **VM count** ${input.vm-count} · **Primary hostname** `${variable.hostname}`
+      **Antal maskiner** ${input.vm-count} · **Första maskinens namn** `${variable.hostname}`
 
 
-      [Open primary VM console](#/machines/remote-console/${env.projectName}/${input.namespace-name}/vm-${variable.hostname})
+      [Öppna konsolen för den första maskinen](#/machines/remote-console/${env.projectName}/${input.namespace-name}/vm-${variable.hostname})
 
 
       ${join(map_by(filter_by(resource.linux_vm[*].object == null ? [] : resource.linux_vm[*].object, vm =>
       vm != null && vm.metadata != null && vm.metadata.name == 'vm-' + variable.hostname), vm =>
       vm.status != null && vm.status.network != null && vm.status.network.primaryIP4 != null && vm.status.network.primaryIP4 != ''
-      ? '**Primary internal address** `' + vm.status.network.primaryIP4 + '`' +
+      ? '**Intern adress** `' + vm.status.network.primaryIP4 + '`' +
       (variable.has-demo-password && !input.expose-ssh
-      ? format('%n**Internal SSH** `ssh %s@%s`', variable.user, vm.status.network.primaryIP4)
+      ? format('%n**SSH via internt nät** `ssh %s@%s`', variable.user, vm.status.network.primaryIP4)
       : '')
-      : '**Primary internal address** Pending'), format('%n'))}
+      : '**Intern adress** Väntar på adress'), format('%n'))}
 
 
-      ${'**Web** ' + (resource.loadbalancer[*].object != null && length(resource.loadbalancer[*].object) > 0
+      ${'**Gemensam webbadress** ' + (resource.loadbalancer[*].object != null && length(resource.loadbalancer[*].object) > 0
       ? join(map_by(resource.loadbalancer[*].object, service =>
       service != null && service.status != null && service.status.loadBalancer != null &&
       service.status.loadBalancer.ingress != null && length(service.status.loadBalancer.ingress) > 0
@@ -268,12 +329,12 @@ outputs:
       address != null && address.ip != null && address.ip != ''
       ? format('[http://%s/](http://%s/)', address.ip, address.ip)
       : (address != null && address.hostname != null && address.hostname != ''
-      ? format('[http://%s/](http://%s/)', address.hostname, address.hostname) : 'Pending')), ', ')
-      : 'Pending'), ', ') : 'Pending')}
+      ? format('[http://%s/](http://%s/)', address.hostname, address.hostname) : 'Väntar på adress')), ', ')
+      : 'Väntar på adress'), ', ') : 'Väntar på adress')}
 
 
       ${input.expose-ssh
-      ? format('### External SSH (TCP 22)%n%n| VM | Address | Connect |%n| --- | --- | --- |%n%s',
+      ? format('### Extern SSH per server (TCP 22)%n%n| Maskin | Adress | Anslut |%n| --- | --- | --- |%n%s',
       join(map_by(map_by(filter_by(
       resource.ssh_loadbalancer[*].object == null ? [] : resource.ssh_loadbalancer[*].object, service =>
       service != null && service.metadata != null && service.metadata.labels != null &&
@@ -284,7 +345,7 @@ outputs:
       address != null && address.ip != null && address.ip != '' ? address.ip
       : (address != null && address.hostname != null ? address.hostname : '')), address => address != '')
       : []}), vm =>
-      format('| `%s` | %s | %s |', vm.hostname, length(vm.addresses) > 0 ? join(vm.addresses, ', ') : 'Pending',
+      format('| `%s` | %s | %s |', vm.hostname, length(vm.addresses) > 0 ? join(vm.addresses, ', ') : 'Väntar på adress',
       variable.has-demo-password && length(vm.addresses) > 0
       ? join(map_by(vm.addresses, address => format('`ssh %s@%s`', variable.user, address)), ' / ')
       : '—')), format('%n')))
@@ -292,4 +353,4 @@ outputs:
 
 
       ${input.expose-ssh && !variable.has-demo-password
-      ? 'Set Demo Account Password when requesting a VM to use password SSH.' : ''}
+      ? 'Ange ett lösenord för tsadmin i beställningen för att kunna logga in via SSH.' : ''}

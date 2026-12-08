@@ -1,18 +1,18 @@
 # Ubuntu-demo med Avi och vDefend
 
-**Ubuntu - Web Server Demo** installerar Nginx och visar serverns datornamn via en gemensam, publik Avi-VIP. Befintliga NSX-regler och grupper styr åtkomsten. **Ubuntu - Client Demo** skapar testklienter på det nät du väljer. Ange **Client Label** med det värde som den befintliga klientgruppen matchar.
+**Ubuntu - Web Server Demo** installerar Nginx och visar serverns datornamn via en gemensam, publik Avi-VIP. Befintliga NSX-regler och grupper styr åtkomsten. **Ubuntu - Client Demo** skapar testklienter på det nät du väljer. Ange **Skyddad klientetikett** med det värde som den befintliga klientgruppen matchar.
 
 ## Nätval
 
-**Ubuntu - Web Server Demo** använder standardnätet för det **Namespace** du väljer. I **Ubuntu - Client Demo** väljer du även **Network Access Mode** och **Virtual Machine Network**. Listan visar Subnet och SubnetSet som Supervisor exponerar i namespacet. Välj **Namespace default network** för att använda klientnamespacets standardnät. Befintliga NSX-regler styr åtkomsten till den publika Avi-VIP:n.
+**Ubuntu - Web Server Demo** använder standardnätet för det **Supervisor-namespace** du väljer. I **Ubuntu - Client Demo** väljer du även **Filtrera nätverk** och **Klientens nätverk**. Listan visar Subnet och SubnetSet som Supervisor exponerar i namespacet. Välj **Namespace default network** för att använda klientnamespacets standardnät. Befintliga NSX-regler styr åtkomsten till den publika Avi-VIP:n.
 
 Dropdownen använder `se.ts.supervisor/getVpcNetworkOptions` och den befintliga per-user VCFA-anslutningen `/TS/hosts`, attributet `perUserVcfaHostSid`.
 
 ## Active Directory på Ubuntu-klienten
 
-Välj **Active Directory** i **Ubuntu - Client Demo**. Profilen **sdemo.lan** använder samma domän och DNS-servrar som Windows-mallen i repot, `10.0.37.42` och `10.0.229.110`. Klienten får DNS-suffixet `sdemo.lan` och vDefend-labeln `vcf.vdefend.security/ad-domain=sdemo.lan` när VM:n skapas. Använd labeln för den NSX-grupp som behöver nå domänkontrollanterna under joinen.
+Välj **Active Directory-domän** i **Ubuntu - Client Demo**. Profilen **sdemo.lan** använder samma domän och DNS-servrar som Windows-mallen i repot, `10.0.37.42` och `10.0.229.110`. Klienten får DNS-suffixet `sdemo.lan` och vDefend-labeln `vcf.vdefend.security/ad-domain=sdemo.lan` när VM:n skapas. Använd labeln för den NSX-grupp som behöver nå domänkontrollanterna under joinen.
 
-Ange **AD Join Account** och **AD Join Password** för ett konto med delegerad rätt att skapa datorobjekt. Lösenordet är maskerat i formuläret och levereras i VM:ns bootstrap-Secret via cloud-init. Bootstrapdata kan finnas kvar i Supervisor och i cloud-inits cache. Använd ett delegerat labbkonto för det flödet. **No domain join** använder klientens vanliga DNS-inställningar.
+Ange **Konto för domänanslutning** och **Lösenord för domänanslutning** för ett konto med delegerad rätt att skapa datorobjekt. Lösenordet är maskerat i formuläret och levereras i VM:ns bootstrap-Secret via cloud-init. Bootstrapdata kan finnas kvar i Supervisor och i cloud-inits cache. Använd ett delegerat labbkonto för det flödet. **Ingen domänanslutning** använder klientens vanliga DNS-inställningar.
 
 När VM:n startar installerar cloud-init realmd och SSSD och ansluter klienten till vald domän. Nätet behöver ge klienten åtkomst till profilens DNS, domänkontrollanterna och Ubuntus paketkälla. Verifiera med `sudo cloud-init status --long`, `realm list` och `sudo adcli testjoin`. Deploymentöversikten visar beställd domän och DNS. VM:ns status **Created** anger att VM:n har skapats. [Ubuntus guide för AD-anslutning](https://ubuntu.com/server/docs/how-to/sssd/with-active-directory/)
 

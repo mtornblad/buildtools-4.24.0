@@ -1,6 +1,6 @@
 {
   "id": "839dd5c9-2f6b-4152-981a-f2a1074094f4",
   "name": "Ubuntu - Client Demo",
-  "description": "Ubuntu LTS test clients with a selectable Supervisor network, optional Active Directory membership, and vDefend labels.",
+  "description": "Beställ Ubuntu-klienter för att testa nätverksåtkomst och inkoppling till Active Directory. Välj nätverk och ange vid behov en skyddad klientetikett för en befintlig NSX-grupp.",
   "requestScopeOrg": true
 }

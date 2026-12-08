@@ -1,6 +1,6 @@
 {
   "id": "458d3a39-5b1f-4890-863c-90241b96b294",
   "name": "Ubuntu - Web Server Demo",
-  "description": "Deploy Nginx hostname demo servers behind a shared Avi VIP.",
+  "description": "Beställ en eller flera Ubuntu-webbservrar med Nginx. Öppna den gemensamma Avi-adressen för att se vilken server som svarar. Du kan även välja extern SSH per server.",
   "requestScopeOrg": true
 }

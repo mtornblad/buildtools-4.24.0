@@ -110,106 +110,106 @@ variables:
 inputs:
   namespace-name:
     type: string
-    title: Namespace
-    description: Select the existing Supervisor namespace for the VM.
+    title: Supervisor-namespace
+    description: Välj var maskinerna ska köras. Valet styr vilka VM-klasser och lagringsklasser som visas.
     $data: /data/namespaces?projectId={{project}}
   custom-hostname:
     type: string
-    title: Base Hostname
-    description: Leave blank to generate a name. Additional VMs get a numbered suffix.
+    title: Värdnamn
+    description: Ange till exempel klientdemo. Använd små bokstäver, siffror och bindestreck. Lämna tomt för ett automatiskt namn. Flera klienter får namn som klientdemo, klientdemo-2 och klientdemo-3.
     default: ''
     pattern: '^(|[a-z0-9]([a-z0-9-]{0,55}[a-z0-9])?)$'
   vm-count:
     type: integer
-    title: VM Count
-    description: Number of identical Ubuntu VMs to deploy. Each VM gets its own hostname.
+    title: Antal klienter
+    description: Välj mellan 1 och 99 klienter med samma inställningar. Gör separata beställningar om du vill testa klienter på olika nät eller med olika klientetiketter.
     default: 1
     minimum: 1
     maximum: 99
   vm-class:
     type: string
-    title: Virtual Machine Size
-    description: Select the VM class available in the namespace.
+    title: Maskinstorlek
+    description: Välj en VM-klass i namespacet. Klassen styr hur mycket processor och minne varje maskin får.
     $data: /data/virtualmachineclasses?namespace={{namespace-name}}
     default: best-effort-xsmall
   storage-class:
     type: string
-    title: Storage Class
-    description: Select the storage class for the VM disk.
+    title: Lagringsklass
+    description: Välj vilken lagringsklass som ska användas för maskinernas systemdiskar. Listan visar de klasser som är tillgängliga i namespacet.
     $data: /data/storageclasses?namespace={{namespace-name}}
   network-access-mode:
     type: string
-    title: Network Access Mode
-    description: Filter the networks available in the selected namespace.
+    title: Filtrera nätverk
+    description: Välj vilka nätverk som ska visas i listan nedan. Välj Alla nätverk om du är osäker på vilken typ du behöver.
     oneOf:
-      - title: All
+      - title: Alla nätverk
         const: All
-      - title: Private (within the VPC)
+      - title: Privat inom VPC
         const: Private
-      - title: Private (Transit Gateway)
+      - title: Privat via Transit Gateway
         const: PrivateTGW
-      - title: Public
+      - title: Publikt nätverk
         const: Public
     default: All
   vm-network:
     type: string
-    title: Virtual Machine Network
-    description: Select an available subnet or subnet set, or use the namespace default network.
+    title: Klientens nätverk
+    description: Välj ett Subnet eller SubnetSet i namespacet. Välj Namespace default network för att använda standardnätet. Kontrollera att nätet ger klienten åtkomst till de tjänster du vill testa.
     $dynamicEnum: /data/vro-actions/se.ts.supervisor/getVpcNetworkOptions?namespaceName={{namespace-name}}&accessMode={{network-access-mode}}
     default: default
   vm-image:
     type: string
-    title: Virtual Machine Image
-    description: Select a Virtual Machine Image
+    title: Ubuntu-version
+    description: Välj vilken Ubuntu LTS-version som ska installeras. Alla maskiner i beställningen använder samma version.
     oneOf:
-      - title: Ubuntu 26.04 LTS (server-cloudimg)
+      - title: Ubuntu 26.04 LTS
         const: vmi-09f38ab31fefe3443
-      - title: Ubuntu 24.04 LTS (server-cloudimg)
+      - title: Ubuntu 24.04 LTS
         const: vmi-6d368a9f00fc7ec0b
-      - title: Ubuntu 22.04 LTS (server-cloudimg)
+      - title: Ubuntu 22.04 LTS
         const: vmi-35f5183a23568223f
     default: vmi-09f38ab31fefe3443
   client-label:
     type: string
-    title: Client Label
-    description: Optional protected demo-access label value. Leave blank for a client without web access.
+    title: Skyddad klientetikett
+    description: Valfritt. Ange det värde som den befintliga NSX-klientgruppen matchar, exempelvis demo-client. Lämna tomt för en omärkt testklient. Du behöver behörighet att använda skyddade etiketter.
     default: ''
     pattern: '^(|[A-Za-z0-9]([A-Za-z0-9_.-]{0,61}[A-Za-z0-9])?)$'
   ad-profile:
     type: string
-    title: Active Directory
-    description: Select the AD domain. The profile configures DNS and the vDefend AD domain label.
+    title: Active Directory-domän
+    description: Välj en domän om klienten ska anslutas till Active Directory. Domänvalet ställer in DNS-servrar, sökdomän och en vDefend-etikett. Välj Ingen domänanslutning för en fristående klient.
     oneOf:
-      - title: No domain join
+      - title: Ingen domänanslutning
         const: none
       - title: sdemo.lan
         const: sdemo-lan
     default: none
   ad-join-account:
     type: string
-    title: AD Join Account
-    description: Enter the delegated join account name or Kerberos principal when an AD domain is selected.
+    title: Konto för domänanslutning
+    description: Fyll i när en AD-domän är vald. Använd ett delegerat konto med rätt att skapa datorobjekt i domänen, till exempel joinuser@sdemo.lan.
     default: ''
   ad-join-password:
     type: string
-    title: AD Join Password
-    description: Enter the join account password when an AD domain is selected.
+    title: Lösenord för domänanslutning
+    description: Ange lösenordet för det delegerade kontot när en AD-domän är vald. Fältet är maskerat. Installationen använder lösenordet vid den första uppstarten.
     default: ''
     encrypted: true
     writeOnly: true
     pattern: '^[^\x00\r\n]*$'
   root-password:
     type: string
-    title: Root Password
-    description: Optional password for root console login or su.
+    title: Lösenord för root
+    description: Valfritt. Ange ett lösenord om du behöver använda root i VM-konsolen eller byta till root med su.
     default: ''
     encrypted: true
     writeOnly: true
     pattern: '^[^\x00\r\n]*$'
   demo-password:
     type: string
-    title: Demo Account Password
-    description: Optional password for the demo account. Set it to sign in through the VM console.
+    title: Lösenord för tsadmin
+    description: Valfritt. Ange ett lösenord för att logga in som tsadmin via VM-konsolen eller via SSH på den interna adressen. Lämna tomt för att behålla kontot låst.
     default: ''
     encrypted: true
     writeOnly: true
@@ -295,25 +295,27 @@ resources:
 outputs:
   __deploymentOverview:
     value: >-
-      ## Ubuntu - Client Demo
+      ## Ubuntu-klienter
+
+      Öppna VM-konsolen eller anslut via klientens interna adress. Om du valt en AD-domän slutförs domänanslutningen vid första uppstarten. I klienten kan du kontrollera den med `realm list`.
 
 
-      **VM count** ${input.vm-count} · **Primary hostname** `${variable.hostname}`
+      **Antal maskiner** ${input.vm-count} · **Första maskinens namn** `${variable.hostname}`
 
 
-      **Client label** ${input.client-label == null || input.client-label == '' ? 'Unlabelled' : input.client-label}
+      **Skyddad klientetikett** ${input.client-label == null || input.client-label == '' ? 'Ingen etikett' : input.client-label}
 
-      ${variable.join-ad ? '**Requested AD domain** `' + variable.ad-settings.domain +
+      ${variable.join-ad ? '**Vald AD-domän** `' + variable.ad-settings.domain +
       '` · **DNS** `' + join(variable.ad-settings.nameservers, ', ') + '`' : ''}
 
-      [Open primary VM console](#/machines/remote-console/${env.projectName}/${input.namespace-name}/vm-${variable.hostname})
+      [Öppna konsolen för den första maskinen](#/machines/remote-console/${env.projectName}/${input.namespace-name}/vm-${variable.hostname})
 
 
       ${join(map_by(filter_by(resource.linux_vm[*].object == null ? [] : resource.linux_vm[*].object, vm =>
       vm != null && vm.metadata != null && vm.metadata.name == 'vm-' + variable.hostname), vm =>
       vm.status != null && vm.status.network != null && vm.status.network.primaryIP4 != null && vm.status.network.primaryIP4 != ''
-      ? '**Primary internal address** `' + vm.status.network.primaryIP4 + '`' +
+      ? '**Intern adress** `' + vm.status.network.primaryIP4 + '`' +
       (variable.has-demo-password
-      ? format('%n**Internal SSH** `ssh %s@%s`', variable.user, vm.status.network.primaryIP4)
+      ? format('%n**SSH via internt nät** `ssh %s@%s`', variable.user, vm.status.network.primaryIP4)
       : '')
-      : '**Primary internal address** Pending'), format('%n'))}
+      : '**Intern adress** Väntar på adress'), format('%n'))}

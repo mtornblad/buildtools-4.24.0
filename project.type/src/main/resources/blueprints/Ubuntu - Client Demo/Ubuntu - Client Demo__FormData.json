@@ -3,7 +3,7 @@
     "pages": [
       {
         "id": "page_general",
-        "title": "General",
+        "title": "Klient och resurser",
         "sections": [
           {
             "id": "section_namespace-name",
@@ -76,6 +76,26 @@
             ]
           },
           {
+            "id": "section_vm-image",
+            "fields": [
+              {
+                "id": "vm-image",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "page_network",
+        "title": "Nätverk och åtkomst",
+        "sections": [
+          {
             "id": "section_network-access-mode",
             "fields": [
               {
@@ -104,20 +124,6 @@
             ]
           },
           {
-            "id": "section_vm-image",
-            "fields": [
-              {
-                "id": "vm-image",
-                "display": "dropDown",
-                "state": {
-                  "visible": true,
-                  "read-only": false
-                },
-                "signpostPosition": "right-middle"
-              }
-            ]
-          },
-          {
             "id": "section_client-label",
             "fields": [
               {
@@ -130,7 +136,13 @@
                 "signpostPosition": "right-middle"
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "page_domain",
+        "title": "Active Directory",
+        "sections": [
           {
             "id": "section_ad-profile",
             "fields": [
@@ -172,12 +184,18 @@
                 "signpostPosition": "right-middle"
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "page_access",
+        "title": "Inloggning",
+        "sections": [
           {
-            "id": "section_root-password",
+            "id": "section_demo-password",
             "fields": [
               {
-                "id": "root-password",
+                "id": "demo-password",
                 "display": "passwordField",
                 "state": {
                   "visible": true,
@@ -188,10 +206,10 @@
             ]
           },
           {
-            "id": "section_demo-password",
+            "id": "section_root-password",
             "fields": [
               {
-                "id": "demo-password",
+                "id": "root-password",
                 "display": "passwordField",
                 "state": {
                   "visible": true,
@@ -207,9 +225,9 @@
   },
   "schema": {
     "namespace-name": {
-      "label": "Namespace",
-      "description": "<h4>Namespace</h4> <p>Provide existing namespace name which is used as deployment target</p>\n",
-      "signpost": "<h4>Namespace</h4> <p>Provide existing namespace name which is used as deployment target</p>\n",
+      "label": "Supervisor-namespace",
+      "description": "Välj var maskinerna ska köras. Valet styr vilka VM-klasser och lagringsklasser som visas.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Välj var maskinerna ska köras. Valet styr vilka VM-klasser och lagringsklasser som visas.</p>",
       "type": {
         "dataType": "string",
         "isMultiple": false
@@ -233,9 +251,9 @@
       }
     },
     "custom-hostname": {
-      "label": "Base Hostname",
-      "description": "Leave blank to generate a name. Additional VMs get a numbered suffix.",
-      "signpost": "Leave blank to generate a name. Additional VMs get a numbered suffix.",
+      "label": "Värdnamn",
+      "description": "Ange till exempel klientdemo. Använd små bokstäver, siffror och bindestreck. Lämna tomt för ett automatiskt namn. Flera klienter får namn som klientdemo, klientdemo-2 och klientdemo-3.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Ange till exempel klientdemo. Använd små bokstäver, siffror och bindestreck. Lämna tomt för ett automatiskt namn. Flera klienter får namn som klientdemo, klientdemo-2 och klientdemo-3.</p>",
       "type": {
         "dataType": "string",
         "isMultiple": false
@@ -243,9 +261,9 @@
       "constraints": {}
     },
     "vm-count": {
-      "label": "VM Count",
-      "description": "Number of identical Ubuntu VMs to deploy. Each VM gets its own hostname.",
-      "signpost": "Number of identical Ubuntu VMs to deploy. Each VM gets its own hostname.",
+      "label": "Antal klienter",
+      "description": "Välj mellan 1 och 99 klienter med samma inställningar. Gör separata beställningar om du vill testa klienter på olika nät eller med olika klientetiketter.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Välj mellan 1 och 99 klienter med samma inställningar. Gör separata beställningar om du vill testa klienter på olika nät eller med olika klientetiketter.</p>",
       "type": {
         "dataType": "decimal",
         "isMultiple": false
@@ -257,9 +275,9 @@
       }
     },
     "vm-class": {
-      "label": "Virtual Machine Size",
-      "description": "Select the VM class available in the namespace.",
-      "signpost": "Select the VM class available in the namespace.",
+      "label": "Maskinstorlek",
+      "description": "Välj en VM-klass i namespacet. Klassen styr hur mycket processor och minne varje maskin får.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Välj en VM-klass i namespacet. Klassen styr hur mycket processor och minne varje maskin får.</p>",
       "type": {
         "dataType": "string",
         "isMultiple": false
@@ -281,9 +299,9 @@
       }
     },
     "storage-class": {
-      "label": "Storage Class",
-      "description": "<h4>Storage Class</h4> <p>Select the storage class for the virtual machine disks</p>\n",
-      "signpost": "<h4>Storage Class</h4> <p>Select the storage class for the virtual machine disks</p>\n",
+      "label": "Lagringsklass",
+      "description": "Välj vilken lagringsklass som ska användas för maskinernas systemdiskar. Listan visar de klasser som är tillgängliga i namespacet.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Välj vilken lagringsklass som ska användas för maskinernas systemdiskar. Listan visar de klasser som är tillgängliga i namespacet.</p>",
       "type": {
         "dataType": "string",
         "isMultiple": false
@@ -307,9 +325,9 @@
       }
     },
     "network-access-mode": {
-      "label": "Network Access Mode",
-      "description": "Filter the networks available in the selected namespace.",
-      "signpost": "Filter the networks available in the selected namespace.",
+      "label": "Filtrera nätverk",
+      "description": "Välj vilka nätverk som ska visas i listan nedan. Välj Alla nätverk om du är osäker på vilken typ du behöver.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Välj vilka nätverk som ska visas i listan nedan. Välj Alla nätverk om du är osäker på vilken typ du behöver.</p>",
       "type": {
         "dataType": "string",
         "isMultiple": false
@@ -318,26 +336,26 @@
       "valueList": [
         {
           "value": "All",
-          "label": "All"
+          "label": "Alla nätverk"
         },
         {
           "value": "Private",
-          "label": "Private (within the VPC)"
+          "label": "Privat inom VPC"
         },
         {
           "value": "PrivateTGW",
-          "label": "Private (Transit Gateway)"
+          "label": "Privat via Transit Gateway"
         },
         {
           "value": "Public",
-          "label": "Public"
+          "label": "Publikt nätverk"
         }
       ]
     },
     "vm-network": {
-      "label": "Virtual Machine Network",
-      "description": "Select an available subnet or subnet set, or use the namespace default network.",
-      "signpost": "Select an available subnet or subnet set, or use the namespace default network.",
+      "label": "Klientens nätverk",
+      "description": "Välj ett Subnet eller SubnetSet i namespacet. Välj Namespace default network för att använda standardnätet. Kontrollera att nätet ger klienten åtkomst till de tjänster du vill testa.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Välj ett Subnet eller SubnetSet i namespacet. Välj Namespace default network för att använda standardnätet. Kontrollera att nätet ger klienten åtkomst till de tjänster du vill testa.</p>",
       "type": {
         "dataType": "string",
         "isMultiple": false
@@ -366,9 +384,9 @@
       }
     },
     "vm-image": {
-      "label": "Virtual Machine Image",
-      "description": "Select a Virtual Machine Image",
-      "signpost": "Select a Virtual Machine Image",
+      "label": "Ubuntu-version",
+      "description": "Välj vilken Ubuntu LTS-version som ska installeras. Alla maskiner i beställningen använder samma version.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Välj vilken Ubuntu LTS-version som ska installeras. Alla maskiner i beställningen använder samma version.</p>",
       "type": {
         "dataType": "string",
         "isMultiple": false
@@ -377,22 +395,22 @@
       "valueList": [
         {
           "value": "vmi-09f38ab31fefe3443",
-          "label": "Ubuntu 26.04 LTS (server-cloudimg)"
+          "label": "Ubuntu 26.04 LTS"
         },
         {
           "value": "vmi-6d368a9f00fc7ec0b",
-          "label": "Ubuntu 24.04 LTS (server-cloudimg)"
+          "label": "Ubuntu 24.04 LTS"
         },
         {
           "value": "vmi-35f5183a23568223f",
-          "label": "Ubuntu 22.04 LTS (server-cloudimg)"
+          "label": "Ubuntu 22.04 LTS"
         }
       ]
     },
     "root-password": {
-      "label": "Root Password",
-      "description": "Optional password for root console login or su.",
-      "signpost": "Optional password for root console login or su.",
+      "label": "Lösenord för root",
+      "description": "Valfritt. Ange ett lösenord om du behöver använda root i VM-konsolen eller byta till root med su.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Valfritt. Ange ett lösenord om du behöver använda root i VM-konsolen eller byta till root med su.</p>",
       "type": {
         "dataType": "secureString",
         "isMultiple": false
@@ -403,9 +421,9 @@
       "default": ""
     },
     "demo-password": {
-      "label": "Demo Account Password",
-      "description": "Optional password for the demo account. Set it to sign in through the VM console.",
-      "signpost": "Optional password for the demo account. Set it to sign in through the VM console.",
+      "label": "Lösenord för tsadmin",
+      "description": "Valfritt. Ange ett lösenord för att logga in som tsadmin via VM-konsolen eller via SSH på den interna adressen. Lämna tomt för att behålla kontot låst.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Valfritt. Ange ett lösenord för att logga in som tsadmin via VM-konsolen eller via SSH på den interna adressen. Lämna tomt för att behålla kontot låst.</p>",
       "type": {
         "dataType": "secureString",
         "isMultiple": false
@@ -416,9 +434,9 @@
       "default": ""
     },
     "client-label": {
-      "label": "Client Label",
-      "description": "Optional protected demo-access label value. Leave blank for a client without web access.",
-      "signpost": "Optional protected demo-access label value. Leave blank for a client without web access.",
+      "label": "Skyddad klientetikett",
+      "description": "Valfritt. Ange det värde som den befintliga NSX-klientgruppen matchar, exempelvis demo-client. Lämna tomt för en omärkt testklient. Du behöver behörighet att använda skyddade etiketter.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Valfritt. Ange det värde som den befintliga NSX-klientgruppen matchar, exempelvis demo-client. Lämna tomt för en omärkt testklient. Du behöver behörighet att använda skyddade etiketter.</p>",
       "type": {
         "dataType": "string",
         "isMultiple": false
@@ -426,9 +444,9 @@
       "default": ""
     },
     "ad-profile": {
-      "label": "Active Directory",
-      "description": "Select the AD domain. The profile configures DNS and the vDefend AD domain label.",
-      "signpost": "Select the AD domain. The profile configures DNS and the vDefend AD domain label.",
+      "label": "Active Directory-domän",
+      "description": "Välj en domän om klienten ska anslutas till Active Directory. Domänvalet ställer in DNS-servrar, sökdomän och en vDefend-etikett. Välj Ingen domänanslutning för en fristående klient.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Välj en domän om klienten ska anslutas till Active Directory. Domänvalet ställer in DNS-servrar, sökdomän och en vDefend-etikett. Välj Ingen domänanslutning för en fristående klient.</p>",
       "type": {
         "dataType": "string",
         "isMultiple": false
@@ -440,7 +458,7 @@
       "valueList": [
         {
           "value": "none",
-          "label": "No domain join"
+          "label": "Ingen domänanslutning"
         },
         {
           "value": "sdemo-lan",
@@ -449,9 +467,9 @@
       ]
     },
     "ad-join-account": {
-      "label": "AD Join Account",
-      "description": "Enter the delegated join account name or Kerberos principal when an AD domain is selected.",
-      "signpost": "Enter the delegated join account name or Kerberos principal when an AD domain is selected.",
+      "label": "Konto för domänanslutning",
+      "description": "Fyll i när en AD-domän är vald. Använd ett delegerat konto med rätt att skapa datorobjekt i domänen, till exempel joinuser@sdemo.lan.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Fyll i när en AD-domän är vald. Använd ett delegerat konto med rätt att skapa datorobjekt i domänen, till exempel joinuser@sdemo.lan.</p>",
       "type": {
         "dataType": "string",
         "isMultiple": false
@@ -462,9 +480,9 @@
       }
     },
     "ad-join-password": {
-      "label": "AD Join Password",
-      "description": "Enter the join account password when an AD domain is selected.",
-      "signpost": "Enter the join account password when an AD domain is selected.",
+      "label": "Lösenord för domänanslutning",
+      "description": "Ange lösenordet för det delegerade kontot när en AD-domän är vald. Fältet är maskerat. Installationen använder lösenordet vid den första uppstarten.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Ange lösenordet för det delegerade kontot när en AD-domän är vald. Fältet är maskerat. Installationen använder lösenordet vid den första uppstarten.</p>",
       "type": {
         "dataType": "secureString",
         "isMultiple": false
