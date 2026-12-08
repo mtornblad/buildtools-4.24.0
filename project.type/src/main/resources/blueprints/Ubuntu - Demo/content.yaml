@@ -96,6 +96,26 @@ inputs:
     title: Storage Class
     description: Select the storage class for the VM disk.
     $data: /data/storageclasses?namespace={{namespace-name}}
+  network-access-mode:
+    type: string
+    title: Network Access Mode
+    description: Filter the networks available in the selected namespace.
+    oneOf:
+      - title: All
+        const: All
+      - title: Private (within the VPC)
+        const: Private
+      - title: Private (Transit Gateway)
+        const: PrivateTGW
+      - title: Public
+        const: Public
+    default: All
+  vm-network:
+    type: string
+    title: Virtual Machine Network
+    description: Select an available subnet or subnet set, or use the namespace default network.
+    $dynamicEnum: /data/vro-actions/se.ts.supervisor/getVpcNetworkOptions?namespaceName={{namespace-name}}&accessMode={{network-access-mode}}
+    default: default
   vm-image:
     type: string
     title: Virtual Machine Image
@@ -210,11 +230,12 @@ resources:
           imageName: ${input.vm-image}
           powerState: PoweredOn
           storageClass: ${input.storage-class}
-          network:
-            hostName: "${count.index == 0 ? variable.hostname : variable.hostname + '-' + (count.index + 1)}"
-            domainName: ${variable.domain}
-            nameservers: ${variable.nameservers}
-            searchDomains: ${variable.searchdomains}
+          network: >-
+            ${merge({'hostName': count.index == 0 ? variable.hostname : variable.hostname + '-' + (count.index + 1),
+            'domainName': variable.domain, 'nameservers': variable.nameservers, 'searchDomains': variable.searchdomains},
+            (input.vm-network == null || input.vm-network == '' || input.vm-network == 'default') ? {} :
+            {'interfaces': [{'name': 'eth0', 'network': {'apiVersion': 'crd.nsx.vmware.com/v1alpha1',
+            'kind': split(input.vm-network, '/')[0], 'name': split(input.vm-network, '/')[1]}}]})}
           bootstrap:
             cloudInit:
               rawCloudConfig:

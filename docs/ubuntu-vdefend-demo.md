@@ -12,6 +12,14 @@ Kör samma publika Avi-VIP i båda lägena. En DFW-regel på webb-VM:arna avgör
 
 Lägg VPC Web och VPC Clients i samma projekt i A så att du kan växla mellan **Isolated** och samma **Community** med VPC Connectivity Policies. Använd privata adresser när du visar routingisoleringen. Det publika VIP-testet mäter sedan webbåtkomst och kan ge ett annat resultat. Välj namespaceägda subnät om grupperna även använder namespace som villkor. [VPC Connectivity Policies](https://blogs.vmware.com/cloud-foundation/2026/05/15/vcf-networking-9-1-simpler-vpc-connectivity-control/) · [Gruppmedlemskap på delade subnät](https://knowledge.broadcom.com/external/article/448990/vm-connected-to-a-shared-subnet-is-missi.html)
 
+## Välj nätverk för Ubuntu
+
+Importera vRO-actionen `se.ts.supervisor/getVpcNetworkOptions` innan du synkar blueprinten och dess custom form. Actionen använder repots per-user VCFA-anslutning (`/TS/hosts`, attributet `perUserVcfaHostSid`). Användaren behöver kunna lista `Subnet` och `SubnetSet` i valt Supervisor-namespace via CCI.
+
+Välj först **Namespace**, sedan **Network Access Mode** och **Virtual Machine Network**. Listan visar de Subnet och SubnetSet som exponeras i det valda namespacet. Ett VPC-subnät som skapats på organisationsnivå behöver vara tillgängligt i namespacet för att visas och kunna användas. **Private (within the VPC)** och **Private (Transit Gateway)** filtrerar på separata accesslägen. **Namespace default network** låter Supervisor välja standardnätet.
+
+Andra CCI-blueprints kan använda samma action med `$dynamicEnum: /data/vro-actions/se.ts.supervisor/getVpcNetworkOptions?namespaceName={{namespace-name}}&accessMode={{network-access-mode}}`. Explicit val returneras som `Subnet/<name>` eller `SubnetSet/<name>` så att VM-manifestet kan ange både nätverkets typ och namn. Standardvalet returneras som `default`.
+
 ## Gruppmedlemskap och behörigheter
 
 Skapa regiongrupper i organisation A för DFW-reglerna. Verifiera medlemslistorna innan du använder grupperna i regler. Mallen sätter den vanliga rollen. Använd ett konto med behörighet för protected labels för att sätta de två skyddade etiketterna på VM-objekten.
