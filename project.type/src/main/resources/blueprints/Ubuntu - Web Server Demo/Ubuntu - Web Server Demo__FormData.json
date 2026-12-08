@@ -118,34 +118,6 @@
             ]
           },
           {
-            "id": "section_client-label",
-            "fields": [
-              {
-                "id": "client-label",
-                "display": "textField",
-                "state": {
-                  "visible": true,
-                  "read-only": false
-                },
-                "signpostPosition": "right-middle"
-              }
-            ]
-          },
-          {
-            "id": "section_private-web",
-            "fields": [
-              {
-                "id": "private-web",
-                "display": "checkbox",
-                "state": {
-                  "visible": true,
-                  "read-only": false
-                },
-                "signpostPosition": "right-middle"
-              }
-            ]
-          },
-          {
             "id": "section_root-password",
             "fields": [
               {
@@ -436,26 +408,6 @@
       },
       "default": false,
       "constraints": {}
-    },
-    "client-label": {
-      "label": "Client Label",
-      "description": "Protected demo-access label value. A value is required for private web access.",
-      "signpost": "Protected demo-access label value. A value is required for private web access.",
-      "type": {
-        "dataType": "string",
-        "isMultiple": false
-      },
-      "default": "demo-client"
-    },
-    "private-web": {
-      "label": "Private Web Access",
-      "description": "Restrict the public web VIP to clients with the matching protected label.",
-      "signpost": "Restrict the public web VIP to clients with the matching protected label.",
-      "type": {
-        "dataType": "boolean",
-        "isMultiple": false
-      },
-      "default": false
     }
   },
   "options": {

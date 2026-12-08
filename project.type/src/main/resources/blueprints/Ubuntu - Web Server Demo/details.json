@@ -1,6 +1,6 @@
 {
   "id": "458d3a39-5b1f-4890-863c-90241b96b294",
   "name": "Ubuntu - Web Server Demo",
-  "description": "Deploy Nginx hostname demo servers behind a shared Avi VIP, with optional private access for labelled clients.",
+  "description": "Deploy Nginx hostname demo servers behind a shared Avi VIP.",
   "requestScopeOrg": true
 }

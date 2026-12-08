@@ -111,17 +111,6 @@ inputs:
       - title: Ubuntu 22.04 LTS (server-cloudimg)
         const: vmi-35f5183a23568223f
     default: vmi-09f38ab31fefe3443
-  client-label:
-    type: string
-    title: Client Label
-    description: Protected demo-access label value. A value is required for private web access.
-    default: demo-client
-    pattern: '^(|[A-Za-z0-9]([A-Za-z0-9_.-]{0,61}[A-Za-z0-9])?)$'
-  private-web:
-    type: boolean
-    title: Private Web Access
-    description: Restrict the public web VIP to clients with the matching protected label.
-    default: false
   root-password:
     type: string
     title: Root Password
@@ -184,7 +173,6 @@ resources:
     allocatePerInstance: true
     dependsOn:
       - cloud_config_secret
-      - web_access_policy
     metadata:
       layoutPosition: [0, 0]
     properties:
@@ -242,19 +230,6 @@ resources:
               port: 80
               protocol: TCP
               targetPort: 80
-  web_access_policy:
-    type: Custom.UbuntuDemoWebAccess
-    dependsOn:
-      - loadbalancer
-    metadata:
-      layoutPosition: [0, 1]
-    properties:
-      count: "${input.private-web ? 1 : 0}"
-      deploymentId: ${env.deploymentId}
-      projectName: ${env.projectName}
-      namespaceName: ${input.namespace-name}
-      serviceName: ${variable.web-service-name}
-      clientLabel: ${input.client-label}
   ssh_loadbalancer:
     type: CCI.Supervisor.Resource
     allocatePerInstance: true
@@ -305,8 +280,6 @@ outputs:
       : '')
       : '**Primary internal address** Pending'), format('%n'))}
 
-
-      **Web access** ${input.private-web ? 'Private · ' + input.client-label : 'Public'}
 
       ${'**Web** ' + (resource.loadbalancer[*].object != null && length(resource.loadbalancer[*].object) > 0
       ? join(map_by(resource.loadbalancer[*].object, service =>
