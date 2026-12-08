@@ -4,7 +4,7 @@
 
 ## Nätval
 
-I båda mallarna väljer du **Namespace**, **Network Access Mode** och **Virtual Machine Network**. Listan visar Subnet och SubnetSet som Supervisor exponerar i namespacet. **Namespace default network** låter Supervisor välja standardnätet. Nätvalet för VM:n och åtkomsten till den publika Avi-VIP:n styrs oberoende av varandra.
+**Ubuntu - Web Server Demo** använder standardnätet för det **Namespace** du väljer. I **Ubuntu - Client Demo** väljer du även **Network Access Mode** och **Virtual Machine Network**. Listan visar Subnet och SubnetSet som Supervisor exponerar i namespacet. Välj **Namespace default network** för att använda klientnamespacets standardnät. Befintliga NSX-regler styr åtkomsten till den publika Avi-VIP:n.
 
 Dropdownen använder `se.ts.supervisor/getVpcNetworkOptions` och den befintliga per-user VCFA-anslutningen `/TS/hosts`, attributet `perUserVcfaHostSid`.
 

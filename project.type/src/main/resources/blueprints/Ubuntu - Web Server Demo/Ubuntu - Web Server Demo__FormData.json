@@ -76,34 +76,6 @@
             ]
           },
           {
-            "id": "section_network-access-mode",
-            "fields": [
-              {
-                "id": "network-access-mode",
-                "display": "dropDown",
-                "state": {
-                  "visible": true,
-                  "read-only": false
-                },
-                "signpostPosition": "right-middle"
-              }
-            ]
-          },
-          {
-            "id": "section_vm-network",
-            "fields": [
-              {
-                "id": "vm-network",
-                "display": "dropDown",
-                "state": {
-                  "visible": true,
-                  "read-only": false
-                },
-                "signpostPosition": "right-middle"
-              }
-            ]
-          },
-          {
             "id": "section_vm-image",
             "fields": [
               {
@@ -276,65 +248,6 @@
       },
       "constraints": {
         "required": true
-      }
-    },
-    "network-access-mode": {
-      "label": "Network Access Mode",
-      "description": "Filter the networks available in the selected namespace.",
-      "signpost": "Filter the networks available in the selected namespace.",
-      "type": {
-        "dataType": "string",
-        "isMultiple": false
-      },
-      "default": "All",
-      "valueList": [
-        {
-          "value": "All",
-          "label": "All"
-        },
-        {
-          "value": "Private",
-          "label": "Private (within the VPC)"
-        },
-        {
-          "value": "PrivateTGW",
-          "label": "Private (Transit Gateway)"
-        },
-        {
-          "value": "Public",
-          "label": "Public"
-        }
-      ]
-    },
-    "vm-network": {
-      "label": "Virtual Machine Network",
-      "description": "Select an available subnet or subnet set, or use the namespace default network.",
-      "signpost": "Select an available subnet or subnet set, or use the namespace default network.",
-      "type": {
-        "dataType": "string",
-        "isMultiple": false
-      },
-      "default": "default",
-      "valueList": {
-        "id": "/data/vro-actions/se.ts.supervisor/getVpcNetworkOptions",
-        "type": "dynamic",
-        "parameters": [
-          {
-            "$type": {
-              "dataType": "string",
-              "isMultiple": false
-            },
-            "namespaceName": "namespace-name"
-          },
-          {
-            "$type": {
-              "dataType": "string",
-              "isMultiple": false
-            },
-            "accessMode": "network-access-mode"
-          }
-        ],
-        "isPageable": false
       }
     },
     "vm-image": {
