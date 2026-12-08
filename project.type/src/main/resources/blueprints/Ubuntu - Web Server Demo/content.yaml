@@ -138,18 +138,6 @@ inputs:
     title: Lagringsklass
     description: Välj vilken lagringsklass som ska användas för maskinernas systemdiskar. Listan visar de klasser som är tillgängliga i namespacet.
     $data: /data/storageclasses?namespace={{namespace-name}}
-  vm-image:
-    type: string
-    title: Ubuntu-version
-    description: Välj vilken Ubuntu LTS-version som ska installeras. Alla maskiner i beställningen använder samma version.
-    oneOf:
-      - title: Ubuntu 26.04 LTS
-        const: vmi-09f38ab31fefe3443
-      - title: Ubuntu 24.04 LTS
-        const: vmi-6d368a9f00fc7ec0b
-      - title: Ubuntu 22.04 LTS
-        const: vmi-35f5183a23568223f
-    default: vmi-09f38ab31fefe3443
   root-password:
     type: string
     title: Lösenord för root
@@ -231,7 +219,7 @@ resources:
             demo-replica: "vm-${count.index}"
         spec:
           className: ${input.vm-class}
-          imageName: ${input.vm-image}
+          imageName: vmi-6f91dc99f624eff18
           powerState: PoweredOn
           storageClass: ${input.storage-class}
           network:

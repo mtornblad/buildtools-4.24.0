@@ -74,20 +74,6 @@
                 "signpostPosition": "right-middle"
               }
             ]
-          },
-          {
-            "id": "section_vm-image",
-            "fields": [
-              {
-                "id": "vm-image",
-                "display": "dropDown",
-                "state": {
-                  "visible": true,
-                  "read-only": false
-                },
-                "signpostPosition": "right-middle"
-              }
-            ]
           }
         ]
       },
@@ -255,30 +241,6 @@
       "constraints": {
         "required": true
       }
-    },
-    "vm-image": {
-      "label": "Ubuntu-version",
-      "description": "Välj vilken Ubuntu LTS-version som ska installeras. Alla maskiner i beställningen använder samma version.",
-      "signpost": "<p class=\"ubuntu-demo-help\">Välj vilken Ubuntu LTS-version som ska installeras. Alla maskiner i beställningen använder samma version.</p>",
-      "type": {
-        "dataType": "string",
-        "isMultiple": false
-      },
-      "default": "vmi-09f38ab31fefe3443",
-      "valueList": [
-        {
-          "value": "vmi-09f38ab31fefe3443",
-          "label": "Ubuntu 26.04 LTS"
-        },
-        {
-          "value": "vmi-6d368a9f00fc7ec0b",
-          "label": "Ubuntu 24.04 LTS"
-        },
-        {
-          "value": "vmi-35f5183a23568223f",
-          "label": "Ubuntu 22.04 LTS"
-        }
-      ]
     },
     "root-password": {
       "label": "Lösenord för root",
