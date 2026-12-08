@@ -4,9 +4,7 @@
 
 ## Nätval
 
-**Ubuntu - Web Server Demo** ansluter webbservrarna till SubnetSet `vm-default` i valt **Supervisor-namespace**. Välj ett namespace där `vm-default` finns. I **Ubuntu - Client Demo** väljer du även **Filtrera nätverk** och **Klientens nätverk**. Listan visar Subnet och SubnetSet som Supervisor exponerar i namespacet. Välj **Namespace default network** för att använda klientnamespacets standardnät. Befintliga NSX-regler styr åtkomsten till den publika Avi-VIP:n.
-
-Dropdownen använder `se.ts.supervisor/getVpcNetworkOptions` och den befintliga per-user VCFA-anslutningen `/TS/hosts`, attributet `perUserVcfaHostSid`.
+**Ubuntu - Web Server Demo** ansluter webbservrarna till SubnetSet `vm-default` i valt **Supervisor-namespace**. Välj ett namespace där `vm-default` finns. I **Ubuntu - Client Demo** väljer du mellan `public`, `private-vpc` och `private-tgw` under **Klientens nätverk**. Nätet behöver finnas som Subnet i valt namespace. Standardvalet är `private-vpc`. Befintliga NSX-regler styr åtkomsten till den publika Avi-VIP:n.
 
 ## Active Directory på Ubuntu-klienten
 

@@ -137,26 +137,18 @@ inputs:
     title: Lagringsklass
     description: Välj vilken lagringsklass som ska användas för maskinernas systemdiskar. Listan visar de klasser som är tillgängliga i namespacet.
     $data: /data/storageclasses?namespace={{namespace-name}}
-  network-access-mode:
-    type: string
-    title: Filtrera nätverk
-    description: Välj vilka nätverk som ska visas i listan nedan. Välj Alla nätverk om du är osäker på vilken typ du behöver.
-    oneOf:
-      - title: Alla nätverk
-        const: All
-      - title: Privat inom VPC
-        const: Private
-      - title: Privat via Transit Gateway
-        const: PrivateTGW
-      - title: Publikt nätverk
-        const: Public
-    default: All
   vm-network:
     type: string
     title: Klientens nätverk
-    description: Välj ett Subnet eller SubnetSet i namespacet. Välj Namespace default network för att använda standardnätet. Kontrollera att nätet ger klienten åtkomst till de tjänster du vill testa.
-    $dynamicEnum: /data/vro-actions/se.ts.supervisor/getVpcNetworkOptions?namespaceName={{namespace-name}}&accessMode={{network-access-mode}}
-    default: default
+    description: Välj ett av de fördefinierade näten för klienten. Nätet behöver finnas som Subnet i valt Supervisor-namespace.
+    oneOf:
+      - title: Publikt (public)
+        const: Subnet/public
+      - title: Privat inom VPC (private-vpc)
+        const: Subnet/private-vpc
+      - title: Privat via Transit Gateway (private-tgw)
+        const: Subnet/private-tgw
+    default: Subnet/private-vpc
   vm-image:
     type: string
     title: Ubuntu-version

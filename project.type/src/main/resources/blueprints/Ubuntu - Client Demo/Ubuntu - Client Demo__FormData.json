@@ -96,20 +96,6 @@
         "title": "Nätverk och åtkomst",
         "sections": [
           {
-            "id": "section_network-access-mode",
-            "fields": [
-              {
-                "id": "network-access-mode",
-                "display": "dropDown",
-                "state": {
-                  "visible": true,
-                  "read-only": false
-                },
-                "signpostPosition": "right-middle"
-              }
-            ]
-          },
-          {
             "id": "section_vm-network",
             "fields": [
               {
@@ -324,64 +310,29 @@
         "required": true
       }
     },
-    "network-access-mode": {
-      "label": "Filtrera nätverk",
-      "description": "Välj vilka nätverk som ska visas i listan nedan. Välj Alla nätverk om du är osäker på vilken typ du behöver.",
-      "signpost": "<p class=\"ubuntu-demo-help\">Välj vilka nätverk som ska visas i listan nedan. Välj Alla nätverk om du är osäker på vilken typ du behöver.</p>",
-      "type": {
-        "dataType": "string",
-        "isMultiple": false
-      },
-      "default": "All",
-      "valueList": [
-        {
-          "value": "All",
-          "label": "Alla nätverk"
-        },
-        {
-          "value": "Private",
-          "label": "Privat inom VPC"
-        },
-        {
-          "value": "PrivateTGW",
-          "label": "Privat via Transit Gateway"
-        },
-        {
-          "value": "Public",
-          "label": "Publikt nätverk"
-        }
-      ]
-    },
     "vm-network": {
       "label": "Klientens nätverk",
-      "description": "Välj ett Subnet eller SubnetSet i namespacet. Välj Namespace default network för att använda standardnätet. Kontrollera att nätet ger klienten åtkomst till de tjänster du vill testa.",
-      "signpost": "<p class=\"ubuntu-demo-help\">Välj ett Subnet eller SubnetSet i namespacet. Välj Namespace default network för att använda standardnätet. Kontrollera att nätet ger klienten åtkomst till de tjänster du vill testa.</p>",
+      "description": "Välj ett av de fördefinierade näten för klienten. Nätet behöver finnas som Subnet i valt Supervisor-namespace.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Välj ett av de fördefinierade näten för klienten. Nätet behöver finnas som Subnet i valt Supervisor-namespace.</p>",
       "type": {
         "dataType": "string",
         "isMultiple": false
       },
-      "default": "default",
-      "valueList": {
-        "id": "/data/vro-actions/se.ts.supervisor/getVpcNetworkOptions",
-        "type": "dynamic",
-        "parameters": [
-          {
-            "$type": {
-              "dataType": "string",
-              "isMultiple": false
-            },
-            "namespaceName": "namespace-name"
-          },
-          {
-            "$type": {
-              "dataType": "string",
-              "isMultiple": false
-            },
-            "accessMode": "network-access-mode"
-          }
-        ],
-        "isPageable": false
-      }
+      "default": "Subnet/private-vpc",
+      "valueList": [
+        {
+          "value": "Subnet/public",
+          "label": "Publikt (public)"
+        },
+        {
+          "value": "Subnet/private-vpc",
+          "label": "Privat inom VPC (private-vpc)"
+        },
+        {
+          "value": "Subnet/private-tgw",
+          "label": "Privat via Transit Gateway (private-tgw)"
+        }
+      ]
     },
     "vm-image": {
       "label": "Ubuntu-version",
