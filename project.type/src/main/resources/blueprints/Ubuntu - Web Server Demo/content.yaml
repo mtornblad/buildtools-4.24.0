@@ -112,7 +112,7 @@ inputs:
   namespace-name:
     type: string
     title: Supervisor-namespace
-    description: Välj var maskinerna ska köras. Valet styr vilka VM-klasser och lagringsklasser som visas. Webbservrarna ansluts till namespacets standardnät.
+    description: Välj var maskinerna ska köras. Valet styr vilka VM-klasser och lagringsklasser som visas. Webbservrarna ansluts till SubnetSet vm-default, som behöver finnas i namespacet.
     $data: /data/namespaces?projectId={{project}}
   custom-hostname:
     type: string
@@ -239,6 +239,12 @@ resources:
             domainName: ${variable.domain}
             nameservers: ${variable.nameservers}
             searchDomains: ${variable.searchdomains}
+            interfaces:
+              - name: eth0
+                network:
+                  apiVersion: crd.nsx.vmware.com/v1alpha1
+                  kind: SubnetSet
+                  name: vm-default
           bootstrap:
             cloudInit:
               rawCloudConfig:
@@ -305,20 +311,7 @@ outputs:
       Öppna den gemensamma webbadressen nedan. Sidan visar värdnamnet på den server som svarar. Åtkomsten styrs av befintliga NSX-regler.
 
 
-      **Antal maskiner** ${input.vm-count} · **Första maskinens namn** `${variable.hostname}`
-
-
-      [Öppna konsolen för den första maskinen](#/machines/remote-console/${env.projectName}/${input.namespace-name}/vm-${variable.hostname})
-
-
-      ${join(map_by(filter_by(resource.linux_vm[*].object == null ? [] : resource.linux_vm[*].object, vm =>
-      vm != null && vm.metadata != null && vm.metadata.name == 'vm-' + variable.hostname), vm =>
-      vm.status != null && vm.status.network != null && vm.status.network.primaryIP4 != null && vm.status.network.primaryIP4 != ''
-      ? '**Intern adress** `' + vm.status.network.primaryIP4 + '`' +
-      (variable.has-demo-password && !input.expose-ssh
-      ? format('%n**SSH via internt nät** `ssh %s@%s`', variable.user, vm.status.network.primaryIP4)
-      : '')
-      : '**Intern adress** Väntar på adress'), format('%n'))}
+      **Antal maskiner** ${input.vm-count}
 
 
       ${'**Gemensam webbadress** ' + (resource.loadbalancer[*].object != null && length(resource.loadbalancer[*].object) > 0
@@ -333,23 +326,34 @@ outputs:
       : 'Väntar på adress'), ', ') : 'Väntar på adress')}
 
 
-      ${input.expose-ssh
-      ? format('### Extern SSH per server (TCP 22)%n%n| Maskin | Adress | Anslut |%n| --- | --- | --- |%n%s',
-      join(map_by(map_by(filter_by(
+      ${resource.linux_vm[*].object == null || length(resource.linux_vm[*].object) == 0
+      ? 'Väntar på att webbservrarna ska skapas.'
+      : format('### Webbservrar%n%n| Maskin | Webbkonsol | %s |%n| --- | --- | --- |%n%s',
+      input.expose-ssh ? 'Extern SSH (TCP 22)' : 'SSH via internt nät',
+      join(map_by(map_by(filter_by(resource.linux_vm[*].object, vm =>
+      vm != null && vm.metadata != null && vm.metadata.name != null), vm =>
+      {'name': vm.metadata.name,
+      'hostname': vm.spec != null && vm.spec.network != null && vm.spec.network.hostName != null
+      ? vm.spec.network.hostName : vm.metadata.name,
+      'internalAddress': vm.status != null && vm.status.network != null && vm.status.network.primaryIP4 != null
+      ? vm.status.network.primaryIP4 : '',
+      'externalSsh': input.expose-ssh && vm.metadata.labels != null && vm.metadata.labels['demo-replica'] != null
+      ? join(map_by(filter_by(
       resource.ssh_loadbalancer[*].object == null ? [] : resource.ssh_loadbalancer[*].object, service =>
-      service != null && service.metadata != null && service.metadata.labels != null &&
-      service.metadata.labels['demo-hostname'] != null), service =>
-      {'hostname': service.metadata.labels['demo-hostname'],
-      'addresses': service.status != null && service.status.loadBalancer != null && service.status.loadBalancer.ingress != null
-      ? filter_by(map_by(service.status.loadBalancer.ingress, address =>
-      address != null && address.ip != null && address.ip != '' ? address.ip
-      : (address != null && address.hostname != null ? address.hostname : '')), address => address != '')
-      : []}), vm =>
-      format('| `%s` | %s | %s |', vm.hostname, length(vm.addresses) > 0 ? join(vm.addresses, ', ') : 'Väntar på adress',
-      variable.has-demo-password && length(vm.addresses) > 0
-      ? join(map_by(vm.addresses, address => format('`ssh %s@%s`', variable.user, address)), ' / ')
-      : '—')), format('%n')))
-      : ''}
+      service != null && service.spec != null && service.spec.selector != null &&
+      service.spec.selector['demo-replica'] == vm.metadata.labels['demo-replica'] &&
+      service.status != null && service.status.loadBalancer != null && service.status.loadBalancer.ingress != null), service =>
+      join(map_by(filter_by(service.status.loadBalancer.ingress, address =>
+      address != null && ((address.ip != null && address.ip != '') || (address.hostname != null && address.hostname != ''))),
+      address => variable.has-demo-password
+      ? format('`ssh %s@%s`', variable.user, address.ip != null && address.ip != '' ? address.ip : address.hostname)
+      : (address.ip != null && address.ip != '' ? address.ip : address.hostname)), ' / ')), ' / ')
+      : ''}), vm =>
+      format('| `%s` | [Öppna webbkonsol](#/machines/remote-console/%s/%s/%s) | %s |',
+      vm.hostname, env.projectName, input.namespace-name, vm.name,
+      input.expose-ssh ? (vm.externalSsh != '' ? vm.externalSsh : 'Väntar på adress')
+      : (variable.has-demo-password && vm.internalAddress != ''
+      ? format('`ssh %s@%s`', variable.user, vm.internalAddress) : '—'))), format('%n')))}
 
 
       ${input.expose-ssh && !variable.has-demo-password

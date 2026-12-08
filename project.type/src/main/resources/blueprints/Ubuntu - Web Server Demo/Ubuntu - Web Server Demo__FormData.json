@@ -158,8 +158,8 @@
   "schema": {
     "namespace-name": {
       "label": "Supervisor-namespace",
-      "description": "Välj var maskinerna ska köras. Valet styr vilka VM-klasser och lagringsklasser som visas. Webbservrarna ansluts till namespacets standardnät.",
-      "signpost": "<p class=\"ubuntu-demo-help\">Välj var maskinerna ska köras. Valet styr vilka VM-klasser och lagringsklasser som visas. Webbservrarna ansluts till namespacets standardnät.</p>",
+      "description": "Välj var maskinerna ska köras. Valet styr vilka VM-klasser och lagringsklasser som visas. Webbservrarna ansluts till SubnetSet vm-default, som behöver finnas i namespacet.",
+      "signpost": "<p class=\"ubuntu-demo-help\">Välj var maskinerna ska köras. Valet styr vilka VM-klasser och lagringsklasser som visas. Webbservrarna ansluts till SubnetSet vm-default, som behöver finnas i namespacet.</p>",
       "type": {
         "dataType": "string",
         "isMultiple": false

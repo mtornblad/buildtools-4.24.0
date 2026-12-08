@@ -4,7 +4,7 @@
 
 ## Nätval
 
-**Ubuntu - Web Server Demo** använder standardnätet för det **Supervisor-namespace** du väljer. I **Ubuntu - Client Demo** väljer du även **Filtrera nätverk** och **Klientens nätverk**. Listan visar Subnet och SubnetSet som Supervisor exponerar i namespacet. Välj **Namespace default network** för att använda klientnamespacets standardnät. Befintliga NSX-regler styr åtkomsten till den publika Avi-VIP:n.
+**Ubuntu - Web Server Demo** ansluter webbservrarna till SubnetSet `vm-default` i valt **Supervisor-namespace**. Välj ett namespace där `vm-default` finns. I **Ubuntu - Client Demo** väljer du även **Filtrera nätverk** och **Klientens nätverk**. Listan visar Subnet och SubnetSet som Supervisor exponerar i namespacet. Välj **Namespace default network** för att använda klientnamespacets standardnät. Befintliga NSX-regler styr åtkomsten till den publika Avi-VIP:n.
 
 Dropdownen använder `se.ts.supervisor/getVpcNetworkOptions` och den befintliga per-user VCFA-anslutningen `/TS/hosts`, attributet `perUserVcfaHostSid`.
 
@@ -21,5 +21,5 @@ För en ytterligare domän lägger du till en post under `variables.ad-profiles`
 ## Kör demot
 
 1. Beställ två klienter på de nät du vill testa. Ange labelvärdet för den befintliga NSX-gruppen på den första klienten och lämna labeln tom på den andra.
-2. Beställ två webbnoder. Öppna den gemensamma Avi-adressen som visas i deploymentöversikten. Om en befintlig NSX-regel använder en VIP-grupp, kontrollera att den tilldelade VIP:n ingår i gruppen.
+2. Beställ två webbnoder. Öppna den gemensamma Avi-adressen som visas i deploymentöversikten. Under **Webbservrar** finns en webbkonsol per maskin. Om en befintlig NSX-regel använder en VIP-grupp, kontrollera att den tilldelade VIP:n ingår i gruppen.
 3. Kör `curl --connect-timeout 4 http://<VIP>/` från de båda klienterna. Vid begränsad åtkomst ska klienten i den tillåtna gruppen se datornamnet och övriga klienter blockeras enligt gällande NSX-regler. Om klienterna ligger i olika organisationer behöver deras nät ha en väg till VIP:n.
