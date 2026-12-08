@@ -132,6 +132,48 @@
             ]
           },
           {
+            "id": "section_ad-profile",
+            "fields": [
+              {
+                "id": "ad-profile",
+                "display": "dropDown",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_ad-join-account",
+            "fields": [
+              {
+                "id": "ad-join-account",
+                "display": "textField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
+            "id": "section_ad-join-password",
+            "fields": [
+              {
+                "id": "ad-join-password",
+                "display": "passwordField",
+                "state": {
+                  "visible": true,
+                  "read-only": false
+                },
+                "signpostPosition": "right-middle"
+              }
+            ]
+          },
+          {
             "id": "section_root-password",
             "fields": [
               {
@@ -382,6 +424,55 @@
         "isMultiple": false
       },
       "default": ""
+    },
+    "ad-profile": {
+      "label": "Active Directory",
+      "description": "Select the AD domain. The profile configures DNS and the vDefend AD domain label.",
+      "signpost": "Select the AD domain. The profile configures DNS and the vDefend AD domain label.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "none",
+      "constraints": {
+        "required": false
+      },
+      "valueList": [
+        {
+          "value": "none",
+          "label": "No domain join"
+        },
+        {
+          "value": "sdemo-lan",
+          "label": "sdemo.lan"
+        }
+      ]
+    },
+    "ad-join-account": {
+      "label": "AD Join Account",
+      "description": "Enter the delegated join account name or Kerberos principal when an AD domain is selected.",
+      "signpost": "Enter the delegated join account name or Kerberos principal when an AD domain is selected.",
+      "type": {
+        "dataType": "string",
+        "isMultiple": false
+      },
+      "default": "",
+      "constraints": {
+        "required": false
+      }
+    },
+    "ad-join-password": {
+      "label": "AD Join Password",
+      "description": "Enter the join account password when an AD domain is selected.",
+      "signpost": "Enter the join account password when an AD domain is selected.",
+      "type": {
+        "dataType": "secureString",
+        "isMultiple": false
+      },
+      "default": "",
+      "constraints": {
+        "required": false
+      }
     }
   },
   "options": {

@@ -8,6 +8,14 @@ variables:
   timezone: "Europe/Stockholm"
   nameservers: ["10.0.37.42","10.0.229.110"]
   searchdomains: ["ssdemo.lan","tsdc.local"]
+  ad-profiles:
+    sdemo-lan:
+      domain: sdemo.lan
+      nameservers: ["10.0.37.42","10.0.229.110"]
+      security-tag: sdemo.lan
+      computer-ou: ''
+  join-ad: "${input.ad-profile != null && input.ad-profile != '' && input.ad-profile != 'none'}"
+  ad-settings: "${variable.join-ad ? variable.ad-profiles[input.ad-profile] : {}}"
   generated-hostname: ${to_lower(variable.hostname-prefix + '-' + env.shortDeploymentId)}
   hostname: "${input.custom-hostname != '' ? input.custom-hostname : variable.generated-hostname}"
   has-root-password: "${input.root-password != null && input.root-password != ''}"
@@ -21,16 +29,83 @@ variables:
   root-user:
     name: root
     lock_passwd: false
+  sshd-config:
+    path: /etc/ssh/sshd_config.d/00-ubuntu-demo.conf
+    owner: root:root
+    permissions: '0644'
+    content: |
+      PermitRootLogin no
+      PubkeyAuthentication no
   cloud-config:
     timezone: ${variable.timezone}
     ssh_pwauth: "${variable.has-demo-password}"
     write_files:
-      - path: /etc/ssh/sshd_config.d/00-ubuntu-demo.conf
-        owner: root:root
-        permissions: '0644'
-        content: |
-          PermitRootLogin no
-          PubkeyAuthentication no
+      - ${variable.sshd-config}
+  ad-join-script:
+    path: /usr/local/sbin/ubuntu-demo-ad-join
+    owner: root:root
+    permissions: '0700'
+    content: |
+      #!/usr/bin/python3
+      import hashlib
+      import json
+      import os
+      from pathlib import Path
+      import socket
+      import subprocess
+      import tempfile
+
+      def run(command, **kwargs):
+          return subprocess.run(command, check=True, text=True, **kwargs)
+
+      def join_domain(settings):
+          domain = settings['domain']
+          account = settings['account'].strip()
+          password = settings['password']
+          if not account or not password:
+              raise SystemExit('AD join requires AD Join Account and AD Join Password.')
+          realm = domain.upper()
+          principal = account if '@' in account else f'{account}@{realm}'
+          if principal.startswith('-'):
+              raise SystemExit('AD Join Account must be a username or Kerberos principal.')
+
+          apt_env = dict(os.environ, DEBIAN_FRONTEND='noninteractive')
+          run(['apt-get', '-o', 'DPkg::Lock::Timeout=120', 'update'], env=apt_env, timeout=600)
+          run(['apt-get', '-o', 'DPkg::Lock::Timeout=120', 'install', '-y',
+               'realmd', 'sssd', 'sssd-tools', 'adcli', 'samba-common-bin', 'krb5-user'],
+              env=apt_env, timeout=900)
+
+          joined = run(['realm', 'list', '--name-only'], capture_output=True, timeout=30)
+          if domain.lower() not in joined.stdout.lower().splitlines():
+              run(['realm', 'discover', '--client-software=sssd', domain], timeout=60)
+              short_host = socket.gethostname().split('.')[0]
+              computer_name = short_host
+              if len(short_host) > 15:
+                  suffix = hashlib.sha256(short_host.encode()).hexdigest()[:8]
+                  computer_name = f'{short_host[:6]}-{suffix}'
+
+              with tempfile.TemporaryDirectory(prefix='ubuntu-demo-ad-', dir='/run') as workdir:
+                  cache = f'FILE:{workdir}/krb5cc'
+                  krb_config = Path(workdir) / 'krb5.conf'
+                  krb_config.write_text(f'[libdefaults]\n default_realm = {realm}\n dns_lookup_kdc = true\n')
+                  krb_env = dict(os.environ, KRB5_CONFIG=str(krb_config), KRB5CCNAME=cache, KRB5_CCACHE=cache)
+                  run(['kinit', '-l', '15m', principal], input=password + '\n', env=krb_env, timeout=60)
+                  command = ['realm', 'join', '--unattended', '--client-software=sssd',
+                             '--membership-software=adcli', '--computer-name=' + computer_name]
+                  if settings['computerOu']:
+                      command.append('--computer-ou=' + settings['computerOu'])
+                  run(command + [domain], env=krb_env, timeout=180)
+
+          run(['adcli', 'testjoin', '--domain=' + domain], timeout=60)
+          run(['pam-auth-update', '--enable', 'mkhomedir'], env=apt_env, timeout=60)
+          print(f'AD membership verified for {domain}.')
+
+      config = Path('/run/ubuntu-demo-ad-join.json')
+      try:
+          settings = json.loads(config.read_text(encoding='utf-8'))
+      finally:
+          config.unlink(missing_ok=True)
+      join_domain({key: value or '' for key, value in settings.items()})
 
 inputs:
   namespace-name:
@@ -100,6 +175,29 @@ inputs:
     description: Optional protected demo-access label value. Leave blank for a client without web access.
     default: ''
     pattern: '^(|[A-Za-z0-9]([A-Za-z0-9_.-]{0,61}[A-Za-z0-9])?)$'
+  ad-profile:
+    type: string
+    title: Active Directory
+    description: Select the AD domain. The profile configures DNS and the vDefend AD domain label.
+    oneOf:
+      - title: No domain join
+        const: none
+      - title: sdemo.lan
+        const: sdemo-lan
+    default: none
+  ad-join-account:
+    type: string
+    title: AD Join Account
+    description: Enter the delegated join account name or Kerberos principal when an AD domain is selected.
+    default: ''
+  ad-join-password:
+    type: string
+    title: AD Join Password
+    description: Enter the join account password when an AD domain is selected.
+    default: ''
+    encrypted: true
+    writeOnly: true
+    pattern: '^[^\x00\r\n]*$'
   root-password:
     type: string
     title: Root Password
@@ -146,7 +244,12 @@ resources:
             {'users': [merge(variable.demo-user,
             variable.has-demo-password ? {'plain_text_passwd': input.demo-password} : {})]
             + (variable.has-root-password
-            ? [merge(variable.root-user, {'plain_text_passwd': input.root-password})] : [])}))}
+            ? [merge(variable.root-user, {'plain_text_passwd': input.root-password})] : [])},
+            variable.join-ad ? {'write_files': [variable.sshd-config, variable.ad-join-script,
+            {'path': '/run/ubuntu-demo-ad-join.json', 'owner': 'root:root', 'permissions': '0600',
+            'content': to_json({'domain': variable.ad-settings.domain, 'account': input.ad-join-account,
+            'password': input.ad-join-password, 'computerOu': variable.ad-settings.computer-ou})}],
+            'runcmd': [['/usr/bin/python3', variable.ad-join-script.path]]} : {}))}
   linux_vm:
     type: CCI.Supervisor.Resource
     allocatePerInstance: true
@@ -167,8 +270,9 @@ resources:
         metadata:
           name: "vm-${count.index == 0 ? variable.hostname : variable.hostname + '-' + (count.index + 1)}"
           labels: >-
-            ${input.client-label == null || input.client-label == '' ? {} :
-            {'vcf.vdefend.security.protected/demo-access': input.client-label}}
+            ${merge(input.client-label == null || input.client-label == '' ? {} :
+            {'vcf.vdefend.security.protected/demo-access': input.client-label},
+            variable.join-ad ? {'vcf.vdefend.security/ad-domain': variable.ad-settings.security-tag} : {})}
         spec:
           className: ${input.vm-class}
           imageName: ${input.vm-image}
@@ -176,7 +280,9 @@ resources:
           storageClass: ${input.storage-class}
           network: >-
             ${merge({'hostName': count.index == 0 ? variable.hostname : variable.hostname + '-' + (count.index + 1),
-            'domainName': variable.domain, 'nameservers': variable.nameservers, 'searchDomains': variable.searchdomains},
+            'domainName': variable.join-ad ? variable.ad-settings.domain : variable.domain,
+            'nameservers': variable.join-ad ? variable.ad-settings.nameservers : variable.nameservers,
+            'searchDomains': variable.join-ad ? [variable.ad-settings.domain] : variable.searchdomains},
             (input.vm-network == null || input.vm-network == '' || input.vm-network == 'default') ? {} :
             {'interfaces': [{'name': 'eth0', 'network': {'apiVersion': 'crd.nsx.vmware.com/v1alpha1',
             'kind': split(input.vm-network, '/')[0], 'name': split(input.vm-network, '/')[1]}}]})}
@@ -196,6 +302,9 @@ outputs:
 
 
       **Client label** ${input.client-label == null || input.client-label == '' ? 'Unlabelled' : input.client-label}
+
+      ${variable.join-ad ? '**Requested AD domain** `' + variable.ad-settings.domain +
+      '` · **DNS** `' + join(variable.ad-settings.nameservers, ', ') + '`' : ''}
 
       [Open primary VM console](#/machines/remote-console/${env.projectName}/${input.namespace-name}/vm-${variable.hostname})
 

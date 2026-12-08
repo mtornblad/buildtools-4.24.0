@@ -8,6 +8,16 @@ I båda mallarna väljer du **Namespace**, **Network Access Mode** och **Virtual
 
 Dropdownen använder `se.ts.supervisor/getVpcNetworkOptions` och den befintliga per-user VCFA-anslutningen `/TS/hosts`, attributet `perUserVcfaHostSid`.
 
+## Active Directory på Ubuntu-klienten
+
+Välj **Active Directory** i **Ubuntu - Client Demo**. Profilen **sdemo.lan** använder samma domän och DNS-servrar som Windows-mallen i repot, `10.0.37.42` och `10.0.229.110`. Klienten får DNS-suffixet `sdemo.lan` och vDefend-labeln `vcf.vdefend.security/ad-domain=sdemo.lan` när VM:n skapas. Använd labeln för den NSX-grupp som behöver nå domänkontrollanterna under joinen.
+
+Ange **AD Join Account** och **AD Join Password** för ett konto med delegerad rätt att skapa datorobjekt. Lösenordet är maskerat i formuläret och levereras i VM:ns bootstrap-Secret via cloud-init. Bootstrapdata kan finnas kvar i Supervisor och i cloud-inits cache. Använd ett delegerat labbkonto för det flödet. **No domain join** använder klientens vanliga DNS-inställningar.
+
+När VM:n startar installerar cloud-init realmd och SSSD och ansluter klienten till vald domän. Nätet behöver ge klienten åtkomst till profilens DNS, domänkontrollanterna och Ubuntus paketkälla. Verifiera med `sudo cloud-init status --long`, `realm list` och `sudo adcli testjoin`. Deploymentöversikten visar beställd domän och DNS. VM:ns status **Created** anger att VM:n har skapats. [Ubuntus guide för AD-anslutning](https://ubuntu.com/server/docs/how-to/sssd/with-active-directory/)
+
+För en ytterligare domän lägger du till en post under `variables.ad-profiles` i klientmallen och samma profil-ID som val i `inputs.ad-profile.oneOf` och custom formens `ad-profile.valueList`. Ange domänens DNS-servrar och ett giltigt vDefend-labelvärde. `computer-ou` kan lämnas tomt för AD:s standardcontainer eller anges som exempelvis `OU=Linux Clients,DC=ad,DC=example,DC=com`.
+
 ## Förbered privat webbåtkomst
 
 1. Importera vRO-actionen `se.ts.nsx/manageWebAccess` och de tre workflowen i **TS → NSX → Ubuntu Demo**. Registrera **Custom.UbuntuDemoWebAccess** i VCFA och koppla Create, Read och Delete till de importerade workflowen. Vid import till en annan org behöver Custom Resource-exportens org-ID och vRO-endpoint motsvara den miljön. Synka därefter mallarna och deras formulär.
